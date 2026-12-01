@@ -4,6 +4,8 @@
  */
 package sistemacoordinacionmedica.domain.pojo;
 
+import java.time.LocalDateTime;
+
 /**
  *
  * @author zerol
@@ -15,20 +17,18 @@ public class EventLog {
     private int eventId;
     private String eventType;
     private String eventDescription;
-    private String logDescription;
-    private String eventDateTime;
+    private LocalDateTime eventDateTime;
     
     public EventLog(){
         
     }
 
-    public EventLog(int eventLogId, int userId, int eventId, String eventType, String eventDescription, String logDescription, String eventDateTime) {
+    public EventLog(int eventLogId, int userId, int eventId, String eventType, String eventDescription, LocalDateTime eventDateTime) {
         this.eventLogId = eventLogId;
         this.userId = userId;
         this.eventId = eventId;
         this.eventType = eventType;
         this.eventDescription = eventDescription;
-        this.logDescription = logDescription;
         this.eventDateTime = eventDateTime;
     }
 
@@ -72,22 +72,12 @@ public class EventLog {
         this.eventDescription = eventDescription;
     }
 
-    public String getLogDescription() {
-        return logDescription;
-    }
-
-    public void setLogDescription(String logDescription) {
-        this.logDescription = logDescription;
-    }
-
-    public String getEventDateTime() {
+    public LocalDateTime getEventDateTime() {
         return eventDateTime;
     }
 
-    public void setEventDateTime(String eventDateTime) {
+    public void setEventDateTime(LocalDateTime eventDateTime) {
         this.eventDateTime = eventDateTime;
     }
-    
-    
     
 }
