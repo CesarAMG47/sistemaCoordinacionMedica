@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainMenuController">
+   <children>
+      <Pane prefHeight="75.0" prefWidth="600.0">
+         <children>
+            <Label fx:id="lblUser" layoutX="36.0" layoutY="11.0" text="Hola, Usuario ">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblRole" layoutX="50.0" layoutY="40.0" text="Rol: Ejemplo">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane fx:id="panAdministrative" layoutY="75.0" prefHeight="325.0" prefWidth="600.0">
+         <children>
+            <Button layoutX="47.0" layoutY="72.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar materias">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Button>
+            <Button layoutX="47.0" layoutY="121.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar cursos">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Button>
+            <Button layoutX="47.0" layoutY="177.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar horario semanal">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Button>
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>

@@ -5,6 +5,7 @@
 package sistemacoordinacionmedica.domain.interfaces;
 
 import sistemacoordinacionmedica.domain.pojo.User;
+import sistemacoordinacionmedica.domain.pojo.UserStatus;
 
 /**
  *
@@ -12,11 +13,17 @@ import sistemacoordinacionmedica.domain.pojo.User;
  */
 public interface ILoginAuthentication {
     
-    public int verificarCredenciales(String noPersonal, String contrasena) throws RuntimeException;
-    // Criterio: Si no existe, regresará 0, si existe, regresará un idColaborador mayor a 0
+    public int verifyCredentials(String userCode, String password) throws RuntimeException;
+    // Criterio: Si no existe un usuario, regresará 0, si existe, regresará un userId mayor a 0
     
-    public ColaboradorEstatus verificarEstatusColaborador(int idColaborador) throws RuntimeException;
+    public UserStatus verifyUserStatus(int userId) throws RuntimeException;
     
-    public User ObtainUserInfo(int idColaborador) throws RuntimeException;
+    public User obtainUserInfo(int userId) throws RuntimeException;
+    
+    public boolean existsStudentByCode(int userId, String studentCode) throws RuntimeException;
+    
+    public boolean existsDoctorByCode(int userId, String doctorCode) throws RuntimeException;
+    
+    public boolean existsAdministrativeStaffByCode(int userId, String staffCode) throws RuntimeException;
     
 }

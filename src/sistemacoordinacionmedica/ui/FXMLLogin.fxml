@@ -17,7 +17,7 @@
          <children>
             <Pane prefHeight="400.0" prefWidth="250.0" style="-fx-background-color: #FFFFFF;">
                <children>
-                  <ImageView fx:id="imgGato1" fitHeight="252.0" fitWidth="238.0" layoutX="6.0" layoutY="81.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="imgLoop1" fitHeight="252.0" fitWidth="238.0" layoutX="6.0" layoutY="81.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../resources/Mr._Fresh.jpg" />
                      </image>
@@ -25,7 +25,7 @@
                         <Reflection fraction="0.24" />
                      </effect>
                   </ImageView>
-                  <ImageView fx:id="imgGato2" fitHeight="238.0" fitWidth="244.0" layoutX="3.0" layoutY="82.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="imgLoop2" fitHeight="238.0" fitWidth="244.0" layoutX="3.0" layoutY="82.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../resources/02afac9a3b1b51819495d2b142c452c6.jpg" />
                      </image>
@@ -47,19 +47,19 @@
                         <Font name="Humanst521 Lt BT Light" size="18.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="txtNoPersonal" layoutX="38.0" layoutY="151.0" prefHeight="25.0" prefWidth="274.0" promptText="Ej. claveDeEjemplo123" />
-                  <PasswordField fx:id="txtContrasena" layoutX="38.0" layoutY="234.0" prefHeight="25.0" prefWidth="274.0" promptText="Ej. miContrasena" />
-                  <Label fx:id="lblNoPersonalError" layoutX="53.0" layoutY="183.0" prefHeight="17.0" prefWidth="244.0" textFill="RED">
+                  <TextField fx:id="txtUserCode" layoutX="38.0" layoutY="151.0" prefHeight="25.0" prefWidth="274.0" promptText="Ej. claveDeEjemplo123" />
+                  <PasswordField fx:id="txtPassword" layoutX="38.0" layoutY="234.0" prefHeight="25.0" prefWidth="274.0" promptText="Ej. miContrasena" />
+                  <Label fx:id="lblUserCodeError" layoutX="53.0" layoutY="183.0" prefHeight="17.0" prefWidth="244.0" textFill="RED">
                      <font>
                         <Font name="Humnst777 BT Roman" size="11.0" />
                      </font>
                   </Label>
-                  <Label fx:id="lblContrasenaError" layoutX="54.0" layoutY="267.0" prefHeight="17.0" prefWidth="244.0" textFill="RED">
+                  <Label fx:id="lblPasswordError" layoutX="54.0" layoutY="267.0" prefHeight="17.0" prefWidth="244.0" textFill="RED">
                      <font>
                         <Font name="Humnst777 BT Roman" size="11.0" />
                      </font>
                   </Label>
-                  <Button fx:id="btnIniciarSesion" layoutX="118.0" layoutY="312.0" mnemonicParsing="false" onAction="#handleBtnIngresar" style="-fx-background-color: #6493eb;" text="Iniciar sesión" textFill="WHITE">
+                  <Button fx:id="btnLogin" layoutX="118.0" layoutY="312.0" mnemonicParsing="false" onAction="#handleBtnLogin" style="-fx-background-color: #6493eb;" text="Iniciar sesión" textFill="WHITE">
                      <font>
                         <Font name="Humnst777 BlkCn BT Black" size="16.0" />
                      </font>

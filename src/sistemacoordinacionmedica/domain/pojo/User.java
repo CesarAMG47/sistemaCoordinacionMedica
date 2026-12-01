@@ -14,8 +14,8 @@ public class User {
     
     private int userId;
     private String firstName;
-    private String lastNameFirst;   // ???
-    private String lastNameSecond;  // ???
+    private String lastNameFirst;
+    private String lastNameSecond;
     private String email;
     private LocalDate lastPasswordChange;
     private int statusId;

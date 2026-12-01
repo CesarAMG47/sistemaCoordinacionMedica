@@ -25,9 +25,9 @@ public class SistemaCoordinacionMedica extends Application {
     @Override
     public void start(Stage primaryStage) {
         try {
-            Parent vista = FXMLLoader.load(getClass().getResource("vista/FXMLInicioSesion.fxml"));
-            Scene escena = new Scene(vista);
-            primaryStage.setScene(escena);
+            Parent view = FXMLLoader.load(getClass().getResource("ui/FXMLLogin.fxml"));
+            Scene scene = new Scene(view);
+            primaryStage.setScene(scene);
             primaryStage.setTitle("Iniciar sesión");
             primaryStage.show();
         } catch (IOException ex) {

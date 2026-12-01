@@ -10,16 +10,16 @@ import java.time.LocalDate;
  *
  * @author zerol
  */
-public class MedicalUser extends User {
+public class DoctorUser extends User {
     
-    private int medicalCode;
+    private String medicalCode;
     private String specialField;
     private boolean isTutor;
 
-    public MedicalUser() {
+    public DoctorUser() {
     }
 
-    public MedicalUser(int medicalCode, String specialField, boolean isTutor, 
+    public DoctorUser(String medicalCode, String specialField, boolean isTutor, 
             int userId, String firstName, String lastNameFirst, 
             String lastNameSecond, String email, LocalDate lastPasswordChange, 
             int statusId, String status, int roleId, String role) {
@@ -29,11 +29,11 @@ public class MedicalUser extends User {
         this.isTutor = isTutor;
     }
 
-    public int getMedicalCode() {
+    public String getMedicalCode() {
         return medicalCode;
     }
 
-    public void setMedicalCode(int medicalCode) {
+    public void setMedicalCode(String medicalCode) {
         this.medicalCode = medicalCode;
     }
 

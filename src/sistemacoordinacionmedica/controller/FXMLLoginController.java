@@ -4,21 +4,35 @@
  */
 package sistemacoordinacionmedica.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.SequentialTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 import javafx.util.Duration;
+import sistemacoordinacionmedica.SistemaCoordinacionMedica;
+import sistemacoordinacionmedica.domain.LoginAuthentication;
+import sistemacoordinacionmedica.domain.pojo.Authentication;
+import sistemacoordinacionmedica.domain.pojo.User;
+import sistemacoordinacionmedica.model.dao.AuthenticationDAO;
+import sistemacoordinacionmedica.utils.Utils;
 
 /**
  * FXML Controller class
@@ -28,19 +42,19 @@ import javafx.util.Duration;
 public class FXMLLoginController implements Initializable {
 
     @FXML
-    private ImageView imgGato1;
+    private ImageView imgLoop1;
     @FXML
-    private ImageView imgGato2;
+    private ImageView imgLoop2;
     @FXML
-    private TextField txtNoPersonal;
+    private TextField txtUserCode;
     @FXML
-    private PasswordField txtContrasena;
+    private PasswordField txtPassword;
     @FXML
-    private Label lblNoPersonalError;
+    private Label lblUserCodeError;
     @FXML
-    private Label lblContrasenaError;
+    private Label lblPasswordError;
     @FXML
-    private Button btnIniciarSesion;
+    private Button btnLogin;
 
     /**
      * Initializes the controller class.
@@ -48,51 +62,117 @@ public class FXMLLoginController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-        imgGato1.setOpacity(0.0);
-        imgGato2.setOpacity(1.0);
+        imgLoop1.setOpacity(0.0);
+        imgLoop2.setOpacity(1.0);
         
-        Duration duracionTransicionImagen = Duration.seconds(10);
-        Duration duracionTiempoPausa = Duration.seconds(3);
+        Duration durationTransitionImage = Duration.seconds(10);
+        Duration durationPauseTime = Duration.seconds(3);
         
-        FadeTransition aparecerImagenUno = new FadeTransition(
-                duracionTransicionImagen, imgGato1);
-        aparecerImagenUno.setFromValue(0.0);
-        aparecerImagenUno.setToValue(1.0);
+        FadeTransition imageOneAppear = new FadeTransition(
+                durationTransitionImage, imgLoop1);
+        imageOneAppear.setFromValue(0.0);
+        imageOneAppear.setToValue(1.0);
         
-        FadeTransition ocultarImagenDos = new FadeTransition(
-                duracionTransicionImagen, imgGato2);
-        ocultarImagenDos.setFromValue(1.0);
-        ocultarImagenDos.setToValue(0.0);
+        FadeTransition hideImageTwo = new FadeTransition(
+                durationTransitionImage, imgLoop2);
+        hideImageTwo.setFromValue(1.0);
+        hideImageTwo.setToValue(0.0);
         
-        FadeTransition ocultarImagenUno = new FadeTransition(
-                duracionTransicionImagen, imgGato1);
-        ocultarImagenUno.setFromValue(1.0);
-        ocultarImagenUno.setToValue(0.0);
+        FadeTransition hideImageOne = new FadeTransition(
+                durationTransitionImage, imgLoop1);
+        hideImageOne.setFromValue(1.0);
+        hideImageOne.setToValue(0.0);
         
-        FadeTransition aparecerImagenDos = new FadeTransition(
-                duracionTransicionImagen, imgGato2);
-        aparecerImagenDos.setFromValue(0.0);
-        aparecerImagenDos.setToValue(1.0);
+        FadeTransition imageTwoAppear = new FadeTransition(
+                durationTransitionImage, imgLoop2);
+        imageTwoAppear.setFromValue(0.0);
+        imageTwoAppear.setToValue(1.0);
         
-        PauseTransition pausaImagen1Visible = new PauseTransition(duracionTiempoPausa);
-        PauseTransition pausaImagen2Visible = new PauseTransition(duracionTiempoPausa);
+        PauseTransition pauseImage1ToVisible = new PauseTransition(durationPauseTime);
+        PauseTransition pauseImage2ToVisible = new PauseTransition(durationPauseTime);
         
-        SequentialTransition secuenciaInfinita = new SequentialTransition(
-            pausaImagen2Visible,
+        SequentialTransition infiniteLoop = new SequentialTransition(
+            pauseImage2ToVisible,
             
-            new javafx.animation.ParallelTransition(aparecerImagenUno, ocultarImagenDos), pausaImagen1Visible,
+            new javafx.animation.ParallelTransition(imageOneAppear, hideImageTwo), pauseImage1ToVisible,
             
-            new javafx.animation.ParallelTransition(ocultarImagenUno, aparecerImagenDos)
+            new javafx.animation.ParallelTransition(hideImageOne, imageTwoAppear)
         );
         
-        secuenciaInfinita.setCycleCount(Animation.INDEFINITE);
-        secuenciaInfinita.play();
+        infiniteLoop.setCycleCount(Animation.INDEFINITE);
+        infiniteLoop.play();
         
     }    
 
     @FXML
-    private void handleBtnIngresar(ActionEvent event) {
+    private void handleBtnLogin(ActionEvent event) {
+        String userCode = txtUserCode.getText();
+        String password = txtPassword.getText();
+        if(areFieldsValid()){
+            validateCredentials(userCode, password);
+        }
+    }
+    
+    private void validateCredentials(String userCode, String password){
+        LoginAuthentication loginAuthentication = 
+                new LoginAuthentication(new AuthenticationDAO());
+        try{
+            Authentication response = 
+                loginAuthentication.verifyCredentials(userCode, password);
+            if(response.isPasswordExpired()){
+                Utils.showSimpleAlert("Contraseña vencida", 
+                        "Su contraseña ha vencido, se le recomienda "
+                                + "cambiar de contraseña lo antes posible.", 
+                        Alert.AlertType.INFORMATION);
+            }
+            if(response.isIsCredentialsValid() && response.isIsActive()){
+                Utils.showSimpleAlert("Credenciales correctas", 
+                        response.getMessage(), Alert.AlertType.INFORMATION);
+                goToMainMenu(response.getUserToVerify());
+            }else{
+                Utils.showSimpleAlert("Lo sentimos.", 
+                        response.getMessage(), Alert.AlertType.WARNING);
+            }
+        }catch(RuntimeException ex){
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.ERROR);
+        }
         
     }
+    
+    private boolean areFieldsValid(){
+        boolean esValido = true;
+        lblUserCodeError.setText("");
+        lblPasswordError.setText("");
+        if(txtUserCode.getText().isEmpty()){
+            lblUserCodeError.setText("El número de personal es obligatorio");
+            esValido = false;
+        }
+        if(txtPassword.getText().isEmpty()){
+            lblPasswordError.setText("La contrasena es obligatoria");
+            esValido = false;
+        }
+        return esValido;
+    }
+    
+    private void goToMainMenu(User user){
+        try {
+            Stage stage = (Stage) txtUserCode.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLMainMenu.fxml"));
+            Parent view = loader.load();
+            FXMLMainMenuController controller = loader.getController();
+            controller.initializeInfo(user);
+            
+            Scene escena = new Scene(view);
+            stage.setScene(escena);
+            stage.setTitle("Coordinacion Medica - " + user.getRole());
+            stage.show();
+        } catch (IOException ex) {
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.WARNING);
+        }
+        
+    }
+    
     
 }
