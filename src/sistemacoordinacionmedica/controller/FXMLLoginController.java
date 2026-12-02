@@ -119,19 +119,19 @@ public class FXMLLoginController implements Initializable {
         try{
             Authentication response = 
                 loginAuthentication.verifyCredentials(userCode, password);
-            if(response.isPasswordExpired()){
-                Utils.showSimpleAlert("Contraseña vencida", 
-                        "Su contraseña ha vencido, se le recomienda "
-                                + "cambiar de contraseña lo antes posible.", 
-                        Alert.AlertType.INFORMATION);
-            }
-            if(response.isIsCredentialsValid() && response.isIsActive()){
+            if(response.isIsCredentialsValid() && response.isIsActive() && !response.isPasswordExpired()){
                 Utils.showSimpleAlert("Credenciales correctas", 
                         response.getMessage(), Alert.AlertType.INFORMATION);
                 goToMainMenu(response.getUserToVerify());
             }else{
                 Utils.showSimpleAlert("Lo sentimos.", 
                         response.getMessage(), Alert.AlertType.WARNING);
+                // TODO: Si el flujo lleva a cambiar contraseña, ir a la ventana cambiar contraseña
+                /*
+                if(response.isPasswordExpired()){
+                    
+                }
+                */
             }
         }catch(RuntimeException ex){
             Utils.showSimpleAlert("Error", 

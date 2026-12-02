@@ -1,11 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLManageSubjectsController">
-    
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="sistemacoordinacionmedica.controller.FXMLManageSubjectsController">
+   <children>
+      <Pane prefHeight="60.0" prefWidth="600.0" style="-fx-background-color: #000000;">
+         <children>
+            <Label layoutX="31.0" layoutY="15.0" text="Administración de materias" textFill="WHITE">
+               <font>
+                  <Font name="Humnst777 Blk BT Black Italic" size="24.0" />
+               </font>
+            </Label>
+            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#cerrarVentana" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/icons8-undo-48.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+      <TextField fx:id="txtSearchSubject" layoutX="59.0" layoutY="77.0" promptText="Ej. Juan Escutia" />
+      <Button fx:id="btnSearch" layoutX="222.0" layoutY="77.0" mnemonicParsing="false" text="Buscar" />
+      <Button fx:id="btnInsertSubject" layoutX="316.0" layoutY="77.0" mnemonicParsing="false" text="Dar alta" />
+      <Button fx:id="btnEditSubject" layoutX="393.0" layoutY="77.0" mnemonicParsing="false" text="Editar" />
+      <Button fx:id="btnDisableSubject" layoutX="458.0" layoutY="77.0" mnemonicParsing="false" text="Dar baja" />
+      <TableView fx:id="tbvSubjects" layoutX="13.0" layoutY="112.0" prefHeight="282.0" prefWidth="574.0">
+         <columns>
+            <TableColumn fx:id="colName" prefWidth="112.0" text="Nombre" />
+            <TableColumn fx:id="colDescription" prefWidth="461.0" text="Descripcion" />
+         </columns>
+      </TableView>
+   </children>
 </AnchorPane>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="sistemacoordinacionmedica.controller.FXMLManageCoursesController">
+   <children>
+      <Pane prefHeight="60.0" prefWidth="600.0" style="-fx-background-color: #000000;">
+         <children>
+            <Label layoutX="31.0" layoutY="15.0" text="Administración de cursos" textFill="WHITE">
+               <font>
+                  <Font name="Humnst777 Blk BT Black Italic" size="24.0" />
+               </font>
+            </Label>
+            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#cerrarVentana" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/icons8-undo-48.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+      <TextField fx:id="txtSearchCourse" layoutX="59.0" layoutY="77.0" promptText="Ej. Juan Escutia" />
+      <Button fx:id="btnSearch" layoutX="222.0" layoutY="77.0" mnemonicParsing="false" text="Buscar" />
+      <Button fx:id="btnInsert" layoutX="316.0" layoutY="77.0" mnemonicParsing="false" text="Dar alta" />
+      <Button fx:id="btnEdit" layoutX="393.0" layoutY="77.0" mnemonicParsing="false" text="Editar" />
+      <Button fx:id="btnDisable" layoutX="458.0" layoutY="77.0" mnemonicParsing="false" text="Dar baja" />
+      <TableView fx:id="tbvCourses" layoutX="13.0" layoutY="112.0" prefHeight="282.0" prefWidth="574.0">
+         <columns>
+            <TableColumn fx:id="colCode" prefWidth="68.0" text="Clave" />
+            <TableColumn fx:id="colName" prefWidth="143.0" text="Nombre" />
+            <TableColumn fx:id="colRoom" prefWidth="52.0" text="Cupo" />
+            <TableColumn fx:id="colDescription" prefWidth="246.0" text="Descripción" />
+            <TableColumn fx:id="colIsActive" prefWidth="64.0" text="Activo" />
+         </columns>
+      </TableView>
+   </children>
+</AnchorPane>

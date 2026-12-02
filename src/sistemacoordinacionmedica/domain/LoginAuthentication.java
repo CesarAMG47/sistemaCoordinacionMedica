@@ -36,6 +36,7 @@ public class LoginAuthentication {
     public Authentication verifyCredentials(String userCode, String password) throws RuntimeException {
         Authentication authenticationResponse = new Authentication();
 
+        // Medida de seguridad, por si se aceptan campos nulos
         if (userCode == null || password == null || userCode.isEmpty() || password.isEmpty()) {
             authenticationResponse.setIsCredentialsValid(false);
             authenticationResponse.setMessage("Los campos no están en el formato solicitado.");
@@ -44,27 +45,32 @@ public class LoginAuthentication {
 
         String normalizedCode = userCode.trim();
         String encodedPassword = Utils.encodeToSHA256(password);
-        int authenticatedUserId = authenticationRepository.verifyCredentials(normalizedCode, encodedPassword);
+        int authenticatedUserId = authenticationRepository.
+                verifyCredentials(normalizedCode, encodedPassword);
 
+        // Si el código del usuario o contraseña no coinciden después de verificar credenciales:
         if (authenticatedUserId == INVALID_USER_ID || authenticatedUserId == INCORRECT_CREDENTIALS) {
             authenticationResponse.setIsCredentialsValid(false);
-            authenticationResponse.setMessage("Clave o contraseña incorrectas, verifique la información.");
+            authenticationResponse.setMessage("Clave o contraseña incorrectas, "
+                    + "verifique la información.");
             return authenticationResponse;
         }
 
+    // Verificacion de estado del usuario
         UserStatus userStatus = authenticationRepository.verifyUserStatus(authenticatedUserId);
         if (userStatus == null || userStatus.getStatus() == null) {
             authenticationResponse.setIsCredentialsValid(false);
-            authenticationResponse.setMessage("Clave o contraseña incorrectas, verifique la información.");
+            authenticationResponse.setMessage("Fallo al momento de verificar su estado en el sistema.");
             return authenticationResponse;
         }
-
+        
         String normalizedStatus = userStatus.getStatus().trim();
 
         if (STATUS_DEACTIVATED.equalsIgnoreCase(normalizedStatus)) {
             authenticationResponse.setIsCredentialsValid(false);
             authenticationResponse.setIsActive(false);
-            authenticationResponse.setMessage("Clave o contraseña incorrectas, verifique la información.");
+            authenticationResponse.setMessage("Clave o contraseña incorrectas, "
+                    + "verifique la información.");
             return authenticationResponse;
         }
 
@@ -76,27 +82,33 @@ public class LoginAuthentication {
             return authenticationResponse;
         }
 
+        // Auxiliar para si el estado regresado es cualquiera que no entre dentro de ninguno establecido
         if (!STATUS_ACTIVE.equalsIgnoreCase(normalizedStatus)) {
             authenticationResponse.setIsCredentialsValid(false);
             authenticationResponse.setIsActive(false);
-            authenticationResponse.setMessage("Clave o contraseña incorrectas, verifique la información.");
+            authenticationResponse.setMessage("La información obtenida es errónea. "
+                    + "Consulte a un administrativo sobre su registro.");
             return authenticationResponse;
         }
 
+    // Si pasó todas las verficaciones, se toma como un usuario válido
         User userInfo = authenticationRepository.obtainUserInfo(authenticatedUserId);
+        
         if (userInfo == null) {
             authenticationResponse.setIsCredentialsValid(false);
-            authenticationResponse.setMessage("Clave o contraseña incorrectas, verifique la información.");
+            authenticationResponse.setMessage("Fallo al intentar identificar su información.");
             return authenticationResponse;
         }
 
+    // Auxiliar para si el rol obtenido del usuario es cualquiera que no esté dentro de los establecidos
         if (!isRoleCodeValid(userInfo, normalizedCode)) {
             authenticationResponse.setIsCredentialsValid(false);
-            authenticationResponse.setMessage("Clave o contraseña incorrectas, verifique la información.");
+            authenticationResponse.setMessage("La información obtenida es errónea. "
+                    + "Consulte a un administrativo sobre su registro.");
             return authenticationResponse;
         }
 
-        // Si la contraseña ha tenido más de 30 días sin cambiar:
+    // Si la contraseña ha tenido más de 30 días sin cambiar:
         boolean passwordExpired = isPasswordExpired(userStatus.getLastPasswordChange());
         authenticationResponse.setIsCredentialsValid(true);
         authenticationResponse.setIsActive(true);
@@ -106,12 +118,15 @@ public class LoginAuthentication {
         if (passwordExpired) {
             authenticationResponse.setMessage("Su contraseña ha caducado (más de 30 días). Debe actualizarla para continuar.");
         } else {
-            authenticationResponse.setMessage("Bienvenid@ " + userInfo.getFirstName() + " al sistema de coordinación médica.");
+            authenticationResponse.setMessage("Bienvenid@ " + userInfo.getFirstName() 
+                    + " " + userInfo.getLastNameFirst() + 
+                    " al sistema de coordinación médica.");
         }
 
         return authenticationResponse;
     }
 
+    // Función para determinar si el rol rescatado del usuario es consistente a los establecidos 
     private boolean isRoleCodeValid(User userInfo, String providedCode) {
         if (userInfo.getRole() == null) {
             return false;
