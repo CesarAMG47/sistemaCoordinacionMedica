@@ -14,10 +14,6 @@ import sistemacoordinacionmedica.domain.pojo.User;
  */
 public interface IUserRepository {
         
-    public MethodResult insertUser(User user) throws RuntimeException;
-    
-    public MethodResult editUser(User user) throws RuntimeException;
-    
-    public MethodResult disableUser(int userId) throws RuntimeException;
+    public int insertUser(User user, String passwordHash) throws RuntimeException;
     
 }

@@ -4,13 +4,28 @@
  */
 package sistemacoordinacionmedica.controller;
 
+import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Cursor;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import static javafx.stage.Modality.APPLICATION_MODAL;
+import javafx.stage.Stage;
+import sistemacoordinacionmedica.SistemaCoordinacionMedica;
 import sistemacoordinacionmedica.domain.pojo.User;
+import sistemacoordinacionmedica.utils.Utils;
 
 /**
  * FXML Controller class
@@ -20,12 +35,23 @@ import sistemacoordinacionmedica.domain.pojo.User;
 public class FXMLMainMenuController implements Initializable {
 
     private User userInfo;
+    
     @FXML
     private Label lblUser;
     @FXML
     private Label lblRole;
     @FXML
     private Pane panAdministrative;
+    @FXML
+    private Button btnLogOut;
+    @FXML
+    private Button btnSubject;
+    @FXML
+    private Button btnCourse;
+    @FXML
+    private Button btnWeeklySchedule;
+    @FXML
+    private Button btnStudent;
     
     /**
      * Initializes the controller class.
@@ -46,5 +72,90 @@ public class FXMLMainMenuController implements Initializable {
             lblRole.setText("Rol: " + userInfo.getRole());
         }
     }
+
+    @FXML
+    private void handleLogOut() {
+        Alert alertLogOut = new Alert(Alert.AlertType.CONFIRMATION);
+        alertLogOut.setTitle("Cerrar sesión");
+        alertLogOut.setHeaderText(null);
+        alertLogOut.setResizable(false);
+        alertLogOut.setContentText("¿Está segur@ de cerrar sesión?");
+
+        Optional<ButtonType> result = alertLogOut.showAndWait();
+        ButtonType btnResult = result.orElse(ButtonType.CANCEL);
+
+        if (btnResult == ButtonType.OK) {
+            goToLogin();
+        } else {
+            alertLogOut.close();
+        }
+    }
+
+    @FXML
+    private void handleGoToManageSubjects(ActionEvent event) {
+        
+    }
+
+    @FXML
+    private void handleGoToManageCourses(ActionEvent event) {
+    }
+
+    @FXML
+    private void handleGoToManageSchedule(ActionEvent event) {
+    }
+
+    @FXML
+    private void handleGoToManageStudents(ActionEvent event) {
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(""
+                    + "/sistemacoordinacionmedica/ui/FXMLManageStudents.fxml"));
+            Parent vista = loader.load();
+            FXMLManageStudentsController controller = loader.getController();
+            controller.getInfoStaff(userInfo.getUserId());
+            // Al ser una interfaz, se pasa directamente mediante this
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            // Se puede crear un objeto Stage para reemplazar al primaryStage
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(APPLICATION_MODAL);
+            secondaryStage.setTitle("Administracion de Estudiantes");
+            secondaryStage.showAndWait();
+        }catch (IOException ex){
+            ex.printStackTrace();
+        }
+    }
+    
+    private void goToLogin(){
+        try {
+            Stage stage = (Stage) lblUser.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLLogin.fxml"));
+            Parent view = loader.load();
+            FXMLLoginController controller = loader.getController();
+            
+            Scene escena = new Scene(view);
+            stage.setScene(escena);
+            stage.setTitle("Iniciar sesión");
+            stage.show();
+        } catch (IOException ex) {
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.WARNING);
+        }
+    }
+
+    @FXML
+    private void handleOnMouseEntered(MouseEvent event) {
+        Stage stage = (Stage) lblUser.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.HAND);
+    }
+
+    @FXML
+    private void handleOnMouseExit(MouseEvent event) {
+        Stage stage = (Stage) lblUser.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.DEFAULT);
+    }
+    
     
 }

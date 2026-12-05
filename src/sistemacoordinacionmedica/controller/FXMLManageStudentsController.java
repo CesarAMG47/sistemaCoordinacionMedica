@@ -5,15 +5,29 @@
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Cursor;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.StudentUserDomain;
+import sistemacoordinacionmedica.domain.pojo.StudentUser;
+import sistemacoordinacionmedica.model.dao.StudentUserDAO;
+import sistemacoordinacionmedica.utils.Utils;
 
 /**
  * FXML Controller class
@@ -22,6 +36,11 @@ import javafx.scene.input.MouseEvent;
  */
 public class FXMLManageStudentsController implements Initializable {
 
+    int staffUserId;
+    ObservableList<StudentUser> studentObservableList;
+    StudentUserDomain studentUserDomain;
+    final Map<Integer, String> areaNamesById = new HashMap<>();
+    
     @FXML
     private ImageView imgGoBack;
     @FXML
@@ -35,32 +54,87 @@ public class FXMLManageStudentsController implements Initializable {
     @FXML
     private Button btnDisable;
     @FXML
-    private TableView<?> tbvCourses;
+    private TableView<StudentUser> tbvStudents;
     @FXML
-    private TableColumn<?, ?> colCode;
+    private TableColumn colCode;
     @FXML
-    private TableColumn<?, ?> colName;
+    private TableColumn colName;
     @FXML
-    private TableColumn<?, ?> colLastNameFirst;
+    private TableColumn colLastNameFirst;
     @FXML
-    private TableColumn<?, ?> colLastNameSecond;
+    private TableColumn colLastNameSecond;
     @FXML
-    private TableColumn<?, ?> colEmail;
+    private TableColumn colEmail;
     @FXML
-    private TableColumn<?, ?> colArea;
+    private TableColumn colArea;
     @FXML
-    private TableColumn<?, ?> colYearIntroduction;
+    private TableColumn colYearIntroduction;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        studentUserDomain = new StudentUserDomain(new StudentUserDAO());
+        configureStudentsTableView();
     }    
 
+    
+    private void configureStudentsTableView(){
+        colCode.setCellValueFactory(new PropertyValueFactory("studentCode"));
+        colName.setCellValueFactory(new PropertyValueFactory("firstName"));
+        colLastNameFirst.setCellValueFactory(new PropertyValueFactory("lastNameFirst"));
+        colLastNameSecond.setCellValueFactory(new PropertyValueFactory("lastNameSecond"));
+        colEmail.setCellValueFactory(new PropertyValueFactory("email"));
+        colArea.setCellValueFactory(new PropertyValueFactory("idArea"));
+        colYearIntroduction.setCellValueFactory(new PropertyValueFactory("entryDate"));
+    }
+    
+    private void loadTableViewData(){
+        studentObservableList = FXCollections.observableArrayList();
+        try{
+            List<StudentUser> studentsList = studentUserDomain.listAllStudents();
+            studentObservableList.addAll(studentsList);
+            tbvStudents.setItems(studentObservableList);
+            if(studentsList.isEmpty()){
+                Utils.showSimpleAlert("Advertencia", 
+                        "La lista de estudiantes está vacía. Puede registrarlos usando la opción Dar Alta.", 
+                        Alert.AlertType.INFORMATION);
+            }
+        }catch(RuntimeException ex){
+            Utils.showSimpleAlert("Error", ex.getMessage(), Alert.AlertType.ERROR);
+            closeWindow();
+        }
+    }
+
+    void getInfoStaff(int userId) {
+        this.staffUserId = userId;
+        loadTableViewData();
+    }
+    
+    private void closeWindow() {
+        ((Stage) tbvStudents.getScene().getWindow()).close();
+    }
+    
+    
+    
     @FXML
-    private void cerrarVentana(MouseEvent event) {
+    private void handleOnMouseEntered(MouseEvent event) {
+        Stage stage = (Stage) tbvStudents.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.HAND);
+    }
+
+    @FXML
+    private void handleOnMouseExit(MouseEvent event) {
+        Stage stage = (Stage) tbvStudents.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.DEFAULT);
+    }
+
+    @FXML
+    private void handleCloseWindow(MouseEvent event) {
+        ((Stage) tbvStudents.getScene().getWindow()).close();
     }
     
 }

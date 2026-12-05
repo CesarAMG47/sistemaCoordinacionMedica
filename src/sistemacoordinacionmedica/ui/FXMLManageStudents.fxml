@@ -20,7 +20,7 @@
                   <Font name="Humnst777 Blk BT Black Italic" size="24.0" />
                </font>
             </Label>
-            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#cerrarVentana" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#handleCloseWindow" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/icons8-undo-48.png" />
                </image>
@@ -28,11 +28,11 @@
          </children>
       </Pane>
       <TextField fx:id="txtSearchStudent" layoutX="59.0" layoutY="77.0" promptText="Ej. Juan Escutia" />
-      <Button fx:id="btnSearch" layoutX="222.0" layoutY="77.0" mnemonicParsing="false" text="Buscar" />
-      <Button fx:id="btnInsert" layoutX="316.0" layoutY="77.0" mnemonicParsing="false" text="Dar alta" />
-      <Button fx:id="btnEdit" layoutX="393.0" layoutY="77.0" mnemonicParsing="false" text="Editar" />
-      <Button fx:id="btnDisable" layoutX="458.0" layoutY="77.0" mnemonicParsing="false" text="Dar baja" />
-      <TableView fx:id="tbvCourses" layoutY="112.0" prefHeight="282.0" prefWidth="600.0">
+      <Button fx:id="btnSearch" layoutX="222.0" layoutY="77.0" mnemonicParsing="false" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Buscar" />
+      <Button fx:id="btnInsert" layoutX="316.0" layoutY="77.0" mnemonicParsing="false" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Dar alta" />
+      <Button fx:id="btnEdit" layoutX="393.0" layoutY="77.0" mnemonicParsing="false" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Editar" />
+      <Button fx:id="btnDisable" layoutX="458.0" layoutY="77.0" mnemonicParsing="false" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Dar baja" />
+      <TableView fx:id="tbvStudents" layoutY="112.0" prefHeight="282.0" prefWidth="600.0">
          <columns>
             <TableColumn fx:id="colCode" prefWidth="68.0" text="Matricula" />
             <TableColumn fx:id="colName" prefWidth="103.0" text="Nombre" />
