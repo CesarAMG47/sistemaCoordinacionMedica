@@ -4,6 +4,7 @@
  */
 package sistemacoordinacionmedica.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.List;
@@ -11,9 +12,12 @@ import java.util.Map;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Cursor;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -24,6 +28,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.SistemaCoordinacionMedica;
 import sistemacoordinacionmedica.domain.StudentUserDomain;
 import sistemacoordinacionmedica.domain.pojo.StudentUser;
 import sistemacoordinacionmedica.model.dao.StudentUserDAO;
@@ -135,6 +140,33 @@ public class FXMLManageStudentsController implements Initializable {
     @FXML
     private void handleCloseWindow(MouseEvent event) {
         ((Stage) tbvStudents.getScene().getWindow()).close();
+    }
+
+    @FXML
+    private void handleGoToInsertStudent(ActionEvent event) {
+        try {
+            Stage stage = (Stage) tbvStudents.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLInsertStudent.fxml"));
+            Parent view = loader.load();
+            FXMLInsertStudentController controller = loader.getController();
+            controller.initializeInfo(staffUserId);
+            
+            Scene escena = new Scene(view);
+            stage.setScene(escena);
+            stage.setTitle("Registrar estudiante");
+            stage.show();
+        } catch (IOException ex) {
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.WARNING);
+        }
+    }
+
+    @FXML
+    private void handleGoToEditStudent(ActionEvent event) {
+    }
+
+    @FXML
+    private void handleDisableStudent(ActionEvent event) {
     }
     
 }
