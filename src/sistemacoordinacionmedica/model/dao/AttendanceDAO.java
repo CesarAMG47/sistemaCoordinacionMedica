@@ -10,5 +10,5 @@ package sistemacoordinacionmedica.model.dao;
  * @author estud
  */
 public class AttendanceDAO {
-
+    
 }

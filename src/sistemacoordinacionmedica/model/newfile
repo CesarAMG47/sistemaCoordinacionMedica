@@ -840,3 +840,52 @@ UNLOCK TABLES;
 
 -- Dump completed on 2026-12-01 18:39:52
 
+TIPO OFICIO
+05 Gestionar tipo oficio
+HORARIO GUARDIA
+09 Gestionar horario guardia
+HORARIO CURSO
+10 Gestionar horario curso
+TIPO ESTADÍSTICA
+16 Gestionar tipo estadística
+INCIDENCIA DE HORARIO
+19 Gestionar incidencia de horario
+GUARDIA 
+38 gestionar guardia
+39 asignar guardia a estudiante
+SOLICITUD INSCRIPCIÓN
+42 gestionar solicitud inscripción
+
+login
+    estudiantemain
+        asistencia
+            registro
+            generar incidencia de horario
+        incidencia de horario
+            agregar
+            editar
+            eliminar
+            tabla de consulta
+        inscripcion
+            agregar
+    personalmain
+        oficio
+            tipo oficio
+                agregar
+                editar
+                eliminar
+                tabla de consulta
+            guardia
+                agregar
+                eliminar
+                editar(horario guardia)
+                tabla de consulta
+                asignar guardia a estudiante
+            curso
+                editar(gestionar horario curso)
+            reporte estadistica
+                tipo estadistica
+                    agregar
+                    editar
+                    eliminar
+                    tabla de consulta
