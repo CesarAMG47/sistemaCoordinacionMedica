@@ -141,8 +141,61 @@ public class StudentUserDAO implements IStudentUserRepository {
     }
 
     @Override
-    public MethodResult editStudent(StudentUser user) throws RuntimeException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public MethodResult editStudent(StudentUser student) throws RuntimeException {
+        MethodResult methodResult = new MethodResult();
+        int targetId = student.getStudentId() > INVALID_ID
+                ? student.getStudentId()
+                : student.getUserId();
+
+        UserDAO userDao = new UserDAO();
+        boolean userUpdated = userDao.updateUser(student);
+
+        if (!userUpdated) {
+            methodResult.setError(true);
+            methodResult.setMensaje("No fue posible actualizar los datos base del usuario.");
+            return methodResult;
+        }
+
+        String sqlQuery = "UPDATE estudiante SET "
+                + "matricula = ?, "
+                + "anioResidencia = ?, "
+                + "idArea = ? "
+                + "WHERE idEstudiante = ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+            PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setString(1, student.getStudentCode());
+        
+            if (student.getEntryDate() != null) {
+                preparedStatement.setDate(2, Date.valueOf(student.getEntryDate()));
+            } else {
+                preparedStatement.setNull(2, Types.DATE);
+            }
+
+            if (student.getAreaId() > INVALID_ID) {
+                preparedStatement.setInt(3, student.getAreaId());
+            } else {
+                preparedStatement.setNull(3, Types.INTEGER);
+            }
+
+            preparedStatement.setInt(4, targetId);
+
+            int affectedRows = preparedStatement.executeUpdate();
+            if (targetId > INVALID_ID && affectedRows > 0) {
+                methodResult.setError(false);
+                methodResult.setMensaje("Los datos del estudiante se actualizaron correctamente.");
+            } else {
+                methodResult.setError(true);
+                methodResult.setMensaje("No fue posible actualizar los datos del estudiante.");
+            }
+        
+            return methodResult;
+        } catch (SQLException ex) {
+            throw new RuntimeException(
+                    "Ocurrió un error al actualizar los datos del estudiante "
+                            + "en la base de datos.", ex);
+        }
     }
 
     @Override

@@ -15,20 +15,18 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 import javafx.util.StringConverter;
 import sistemacoordinacionmedica.SistemaCoordinacionMedica;
 import sistemacoordinacionmedica.domain.AreaDomain;
@@ -55,7 +53,6 @@ public class FXMLInsertStudentController implements Initializable {
     private static final int NO_AREA_SELECTED = 0;
     private static final int DEFAULT_STUDENT_ROLE_ID = 3;
     private static final int DEFAULT_ACTIVE_STATUS_ID = 1;
-    private static final String HASH_ALGORITHM = "SHA-256";
     
     @FXML
     private ImageView imgGoBack;
@@ -142,7 +139,8 @@ public class FXMLInsertStudentController implements Initializable {
     private void goToManageStudents() {
         try {
             Stage stage = (Stage) txtName.getScene().getWindow();
-            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLManageStudents.fxml"));
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.
+                    getResource("ui/FXMLManageStudents.fxml"));
             Parent view = loader.load();
             FXMLManageStudentsController controller = loader.getController();
             controller.getInfoStaff(staffUserId);
@@ -235,6 +233,20 @@ public class FXMLInsertStudentController implements Initializable {
                     "Ocurrió un error al intentar registrar al estudiante.", 
                     Alert.AlertType.ERROR);
         }
+    }
+    
+    @FXML
+    private void handleOnMouseEntered(MouseEvent event) {
+        Stage stage = (Stage) txtName.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.HAND);
+    }
+
+    @FXML
+    private void handleOnMouseExit(MouseEvent event) {
+        Stage stage = (Stage) txtName.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.DEFAULT);
     }
     
 }
