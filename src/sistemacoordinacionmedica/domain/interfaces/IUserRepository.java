@@ -16,4 +16,6 @@ public interface IUserRepository {
         
     public int insertUser(User user, String passwordHash) throws RuntimeException;
     
+    public boolean updateUser(User user) throws RuntimeException;
+    
 }

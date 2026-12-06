@@ -23,6 +23,7 @@ public class UserDAO implements IUserRepository{
 
     private static final int FIRST_COLUMN_INDEX = 1;
     private static final int NO_GENERATED_ID = 0;
+    private static final int INVALID_ID = 0;
 
     @Override
     public int insertUser(User user, String hashedPassword) throws RuntimeException {
@@ -71,6 +72,34 @@ public class UserDAO implements IUserRepository{
             return NO_GENERATED_ID;
         } catch (SQLException sqlException) {
             throw new RuntimeException("Ocurrió un error al registrar el usuario en la base de datos.", sqlException);
+        }
+    }
+
+    @Override
+    public boolean updateUser(User user) throws RuntimeException {
+        int targetUserId = user.getUserId();
+        String sqlQuery = "UPDATE usuario SET "
+                + "nombre = ?, "
+                + "apellidoPaterno = ?, "
+                + "apellidoMaterno = ?, "
+                + "correoElectronico = ? "
+                + "WHERE idUsuario = ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setString(1, user.getFirstName());
+            preparedStatement.setString(2, user.getLastNameFirst());
+            preparedStatement.setString(3, user.getLastNameSecond());
+            preparedStatement.setString(4, user.getEmail());
+            preparedStatement.setInt(5, targetUserId);
+
+            int affectedRows = preparedStatement.executeUpdate();
+            return targetUserId > INVALID_ID && affectedRows > 0;
+        } catch (SQLException sqlException) {
+            throw new RuntimeException(
+                    "Ocurrió un error al actualizar los datos del usuario en la base de datos.",
+                    sqlException);
         }
     }
     

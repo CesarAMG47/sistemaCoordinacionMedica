@@ -21,7 +21,7 @@
                   <Font name="Humnst777 Blk BT Black Italic" size="24.0" />
                </font>
             </Label>
-            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#handleGoToManageStudents" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#handleGoToManageStudents" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/icons8-undo-48.png" />
                </image>
@@ -81,6 +81,6 @@
          </font>
       </Label>
       <DatePicker fx:id="dtpEntryDate" layoutX="398.0" layoutY="262.0" />
-      <Button fx:id="btnInsert" layoutX="424.0" layoutY="328.0" mnemonicParsing="false" onAction="#handleInsertStudent" text="Registrar estudiante" />
+      <Button fx:id="btnInsert" layoutX="424.0" layoutY="328.0" mnemonicParsing="false" onAction="#handleInsertStudent" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Registrar estudiante" />
    </children>
 </AnchorPane>

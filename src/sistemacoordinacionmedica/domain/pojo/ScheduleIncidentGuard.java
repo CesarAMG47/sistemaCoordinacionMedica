@@ -8,6 +8,6 @@ package sistemacoordinacionmedica.domain.pojo;
  *
  * @author estud
  */
-public class ScheduleIncident {
+public class ScheduleIncidentGuard {
     
 }
