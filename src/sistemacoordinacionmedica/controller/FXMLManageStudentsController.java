@@ -45,6 +45,7 @@ public class FXMLManageStudentsController implements Initializable {
     ObservableList<StudentUser> studentObservableList;
     StudentUserDomain studentUserDomain;
     final Map<Integer, String> areaNamesById = new HashMap<>();
+    StudentUser selectedStudent; 
     
     @FXML
     private ImageView imgGoBack;
@@ -83,7 +84,6 @@ public class FXMLManageStudentsController implements Initializable {
         studentUserDomain = new StudentUserDomain(new StudentUserDAO());
         configureStudentsTableView();
     }    
-
     
     private void configureStudentsTableView(){
         colCode.setCellValueFactory(new PropertyValueFactory("studentCode"));
@@ -91,7 +91,7 @@ public class FXMLManageStudentsController implements Initializable {
         colLastNameFirst.setCellValueFactory(new PropertyValueFactory("lastNameFirst"));
         colLastNameSecond.setCellValueFactory(new PropertyValueFactory("lastNameSecond"));
         colEmail.setCellValueFactory(new PropertyValueFactory("email"));
-        colArea.setCellValueFactory(new PropertyValueFactory("idArea"));
+        colArea.setCellValueFactory(new PropertyValueFactory("areaId"));
         colYearIntroduction.setCellValueFactory(new PropertyValueFactory("entryDate"));
     }
     
@@ -120,27 +120,6 @@ public class FXMLManageStudentsController implements Initializable {
     private void closeWindow() {
         ((Stage) tbvStudents.getScene().getWindow()).close();
     }
-    
-    
-    
-    @FXML
-    private void handleOnMouseEntered(MouseEvent event) {
-        Stage stage = (Stage) tbvStudents.getScene().getWindow();
-        Scene scene = stage.getScene();
-        scene.setCursor(Cursor.HAND);
-    }
-
-    @FXML
-    private void handleOnMouseExit(MouseEvent event) {
-        Stage stage = (Stage) tbvStudents.getScene().getWindow();
-        Scene scene = stage.getScene();
-        scene.setCursor(Cursor.DEFAULT);
-    }
-
-    @FXML
-    private void handleCloseWindow(MouseEvent event) {
-        ((Stage) tbvStudents.getScene().getWindow()).close();
-    }
 
     @FXML
     private void handleGoToInsertStudent(ActionEvent event) {
@@ -163,10 +142,56 @@ public class FXMLManageStudentsController implements Initializable {
 
     @FXML
     private void handleGoToEditStudent(ActionEvent event) {
+        selectedStudent = tbvStudents.getSelectionModel().getSelectedItem();
+
+        if (selectedStudent == null) {
+            Utils.showSimpleAlert("Selección requerida",
+                "Debe seleccionar un estudiante de la tabla para editarlo.", 
+                Alert.AlertType.WARNING);
+            return;
+        }
+        goToEditStudent();
+    }
+    
+    private void goToEditStudent(){
+        try {
+            Stage stage = (Stage) tbvStudents.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLEditStudent.fxml"));
+            Parent view = loader.load();
+            FXMLEditStudentController controller = loader.getController();
+            controller.getSelectedStudentAndStaff(selectedStudent, staffUserId);
+            
+            Scene escena = new Scene(view);
+            stage.setScene(escena);
+            stage.setTitle("Editar estudiante");
+            stage.show();
+        } catch (IOException ex) {
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.WARNING);
+        }
     }
 
     @FXML
     private void handleDisableStudent(ActionEvent event) {
+    }
+    
+    @FXML
+    private void handleOnMouseEntered(MouseEvent event) {
+        Stage stage = (Stage) tbvStudents.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.HAND);
+    }
+
+    @FXML
+    private void handleOnMouseExit(MouseEvent event) {
+        Stage stage = (Stage) tbvStudents.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.DEFAULT);
+    }
+
+    @FXML
+    private void handleCloseWindow(MouseEvent event) {
+        ((Stage) tbvStudents.getScene().getWindow()).close();
     }
     
 }

@@ -40,11 +40,50 @@ public class StudentUserDomain {
 
         return contract.insertStudent(student, hashedPassword);
     }
-
-    
     
     public MethodResult validateStudentForRegistration(
-            StudentUser student, String rawPassword, String hashedPassword) {
+        StudentUser student, String rawPassword, String hashedPassword) {
+        MethodResult commonValidation = validateCommonStudentFields(student);
+        if (commonValidation.isError()) {
+            return commonValidation;
+        }
+
+        MethodResult result = new MethodResult();
+
+        if (rawPassword == null || rawPassword.isEmpty()) {
+            result.setError(true);
+            result.setMensaje("La contraseña del estudiante es obligatoria.");
+            return result;
+        }
+
+        if (!PASSWORD_PATTERN.matcher(rawPassword).matches()) {
+            result.setError(true);
+            result.setMensaje("La contraseña debe tener exactamente 8 caracteres, al menos una mayúscula, "
+                    + "un número y un carácter especial.");
+            return result;
+        }
+
+        if (hashedPassword == null || hashedPassword.trim().isEmpty()) {
+            result.setError(true);
+            result.setMensaje("No fue posible procesar la contraseña del estudiante.");
+            return result;
+        }
+
+        result.setError(false);
+        result.setMensaje("Datos válidos.");
+        return result;
+    }
+    
+    public MethodResult editStudent(StudentUser student) throws RuntimeException {
+            MethodResult validationResult = validateStudentForUpdate(student);
+        if (validationResult.isError()) {
+            return validationResult;
+        }
+
+        return contract.editStudent(student);
+    }
+
+    public MethodResult validateStudentForUpdate(StudentUser student) {
         MethodResult result = new MethodResult();
 
         if (student == null) {
@@ -53,7 +92,29 @@ public class StudentUserDomain {
             return result;
         }
 
-        if (student.getFirstName() == null || student.getFirstName().trim().isEmpty()) {
+        int targetId = student.getStudentId() > INVALID_ID
+                ? student.getStudentId()
+                : student.getUserId();
+        if (targetId <= INVALID_ID) {
+            result.setError(true);
+            result.setMensaje("El identificador del estudiante no es válido.");
+            return result;
+        }
+
+        return validateCommonStudentFields(student);
+    }
+
+    private MethodResult validateCommonStudentFields(StudentUser student) {
+        MethodResult result = new MethodResult();
+
+        if (student == null) {
+            result.setError(true);
+            result.setMensaje("Los datos del estudiante son obligatorios.");
+            return result;
+        }
+
+        if (student.getFirstName() == null || 
+                student.getFirstName().trim().isEmpty()) {
             result.setError(true);
             result.setMensaje("El nombre del estudiante es obligatorio.");
             return result;
@@ -85,27 +146,8 @@ public class StudentUserDomain {
             return result;
         }
 
-        if (rawPassword == null || rawPassword.isEmpty()) {
-            result.setError(true);
-            result.setMensaje("La contraseña del estudiante es obligatoria.");
-            return result;
-        }
-
-        if (!PASSWORD_PATTERN.matcher(rawPassword).matches()) {
-            result.setError(true);
-            result.setMensaje("La contraseña no contiene los requisitos mínimos. "
-                    + "Para más información, haga clic en el símbolo de interrogación "
-                    + "junto al contenedor de la contraseña.");
-            return result;
-        }
-
-        if (hashedPassword == null || hashedPassword.trim().isEmpty()) {
-            result.setError(true);
-            result.setMensaje("No fue posible procesar la contraseña del estudiante.");
-            return result;
-        }
-
-        if (student.getStudentCode() == null || student.getStudentCode().trim().isEmpty()) {
+        if (student.getStudentCode() == null || 
+                student.getStudentCode().trim().isEmpty()) {
             result.setError(true);
             result.setMensaje("La matrícula del estudiante es obligatoria.");
             return result;
@@ -116,29 +158,22 @@ public class StudentUserDomain {
             result.setMensaje("La fecha de ingreso del estudiante es obligatoria.");
             return result;
         }
-
+        
+        if (student.getEntryDate().isAfter(LocalDate.now())) {
+            result.setError(true);
+            result.setMensaje("La fecha de ingreso no puede ser posterior a la fecha actual.");
+            return result;
+        }
+    
         if (student.getAreaId() <= INVALID_ID) {
             result.setError(true);
             result.setMensaje("Debe seleccionar un área médica.");
             return result;
         }
         
-        if (student.getEntryDate() == null) {
-            result.setError(true);
-            result.setMensaje("La fecha de ingreso del estudiante es obligatoria.");
-            return result;
-        }
-
-        if (student.getEntryDate().isAfter(LocalDate.now())) {
-            result.setError(true);
-            result.setMensaje("La fecha de ingreso no puede ser posterior a la fecha actual.");
-            return result;
-        }
-
         result.setError(false);
         result.setMensaje("Datos válidos.");
         return result;
     }
-    
     
 }

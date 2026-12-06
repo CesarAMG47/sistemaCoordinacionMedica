@@ -8,6 +8,6 @@ package sistemacoordinacionmedica.domain.pojo;
  *
  * @author estud
  */
-public class Guard {
+public class OnCall {
     
 }
