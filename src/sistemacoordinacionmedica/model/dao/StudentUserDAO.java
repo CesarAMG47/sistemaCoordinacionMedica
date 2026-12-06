@@ -89,8 +89,8 @@ public class StudentUserDAO implements IStudentUserRepository {
             }
 
             return students;
-        } catch (SQLException sqlException) {
-            throw new RuntimeException("Ocurrió un error al consultar la lista de estudiantes.", sqlException);
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al consultar la lista de estudiantes.", ex);
         }
     }
 
@@ -135,8 +135,8 @@ public class StudentUserDAO implements IStudentUserRepository {
             }
 
             return methodResult;
-        } catch (SQLException sqlException) {
-            throw new RuntimeException("Ocurrió un error al registrar el estudiante en la base de datos.", sqlException);
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al registrar el estudiante en la base de datos.", ex);
         }
     }
 
