@@ -8,6 +8,8 @@ import java.util.List;
 import sistemacoordinacionmedica.domain.interfaces.ISubjectRepository;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.Subject;
+import sistemacoordinacionmedica.utils.IAuditFacade;
+import sistemacoordinacionmedica.utils.SystemAudit;
 
 /**
  *
@@ -15,10 +17,14 @@ import sistemacoordinacionmedica.domain.pojo.Subject;
  */
 public class SubjectDomain {
     private ISubjectRepository contract;
+    private final int performedByUserId;
+    private IAuditFacade audit;
     private static final int INVALID_ID = 0;
     
-    public SubjectDomain(ISubjectRepository contract){
+    public SubjectDomain(ISubjectRepository contract, int performedByUserId){
         this.contract = contract;
+        this.performedByUserId = performedByUserId;
+        this.audit = SystemAudit.getInstance();
     }
     
     public List<Subject> listAllSubjects() throws RuntimeException {
@@ -40,7 +46,13 @@ public class SubjectDomain {
             return validationResult;
         }
 
-        return contract.insertSubject(subject);
+        MethodResult result = contract.insertSubject(subject);
+
+        if (!result.isError()) {
+            audit.register(performedByUserId, EventLogDomain.EVENT_SUBJECT_REGISTER);
+        }
+
+        return result;
     }
 
     public MethodResult validateSubjectData(Subject subject) {
@@ -75,7 +87,13 @@ public class SubjectDomain {
             return validationResult;
         }
 
-        return contract.editSubject(subject);
+        MethodResult result = contract.editSubject(subject);
+
+        if (!result.isError()) {
+            audit.register(performedByUserId, EventLogDomain.EVENT_SUBJECT_EDIT_OR_DELETE);
+        }
+
+        return result;
     }
 
     public MethodResult validateSubjectForUpdate(Subject subject) {

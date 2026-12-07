@@ -84,7 +84,7 @@ public class FXMLManageStudentsController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        studentUserDomain = new StudentUserDomain(new StudentUserDAO());
+        studentUserDomain = new StudentUserDomain(new StudentUserDAO(), staffUserId);
         configureStudentsTableView();
     }    
     
