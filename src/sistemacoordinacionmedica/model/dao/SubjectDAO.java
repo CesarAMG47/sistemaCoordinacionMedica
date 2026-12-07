@@ -42,8 +42,40 @@ public class SubjectDAO implements ISubjectRepository{
             }
 
             return subjects;
-        } catch (SQLException sqlException) {
-            throw new RuntimeException("Ocurrió un error al consultar las materias en la base de datos.", sqlException);
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al consultar "
+                    + "las materias en la base de datos.", ex);
+        }
+    }
+    
+    @Override
+    public List<Subject> searchSubjectsByName(String name) throws RuntimeException {
+        List<Subject> subjects = new ArrayList<>();
+        String normalizedName = name == null ? "" : name.trim();
+        String searchPattern = "%" + normalizedName + "%";
+        String sqlQuery = "SELECT idMateria, nombre, descripcion FROM materia "
+                + "WHERE nombre LIKE ? ORDER BY idMateria ASC";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setString(1, searchPattern);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    Subject subject = new Subject();
+                    subject.setSubjectId(resultSet.getInt("idMateria"));
+                    subject.setName(resultSet.getString("nombre"));
+                    subject.setDescription(resultSet.getString("descripcion"));
+                    subjects.add(subject);
+                }
+            }
+
+            return subjects;
+        } catch (SQLException ex) {
+            throw new RuntimeException(
+                    "Ocurrió un error al buscar materias por nombre en la base de datos.",
+                    ex);
         }
     }
 
@@ -81,8 +113,9 @@ public class SubjectDAO implements ISubjectRepository{
             }
 
             return methodResult;
-        } catch (SQLException sqlException) {
-            throw new RuntimeException("Ocurrió un error al registrar la materia en la base de datos.", sqlException);
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al registrar "
+                    + "la materia en la base de datos.", ex);
         }
     }
 
@@ -115,8 +148,8 @@ public class SubjectDAO implements ISubjectRepository{
             }
 
             return methodResult;
-        } catch (SQLException sqlException) {
-            throw new RuntimeException("Ocurrió un error al actualizar la materia en la base de datos.", sqlException);
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al actualizar la materia en la base de datos.", ex);
         }
     }
 
@@ -140,8 +173,8 @@ public class SubjectDAO implements ISubjectRepository{
             }
 
             return methodResult;
-        } catch (SQLException sqlException) {
-            throw new RuntimeException("Ocurrió un error al eliminar la materia en la base de datos.", sqlException);
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al eliminar la materia en la base de datos.", ex);
         }
     }
 }

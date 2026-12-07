@@ -9,6 +9,8 @@ import sistemacoordinacionmedica.domain.interfaces.ILoginAuthentication;
 import sistemacoordinacionmedica.domain.pojo.Authentication;
 import sistemacoordinacionmedica.domain.pojo.User;
 import sistemacoordinacionmedica.domain.pojo.UserStatus;
+import sistemacoordinacionmedica.utils.IAuditFacade;
+import sistemacoordinacionmedica.utils.SystemAudit;
 import sistemacoordinacionmedica.utils.Utils;
 
 /**
@@ -28,13 +30,15 @@ public class LoginAuthentication {
     private static final int PASSWORD_EXPIRATION_DAYS = 30;
 
     private final ILoginAuthentication authenticationRepository;
+    private final IAuditFacade audit;
 
     public LoginAuthentication(ILoginAuthentication authenticationRepository) {
         this.authenticationRepository = authenticationRepository;
-    }
+        this.audit = SystemAudit.getInstance();
+    } 
 
     public Authentication verifyCredentials(String userCode, String password) throws RuntimeException {
-        Authentication authenticationResponse = new Authentication();
+         Authentication authenticationResponse = new Authentication();
 
         // Medida de seguridad, por si se aceptan campos nulos
         if (userCode == null || password == null || userCode.isEmpty() || password.isEmpty()) {
@@ -75,6 +79,7 @@ public class LoginAuthentication {
         }
 
         if (STATUS_SUSPENDED.equalsIgnoreCase(normalizedStatus)) {
+            audit.register(authenticatedUserId, EventLogDomain.EVENT_LOGIN_SUCCESS);
             authenticationResponse.setIsCredentialsValid(true);
             authenticationResponse.setIsActive(false);
             authenticationResponse.setMessage("Tu cuenta se encuentra suspendida. "
@@ -110,6 +115,8 @@ public class LoginAuthentication {
 
     // Si la contraseña ha tenido más de 30 días sin cambiar:
         boolean passwordExpired = isPasswordExpired(userStatus.getLastPasswordChange());
+        
+        audit.register(authenticatedUserId, EventLogDomain.EVENT_LOGIN_SUCCESS);
         authenticationResponse.setIsCredentialsValid(true);
         authenticationResponse.setIsActive(true);
         authenticationResponse.setPasswordExpired(passwordExpired);

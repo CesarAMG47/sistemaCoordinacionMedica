@@ -46,6 +46,8 @@ public class FXMLManageCoursesController implements Initializable {
     private TableColumn<?, ?> colDescription;
     @FXML
     private TableColumn<?, ?> colIsActive;
+    @FXML
+    private Button btnEditScheduleCourse;
 
     /**
      * Initializes the controller class.

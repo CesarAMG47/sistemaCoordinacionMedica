@@ -52,6 +52,12 @@ public class FXMLMainMenuController implements Initializable {
     private Button btnWeeklySchedule;
     @FXML
     private Button btnStudent;
+    @FXML
+    private Button btnDoctor;
+    @FXML
+    private Button btnLogs;
+    @FXML
+    private Button btnDocument;
     
     /**
      * Initializes the controller class.
@@ -93,7 +99,22 @@ public class FXMLMainMenuController implements Initializable {
 
     @FXML
     private void handleGoToManageSubjects(ActionEvent event) {
-        
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(""
+                    + "/sistemacoordinacionmedica/ui/FXMLManageSubjects.fxml"));
+            Parent vista = loader.load();
+            FXMLManageSubjectsController controller = loader.getController();
+            controller.getInfoStaff(userInfo.getUserId());
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(APPLICATION_MODAL);
+            secondaryStage.setTitle("Administracion de Estudiantes");
+            secondaryStage.showAndWait();
+        }catch (IOException ex){
+            ex.printStackTrace();
+        }
     }
 
     @FXML
@@ -112,11 +133,9 @@ public class FXMLMainMenuController implements Initializable {
             Parent vista = loader.load();
             FXMLManageStudentsController controller = loader.getController();
             controller.getInfoStaff(userInfo.getUserId());
-            // Al ser una interfaz, se pasa directamente mediante this
             
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
-            // Se puede crear un objeto Stage para reemplazar al primaryStage
             secondaryStage.setScene(escena);
             secondaryStage.initModality(APPLICATION_MODAL);
             secondaryStage.setTitle("Administracion de Estudiantes");
@@ -155,6 +174,47 @@ public class FXMLMainMenuController implements Initializable {
         Stage stage = (Stage) lblUser.getScene().getWindow();
         Scene scene = stage.getScene();
         scene.setCursor(Cursor.DEFAULT);
+    }
+
+    @FXML
+    private void handleGoToManageDoctors(ActionEvent event) {
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(""
+                    + "/sistemacoordinacionmedica/ui/FXMLManageDoctors.fxml"));
+            Parent vista = loader.load();
+            FXMLManageDoctorsController controller = loader.getController();
+            controller.getInfoStaff(userInfo.getUserId());
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            // Se puede crear un objeto Stage para reemplazar al primaryStage
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(APPLICATION_MODAL);
+            secondaryStage.setTitle("Administracion de Estudiantes");
+            secondaryStage.showAndWait();
+        }catch (IOException ex){
+            ex.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleGoToManageLogs(ActionEvent event) {
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(""
+                    + "/sistemacoordinacionmedica/ui/FXMLManageLogs.fxml"));
+            Parent vista = loader.load();
+            FXMLManageLogsController controller = loader.getController();
+            controller.getInfoStaff(userInfo.getUserId());
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(APPLICATION_MODAL);
+            secondaryStage.setTitle("Administracion de Estudiantes");
+            secondaryStage.showAndWait();
+        }catch (IOException ex){
+            ex.printStackTrace();
+        }
     }
     
     
