@@ -54,7 +54,7 @@ public class FXMLInsertStudentController implements Initializable {
     StudentUserDomain studentUserDomain;
     private ObservableList<Area> areaOptions;
     private static final int NO_AREA_SELECTED = 0;
-    private static final int DEFAULT_STUDENT_ROLE_ID = 3;
+    private static final int DEFAULT_STUDENT_ROLE_ID = 1;
     private static final int DEFAULT_ACTIVE_STATUS_ID = 1;
     
     @FXML

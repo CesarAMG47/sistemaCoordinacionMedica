@@ -41,6 +41,11 @@ import sistemacoordinacionmedica.utils.Utils;
  */
 public class FXMLLoginController implements Initializable {
 
+    private final int STUDENT_ROLE_ID = 1;
+    private final int STAFF_ROLE_ID = 2;
+    private final int DOCTOR_ROLE_ID = 3;
+    
+    
     @FXML
     private ImageView imgLoop1;
     @FXML
@@ -122,7 +127,12 @@ public class FXMLLoginController implements Initializable {
             if(response.isIsCredentialsValid() && response.isIsActive() && !response.isPasswordExpired()){
                 Utils.showSimpleAlert("Credenciales correctas", 
                         response.getMessage(), Alert.AlertType.INFORMATION);
-                goToMainMenu(response.getUserToVerify());
+                if(response.getUserToVerify().getRoleId() == STUDENT_ROLE_ID){
+                    goToMainMenuStudent(response.getUserToVerify());
+                }
+                if(response.getUserToVerify().getRoleId() == STAFF_ROLE_ID){
+                    goToMainMenuAdministrativeStaff(response.getUserToVerify());
+                }
             }else{
                 Utils.showSimpleAlert("Lo sentimos.", 
                         response.getMessage(), Alert.AlertType.WARNING);
@@ -155,12 +165,31 @@ public class FXMLLoginController implements Initializable {
         return esValido;
     }
     
-    private void goToMainMenu(User user){
+    private void goToMainMenuAdministrativeStaff(User user){
         try {
             Stage stage = (Stage) txtUserCode.getScene().getWindow();
             FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLMainMenu.fxml"));
             Parent view = loader.load();
             FXMLMainMenuController controller = loader.getController();
+            controller.initializeInfo(user);
+            
+            Scene escena = new Scene(view);
+            stage.setScene(escena);
+            stage.setTitle("Coordinacion Medica - " + user.getRole());
+            stage.show();
+        } catch (IOException ex) {
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.WARNING);
+        }
+        
+    }
+    
+    private void goToMainMenuStudent(User user){
+        try {
+            Stage stage = (Stage) txtUserCode.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLMainStudent.fxml"));
+            Parent view = loader.load();
+            FXMLMainStudentController controller = loader.getController();
             controller.initializeInfo(user);
             
             Scene escena = new Scene(view);
