@@ -18,11 +18,11 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
  * @author zerol
  */
 public class StudentTutorAssignmentDAO implements IStudentTutorAssignment {
+    
     private static final int INVALID_ID = 0;
-    private final DoctorUserDomain doctorUserDomain;
     
     public StudentTutorAssignmentDAO() {
-        this.doctorUserDomain = new DoctorUserDomain(new DoctorUserDAO());
+        
     }
     
     @Override
@@ -78,13 +78,6 @@ public class StudentTutorAssignmentDAO implements IStudentTutorAssignment {
                 }
             }
 
-            MethodResult tutorResult = doctorUserDomain.markDoctorAsTutor(doctorId);
-            if (tutorResult.isError()) {
-                methodResult.setError(true);
-                methodResult.setMensaje(tutorResult.getMensaje());
-                return methodResult;
-            }
-
             methodResult.setError(false);
             methodResult.setMensaje("El estudiante fue asignado al tutor correctamente.");
             return methodResult;
@@ -92,6 +85,18 @@ public class StudentTutorAssignmentDAO implements IStudentTutorAssignment {
             throw new RuntimeException(
                     "Ocurrió un error al registrar la asignación del tutorado en la base de datos.",
                     sqlException);
+        }
+    }
+    
+    @Override
+    public boolean markDoctorAsTutor(int doctorId) throws RuntimeException {
+        String UPDATE_QUERY = "UPDATE medico SET esTutor = 1 WHERE idMedico = ?";
+        try (Connection conn = ConnectionToDB.establishConnection();
+             PreparedStatement ps = conn.prepareStatement(UPDATE_QUERY)) {
+            ps.setInt(1, doctorId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException ex) {
+            throw new RuntimeException("Error al marcar al médico como tutor.", ex);
         }
     }
 

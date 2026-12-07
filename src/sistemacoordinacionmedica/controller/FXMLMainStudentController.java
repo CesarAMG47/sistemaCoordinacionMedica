@@ -8,6 +8,7 @@ package sistemacoordinacionmedica.controller;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
+import sistemacoordinacionmedica.domain.pojo.User;
 
 /**
  * FXML Controller class
@@ -16,6 +17,8 @@ import javafx.fxml.Initializable;
  */
 public class FXMLMainStudentController implements Initializable {
    
+    User studentUser;
+    
     /**
      * Initializes the controller class.
      */
@@ -23,5 +26,9 @@ public class FXMLMainStudentController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    void initializeInfo(User user) {
+        this.studentUser = user;
+    }
 
 }

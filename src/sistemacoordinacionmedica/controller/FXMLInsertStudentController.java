@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -20,6 +21,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
@@ -51,7 +54,7 @@ public class FXMLInsertStudentController implements Initializable {
     StudentUserDomain studentUserDomain;
     private ObservableList<Area> areaOptions;
     private static final int NO_AREA_SELECTED = 0;
-    private static final int DEFAULT_STUDENT_ROLE_ID = 3;
+    private static final int DEFAULT_STUDENT_ROLE_ID = 1;
     private static final int DEFAULT_ACTIVE_STATUS_ID = 1;
     
     @FXML
@@ -81,7 +84,6 @@ public class FXMLInsertStudentController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         areaDomain = new AreaDomain(new AreaDAO());
-        studentUserDomain = new StudentUserDomain(new StudentUserDAO());
         areaOptions = FXCollections.observableArrayList();
         applyInputFilter();
         configureAreaComboBox();
@@ -90,6 +92,7 @@ public class FXMLInsertStudentController implements Initializable {
     
     public void initializeInfo(int userId){
         this.staffUserId = userId;
+        studentUserDomain = new StudentUserDomain(new StudentUserDAO(), staffUserId);
     }
     
     private void loadAreaOptions() {
@@ -157,6 +160,21 @@ public class FXMLInsertStudentController implements Initializable {
     
     @FXML
     private void handleGoToManageStudents(MouseEvent event){
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Cancelar registro");
+        confirmationAlert.setHeaderText(null);
+        confirmationAlert.setContentText(
+                "¿Está segur@ de cancelar el registro en curso del nuevo estudiante?");
+
+        ButtonType acceptButton = new ButtonType("Aceptar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButton = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmationAlert.getButtonTypes().setAll(acceptButton, cancelButton);
+
+        Optional<ButtonType> resultChoice = confirmationAlert.showAndWait();
+        if (!resultChoice.isPresent() || resultChoice.get() != acceptButton) {
+            return;
+        }
+        
         goToManageStudents();
     }
     

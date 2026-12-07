@@ -6,6 +6,7 @@ package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,6 +17,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -53,7 +56,6 @@ public class FXMLEditSubjectController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        this.subjectDomain = new SubjectDomain(new SubjectDAO());
         applyInputFilter();
     }    
 
@@ -64,6 +66,7 @@ public class FXMLEditSubjectController implements Initializable {
             txaDescription.setText(subjectToEdit.getDescription());
         }
         this.staffUserId = staffUserId;
+        this.subjectDomain = new SubjectDomain(new SubjectDAO(), staffUserId);
     }
 
     @FXML
@@ -87,6 +90,22 @@ public class FXMLEditSubjectController implements Initializable {
 
     @FXML
     private void handleGoToManageSubjects(MouseEvent event) {
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Cancelar edición");
+        confirmationAlert.setHeaderText(null);
+        confirmationAlert.setContentText(
+                "¿Está segur@ de cancelar la edición en curso de la materia " 
+                        + subjectToEdit.getName() + " ?");
+
+        ButtonType acceptButton = new ButtonType("Aceptar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButton = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmationAlert.getButtonTypes().setAll(acceptButton, cancelButton);
+
+        Optional<ButtonType> resultChoice = confirmationAlert.showAndWait();
+        if (!resultChoice.isPresent() || resultChoice.get() != acceptButton) {
+            return;
+        }
+        
         goToManageSubjects();
     }
     

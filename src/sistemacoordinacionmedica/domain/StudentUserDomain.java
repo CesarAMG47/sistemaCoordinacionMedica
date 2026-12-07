@@ -10,6 +10,8 @@ import java.util.regex.Pattern;
 import sistemacoordinacionmedica.domain.interfaces.IStudentUserRepository;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StudentUser;
+import sistemacoordinacionmedica.utils.IAuditFacade;
+import sistemacoordinacionmedica.utils.SystemAudit;
 
 /**
  *
@@ -18,14 +20,18 @@ import sistemacoordinacionmedica.domain.pojo.StudentUser;
 public class StudentUserDomain {
     
     private IStudentUserRepository contract;
+    private final int performedByUserId;
+    private final IAuditFacade audit;
     private static final int INVALID_ID = 0;
     private static final int STATUS_DISABLED = 3;
     private static final Pattern EMAIL_CHARS_PATTERN = Pattern.compile("[a-zA-Z0-9@._\\-]*");
     private static final Pattern PASSWORD_PATTERN =
             Pattern.compile("^(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8}$");
     
-    public StudentUserDomain(IStudentUserRepository contract){
+    public StudentUserDomain(IStudentUserRepository contract, int performedByUserId){
         this.contract = contract;
+        this.performedByUserId = performedByUserId;
+        this.audit = SystemAudit.getInstance();
     }
     
     public List<StudentUser> listAllStudents() throws RuntimeException{
@@ -38,8 +44,14 @@ public class StudentUserDomain {
         if (validationResult.isError()) {
             return validationResult;
         }
+        
+        MethodResult result = contract.insertStudent(student, hashedPassword);
 
-        return contract.insertStudent(student, hashedPassword);
+        if (!result.isError()) {
+            audit.register(performedByUserId, EventLogDomain.EVENT_USER_REGISTER_OR_UPDATE);
+        }
+
+        return result;
     }
     
     public List<StudentUser> searchStudentsByName(String name) throws RuntimeException {
@@ -89,8 +101,14 @@ public class StudentUserDomain {
         if (validationResult.isError()) {
             return validationResult;
         }
+        
+        MethodResult result = contract.editStudent(student);
 
-        return contract.editStudent(student);
+        if (!result.isError()) {
+            audit.register(performedByUserId, EventLogDomain.EVENT_USER_REGISTER_OR_UPDATE);
+        }
+
+        return result;
     }
     
     public MethodResult disableStudent(StudentUser student) throws RuntimeException {
@@ -98,8 +116,14 @@ public class StudentUserDomain {
         if (validationResult.isError()) {
             return validationResult;
         }
+        
+        MethodResult result = contract.disableStudent(student);
 
-        return contract.disableStudent(student);
+        if (!result.isError()) {
+            audit.register(performedByUserId, EventLogDomain.EVENT_USER_STATUS_OR_PASSWORD_CHANGE);
+        }
+
+        return result;
     }
 
     public MethodResult validateStudentForDeactivation(StudentUser student) {
