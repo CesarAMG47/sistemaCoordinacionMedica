@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Pane prefHeight="57.0" prefWidth="600.0">
+         <children>
+            <Button layoutX="534.0" layoutY="16.0" mnemonicParsing="false" text="Button" />
+            <Label layoutX="23.0" layoutY="20.0" text="Label" />
+            <Label layoutX="91.0" layoutY="20.0" text="Label" />
+         </children>
+      </Pane>
+      <Pane layoutY="57.0" prefHeight="343.0" prefWidth="600.0">
+         <children>
+            <Button layoutX="392.0" layoutY="304.0" mnemonicParsing="false" text="registrar y asignar a estudiante" />
+            <Label layoutX="286.0" layoutY="14.0" text="insertar guardia" />
+            <Button layoutX="274.0" layoutY="304.0" mnemonicParsing="false" text="registrar" />
+            <Button layoutX="81.0" layoutY="304.0" mnemonicParsing="false" text="cancelar" />
+            <Label layoutX="39.0" layoutY="252.0" text="Label" />
+            <TextArea layoutX="107.0" layoutY="238.0" prefHeight="44.0" prefWidth="455.0" />
+            <ComboBox layoutX="107.0" layoutY="189.0" prefWidth="150.0" />
+            <ComboBox layoutX="107.0" layoutY="126.0" prefWidth="150.0" />
+            <ComboBox layoutX="308.0" layoutY="189.0" prefWidth="150.0" />
+            <ComboBox layoutX="308.0" layoutY="126.0" prefWidth="150.0" />
+            <Label layoutX="39.0" layoutY="69.0" text="fecha" />
+            <DatePicker layoutX="100.0" layoutY="65.0" />
+            <Label layoutX="39.0" layoutY="130.0" text="hora inicio" />
+            <Label layoutX="39.0" layoutY="193.0" text="hora final" />
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>
