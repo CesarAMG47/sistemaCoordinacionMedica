@@ -17,7 +17,7 @@ public interface IEventLogRepository {
     // Uso solamente para Personal Administrativo
     public List<EventLog> listAllEventLogs() throws RuntimeException;
     
-    // Uso publico para todo tipo de usuario
+    // Uso publico para todo tipo de usuario: Todo usuario puede acceder a su bitácora de acciones
     public List<EventLog> listAllEventLogsById(int userId) throws RuntimeException;
     
     // Para ver los detalles de un registro en concreto

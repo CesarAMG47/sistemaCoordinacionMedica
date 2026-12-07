@@ -19,6 +19,7 @@ public class StudentUserDomain {
     
     private IStudentUserRepository contract;
     private static final int INVALID_ID = 0;
+    private static final int STATUS_DISABLED = 3;
     private static final Pattern EMAIL_CHARS_PATTERN = Pattern.compile("[a-zA-Z0-9@._\\-]*");
     private static final Pattern PASSWORD_PATTERN =
             Pattern.compile("^(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8}$");
@@ -39,6 +40,15 @@ public class StudentUserDomain {
         }
 
         return contract.insertStudent(student, hashedPassword);
+    }
+    
+    public List<StudentUser> searchStudentsByName(String name) throws RuntimeException {
+        String normalizedName = name == null ? "" : name.trim();
+        if (normalizedName.isEmpty()) {
+            return contract.listAllStudents();
+        }
+
+        return contract.selectStudentsByName(normalizedName);
     }
     
     public MethodResult validateStudentForRegistration(
@@ -81,6 +91,44 @@ public class StudentUserDomain {
         }
 
         return contract.editStudent(student);
+    }
+    
+    public MethodResult disableStudent(StudentUser student) throws RuntimeException {
+        MethodResult validationResult = validateStudentForDeactivation(student);
+        if (validationResult.isError()) {
+            return validationResult;
+        }
+
+        return contract.disableStudent(student);
+    }
+
+    public MethodResult validateStudentForDeactivation(StudentUser student) {
+        MethodResult result = new MethodResult();
+
+        if (student == null) {
+            result.setError(true);
+            result.setMensaje("Debe seleccionar un estudiante válido para desactivarlo.");
+            return result;
+        }
+
+        int targetId = student.getUserId() > INVALID_ID
+                ? student.getUserId()
+                : student.getStudentId();
+
+        if (targetId <= INVALID_ID) {
+            result.setError(true);
+            result.setMensaje("El identificador del estudiante no es válido.");
+            return result;
+        }
+        
+        if(student.getStatusId() == STATUS_DISABLED){
+            result.setError(true);
+            result.setMensaje("El estudiante seleccionado ya ha sido desactivado");
+        }
+
+        result.setError(false);
+        result.setMensaje("Estudiante válido para desactivación.");
+        return result;
     }
 
     public MethodResult validateStudentForUpdate(StudentUser student) {

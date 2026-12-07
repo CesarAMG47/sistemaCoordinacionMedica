@@ -28,7 +28,7 @@
          </children>
       </Pane>
       <TextField fx:id="txtSearchStudent" layoutX="59.0" layoutY="77.0" promptText="Ej. Juan Escutia" />
-      <Button fx:id="btnSearch" layoutX="222.0" layoutY="77.0" mnemonicParsing="false" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Buscar" />
+      <Button fx:id="btnSearch" layoutX="222.0" layoutY="77.0" mnemonicParsing="false" onAction="#handleSearchStudent" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Buscar" />
       <Button fx:id="btnInsert" layoutX="316.0" layoutY="77.0" mnemonicParsing="false" onAction="#handleGoToInsertStudent" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Dar alta" />
       <Button fx:id="btnEdit" layoutX="393.0" layoutY="77.0" mnemonicParsing="false" onAction="#handleGoToEditStudent" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Editar" />
       <Button fx:id="btnDisable" layoutX="458.0" layoutY="77.0" mnemonicParsing="false" onAction="#handleDisableStudent" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Dar baja" />

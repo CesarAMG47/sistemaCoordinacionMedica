@@ -15,18 +15,17 @@ public class DoctorUser extends User {
     private String medicalCode;
     private String specialField;
     private boolean isTutor;
+    private int areaId;
 
     public DoctorUser() {
     }
 
-    public DoctorUser(String medicalCode, String specialField, boolean isTutor, 
-            int userId, String firstName, String lastNameFirst, 
-            String lastNameSecond, String email, LocalDate lastPasswordChange, 
-            int statusId, String status, int roleId, String role) {
+    public DoctorUser(String medicalCode, String specialField, boolean isTutor, int areaId, int userId, String firstName, String lastNameFirst, String lastNameSecond, String email, LocalDate lastPasswordChange, int statusId, String status, int roleId, String role) {
         super(userId, firstName, lastNameFirst, lastNameSecond, email, lastPasswordChange, statusId, status, roleId, role);
         this.medicalCode = medicalCode;
         this.specialField = specialField;
         this.isTutor = isTutor;
+        this.areaId = areaId;
     }
 
     public String getMedicalCode() {
@@ -51,6 +50,14 @@ public class DoctorUser extends User {
 
     public void setIsTutor(boolean isTutor) {
         this.isTutor = isTutor;
+    }
+
+    public int getAreaId() {
+        return areaId;
+    }
+
+    public void setAreaId(int areaId) {
+        this.areaId = areaId;
     }
     
     

@@ -17,10 +17,12 @@ public interface IStudentUserRepository {
     
     public List<StudentUser> listAllStudents() throws RuntimeException;
     
+    public List<StudentUser> selectStudentsByName(String name) throws RuntimeException;
+    
     public MethodResult insertStudent(StudentUser user, String passwordHash) throws RuntimeException;
     
     public MethodResult editStudent(StudentUser user) throws RuntimeException;
     
-    public MethodResult disableStudent(int userId) throws RuntimeException;
+    public MethodResult disableStudent(StudentUser student) throws RuntimeException;
     
 }

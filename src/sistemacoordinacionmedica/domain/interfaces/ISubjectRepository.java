@@ -16,6 +16,8 @@ public interface ISubjectRepository {
     
     public List<Subject> listAllSubjects() throws RuntimeException;
     
+    public List<Subject> searchSubjectsByName(String name) throws RuntimeException;
+    
     public MethodResult insertSubject(Subject subject) throws RuntimeException;
     
     public MethodResult editSubject(Subject subject) throws RuntimeException;

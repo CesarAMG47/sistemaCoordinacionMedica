@@ -71,6 +71,36 @@
                   <Image url="@../resources/schedule.png" />
                </image>
             </ImageView>
+            <Button fx:id="btnDoctor" alignment="BOTTOM_CENTER" layoutX="39.0" layoutY="163.0" mnemonicParsing="false" onAction="#handleGoToManageDoctors" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar médicos" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Button>
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="63.0" layoutY="172.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/doctor.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="btnLogs" alignment="BOTTOM_CENTER" layoutX="163.0" layoutY="163.0" mnemonicParsing="false" onAction="#handleGoToManageLogs" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Ver bitácora de acciones" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Button>
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="187.0" layoutY="172.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/log.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="btnDocument" alignment="BOTTOM_CENTER" layoutX="287.0" layoutY="163.0" mnemonicParsing="false" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Documento" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Button>
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="311.0" layoutY="178.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/document.png" />
+               </image>
+            </ImageView>
          </children>
       </Pane>
    </children>

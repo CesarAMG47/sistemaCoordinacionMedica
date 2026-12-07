@@ -10,8 +10,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import sistemacoordinacionmedica.domain.interfaces.IStudentUserRepository;
@@ -26,6 +24,8 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
 public class StudentUserDAO implements IStudentUserRepository {
 
     private static final int INVALID_ID = 0;
+    private static final int STATUS_DISABLED = 3;
+    private static final int STATUS_ACTIVE = 1;
 
     @Override
     public List<StudentUser> listAllStudents() throws RuntimeException {
@@ -91,6 +91,57 @@ public class StudentUserDAO implements IStudentUserRepository {
             return students;
         } catch (SQLException ex) {
             throw new RuntimeException("Ocurrió un error al consultar la lista de estudiantes.", ex);
+        }
+    }
+    
+    @Override
+    public List<StudentUser> selectStudentsByName(String name) throws RuntimeException {
+        List<StudentUser> students = new ArrayList<>();
+        String normalizedName = name == null ? "" : name.trim();
+        String searchPattern = "%" + normalizedName + "%";
+
+        String sqlQuery = "SELECT u.idUsuario, u.nombre, u.apellidoPaterno, u.apellidoMaterno, "
+                + "u.correoElectronico, u.idRol, u.idEstado, e.idEstudiante, e.matricula, "
+                + "e.anioResidencia, e.idArea "
+                + "FROM usuario u "
+                + "INNER JOIN estudiante e ON u.idUsuario = e.idEstudiante "
+                + "WHERE u.nombre LIKE ? OR u.apellidoPaterno LIKE ? OR u.apellidoMaterno LIKE ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setString(1, searchPattern);
+            preparedStatement.setString(2, searchPattern);
+            preparedStatement.setString(3, searchPattern);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    StudentUser student = new StudentUser();
+                    student.setUserId(resultSet.getInt("idUsuario"));
+                    student.setStudentId(resultSet.getInt("idEstudiante"));
+                    student.setFirstName(resultSet.getString("nombre"));
+                    student.setLastNameFirst(resultSet.getString("apellidoPaterno"));
+                    student.setLastNameSecond(resultSet.getString("apellidoMaterno"));
+                    student.setEmail(resultSet.getString("correoElectronico"));
+                    student.setRoleId(resultSet.getInt("idRol"));
+                    student.setStatusId(resultSet.getInt("idEstado"));
+                    student.setStudentCode(resultSet.getString("matricula"));
+                    student.setAreaId(resultSet.getInt("idArea"));
+
+                    Date entryDateSql = resultSet.getDate("anioResidencia");
+                    if (entryDateSql != null) {
+                        student.setEntryDate(entryDateSql.toLocalDate());
+                    }
+
+                    students.add(student);
+                }
+            }
+
+            return students;
+        } catch (SQLException sqlException) {
+            throw new RuntimeException(
+                    "Ocurrió un error al buscar estudiantes por nombre en la base de datos.",
+                    sqlException);
         }
     }
 
@@ -199,8 +250,48 @@ public class StudentUserDAO implements IStudentUserRepository {
     }
 
     @Override
-    public MethodResult disableStudent(int userId) throws RuntimeException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public MethodResult disableStudent(StudentUser student) throws RuntimeException {
+        MethodResult methodResult = new MethodResult();
+
+        if (student == null) {
+            methodResult.setError(true);
+            methodResult.setMensaje("Los datos del estudiante son obligatorios para desactivarlo.");
+            return methodResult;
+        }
+
+        int targetUserId = student.getUserId() > INVALID_ID
+                ? student.getUserId()
+                : student.getStudentId();
+
+        if (targetUserId <= INVALID_ID) {
+            methodResult.setError(true);
+            methodResult.setMensaje("No se encontró un identificador válido para desactivar al estudiante.");
+            return methodResult;
+        }
+
+        String sqlQuery = "UPDATE usuario SET idEstado = ? WHERE idUsuario = ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, STATUS_DISABLED);
+            preparedStatement.setInt(2, targetUserId);
+
+            int affectedRows = preparedStatement.executeUpdate();
+            if (affectedRows > 0) {
+                methodResult.setError(false);
+                methodResult.setMensaje("El estudiante ha sido desactivado correctamente.");
+            } else {
+                methodResult.setError(true);
+                methodResult.setMensaje("No fue posible desactivar al estudiante seleccionado.");
+            }
+
+            return methodResult;
+        } catch (SQLException sqlException) {
+            throw new RuntimeException(
+                    "Ocurrió un error al desactivar al estudiante en la base de datos.",
+                    sqlException);
+        }
     }
     
 }
