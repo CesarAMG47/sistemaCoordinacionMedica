@@ -16,11 +16,13 @@ import sistemacoordinacionmedica.utils.SystemAudit;
 public class StudentTutorAssignmentDomain {
     
     private IStudentTutorAssignment contract;
+    private final int performedByUserId;
     private final IAuditFacade audit;
     private static final int INVALID_ID = 0;
     
-    public StudentTutorAssignmentDomain(IStudentTutorAssignment contract){
+    public StudentTutorAssignmentDomain(IStudentTutorAssignment contract, int performedByUserId){
         this.contract = contract;
+        this.performedByUserId = performedByUserId;
         this.audit = SystemAudit.getInstance();
     }
     
@@ -30,7 +32,19 @@ public class StudentTutorAssignmentDomain {
             return validationResult;
         }
 
-        return contract.assignStudentToTutor(studentId, doctorId);
+        MethodResult result = contract.assignStudentToTutor(studentId, doctorId);
+        if (result.isError()) return result;
+
+        try {
+            contract.markDoctorAsTutor(doctorId);
+        } catch (RuntimeException ex) {
+            result.setMensaje(result.getMensaje()
+                    + " (Advertencia: no se pudo marcar al médico como tutor.)");
+        }
+
+        audit.register(performedByUserId, EventLogDomain.EVENT_TUTORSHIP_ASSIGN_OR_STATUS_CHANGE);
+
+        return result;
     }
 
     public MethodResult validateAssignmentIds(int studentId, int doctorId) {

@@ -14,4 +14,6 @@ public interface IStudentTutorAssignment {
     
     public MethodResult assignStudentToTutor(int studentId, int doctorId) throws RuntimeException;
     
+    boolean markDoctorAsTutor(int doctorId) throws RuntimeException;
+    
 }

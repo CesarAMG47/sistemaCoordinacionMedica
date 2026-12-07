@@ -88,8 +88,6 @@ public class FXMLAssignMentoredToStudentController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        this.assignmentDomain = new StudentTutorAssignmentDomain(new StudentTutorAssignmentDAO());
-        this.studentDomain = new StudentUserDomain(new StudentUserDAO());
         this.studentObservableList = FXCollections.observableArrayList();
 
         configureSelectedDoctorField();
@@ -120,6 +118,8 @@ public class FXMLAssignMentoredToStudentController implements Initializable {
     
     void initializeInfo(int staffUserId) {
         this.staffUserId = staffUserId;
+        this.assignmentDomain = new StudentTutorAssignmentDomain(new StudentTutorAssignmentDAO(), staffUserId);
+        this.studentDomain = new StudentUserDomain(new StudentUserDAO(), staffUserId);
     }
 
     public void setSelectedDoctor(DoctorUser doctor) {
@@ -243,6 +243,22 @@ public class FXMLAssignMentoredToStudentController implements Initializable {
 
     @FXML
     private void handleGoToManageDoctors(MouseEvent event) {
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Cancelar asignación");
+        confirmationAlert.setHeaderText(null);
+        confirmationAlert.setContentText(
+                "¿Está seguro de cancelar la asignación de tutorado en curso al médico " 
+                        + selectedDoctor.getFirstName());
+
+        ButtonType acceptButton = new ButtonType("Aceptar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButton = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmationAlert.getButtonTypes().setAll(acceptButton, cancelButton);
+
+        Optional<ButtonType> resultChoice = confirmationAlert.showAndWait();
+        if (!resultChoice.isPresent() || resultChoice.get() != acceptButton) {
+            return;
+        }
+        
         goToManageDoctors();
     }
     

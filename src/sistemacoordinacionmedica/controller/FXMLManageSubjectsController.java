@@ -67,8 +67,8 @@ public class FXMLManageSubjectsController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        this.subjectDomain = new SubjectDomain(new SubjectDAO());
         this.subjectObservableList = FXCollections.observableArrayList();
+        this.subjectDomain = new SubjectDomain(new SubjectDAO(), staffUserId);
         configureSubjectsTableView();
         loadTableViewData();
     }    
