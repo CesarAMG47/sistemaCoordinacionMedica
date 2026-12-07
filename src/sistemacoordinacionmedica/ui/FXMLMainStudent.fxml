@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Pane layoutY="-7.0" prefHeight="36.0" prefWidth="600.0" style="-fx-background-color: #000000;">
@@ -17,9 +16,9 @@
       </Pane>
       <Pane layoutY="30.0" prefHeight="370.0" prefWidth="600.0">
          <children>
-            <Button layoutX="71.0" layoutY="160.0" mnemonicParsing="false" text="Asistencia" />
-            <Button layoutX="262.0" layoutY="160.0" mnemonicParsing="false" text="Incidencia de horario" />
-            <Button layoutX="460.0" layoutY="160.0" mnemonicParsing="false" text="Inscripcion" />
+            <Button layoutX="41.0" layoutY="135.0" mnemonicParsing="false" text="Registrar Asistencia" />
+            <Button layoutX="446.0" layoutY="135.0" mnemonicParsing="false" text="Registrar Inscripcion" />
+            <Button layoutX="236.0" layoutY="135.0" mnemonicParsing="false" text="Incidencia de horario" />
          </children>
       </Pane>
    </children>

@@ -6,12 +6,11 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Pane prefHeight="42.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
-            <Button layoutX="534.0" layoutY="8.0" mnemonicParsing="false" text="Button" />
+            <Button layoutX="523.0" layoutY="8.0" mnemonicParsing="false" text="Regresar" />
             <Label layoutX="25.0" layoutY="12.0" text="Label" />
             <Label layoutX="81.0" layoutY="12.0" text="Label" />
          </children>
@@ -20,18 +19,20 @@
          <children>
             <Button layoutX="202.0" layoutY="303.0" mnemonicParsing="false" text="Cancelar" />
             <Button layoutX="380.0" layoutY="303.0" mnemonicParsing="false" text="Registrar" />
-            <Label layoutX="73.0" layoutY="261.0" text="Label" />
-            <Label layoutX="73.0" layoutY="200.0" text="Label" />
-            <Label layoutX="73.0" layoutY="138.0" text="Label" />
-            <Label layoutX="73.0" layoutY="80.0" text="Label" />
+            <Label layoutX="73.0" layoutY="278.0" text="es extemporanea" />
+            <Label layoutX="73.0" layoutY="200.0" text="hora final" />
+            <Label layoutX="73.0" layoutY="138.0" text="hora inicio" />
+            <Label layoutX="73.0" layoutY="71.0" text="alumno" />
             <Label layoutX="286.0" layoutY="27.0" text="Label" />
             <Button layoutX="406.0" layoutY="68.0" mnemonicParsing="false" text="Generar incidencia de horario" />
-            <Label layoutX="160.0" layoutY="80.0" text="Label" />
-            <Label layoutX="160.0" layoutY="261.0" text="Label" />
+            <Label layoutX="160.0" layoutY="71.0" text="Label" />
+            <Label layoutX="202.0" layoutY="278.0" text="Label" />
             <ComboBox layoutX="153.0" layoutY="134.0" prefWidth="150.0" />
             <ComboBox layoutX="153.0" layoutY="196.0" prefWidth="150.0" />
             <ComboBox layoutX="342.0" layoutY="134.0" prefWidth="150.0" />
             <ComboBox layoutX="342.0" layoutY="196.0" prefWidth="150.0" />
+            <Label layoutX="79.0" layoutY="106.0" text="fecha" />
+            <Label layoutX="160.0" layoutY="106.0" text="Label" />
          </children>
       </Pane>
    </children>
