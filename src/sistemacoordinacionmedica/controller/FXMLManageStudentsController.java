@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,6 +22,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -30,6 +32,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import sistemacoordinacionmedica.SistemaCoordinacionMedica;
 import sistemacoordinacionmedica.domain.StudentUserDomain;
+import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StudentUser;
 import sistemacoordinacionmedica.model.dao.StudentUserDAO;
 import sistemacoordinacionmedica.utils.Utils;
@@ -173,6 +176,39 @@ public class FXMLManageStudentsController implements Initializable {
 
     @FXML
     private void handleDisableStudent(ActionEvent event) {
+        selectedStudent = tbvStudents.getSelectionModel().getSelectedItem();
+
+        if (selectedStudent == null) {
+            Utils.showSimpleAlert("Selección requerida",
+                "Debe seleccionar un estudiante de la tabla para editarlo.", 
+                Alert.AlertType.WARNING);
+            return;
+        }
+        
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Confirmar desactivación");
+        confirmationAlert.setHeaderText(null);
+        confirmationAlert.setContentText("¿Está seguro de que desea desactivar al estudiante "
+                + selectedStudent.getFirstName() + " " + selectedStudent.getLastNameFirst() + "?");
+
+        Optional<ButtonType> response = confirmationAlert.showAndWait();
+        if (!response.isPresent() || response.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            MethodResult result = studentUserDomain.disableStudent(selectedStudent);
+            if (result.isError()) {
+                Utils.showSimpleAlert("Advertencia", result.getMensaje(), Alert.AlertType.WARNING);
+                return;
+            }
+
+            Utils.showSimpleAlert("Desactivación exitosa", result.getMensaje(), Alert.AlertType.INFORMATION);
+            loadTableViewData();
+        } catch (RuntimeException exception) {
+            Utils.showSimpleAlert("Error", exception.getMessage(), Alert.AlertType.ERROR);
+        }
+        
     }
     
     @FXML
@@ -192,6 +228,31 @@ public class FXMLManageStudentsController implements Initializable {
     @FXML
     private void handleCloseWindow(MouseEvent event) {
         ((Stage) tbvStudents.getScene().getWindow()).close();
+    }
+
+    @FXML
+    private void handleSearchStudent(ActionEvent event) {
+        String searchTerm = txtSearchStudent.getText() != null ? 
+                txtSearchStudent.getText().trim() : "";
+
+        if (searchTerm.isEmpty()) {
+            loadTableViewData();
+            return;
+        }
+
+        try {
+            List<StudentUser> filteredStudents = studentUserDomain.searchStudentsByName(searchTerm);
+            studentObservableList.setAll(filteredStudents);
+            tbvStudents.setItems(studentObservableList);
+
+            if (filteredStudents.isEmpty()) {
+                Utils.showSimpleAlert("Sin resultados",
+                        "No se encontraron estudiantes que coincidan con el nombre ingresado.",
+                        Alert.AlertType.INFORMATION);
+            }
+        } catch (RuntimeException exception) {
+            Utils.showSimpleAlert("Error", exception.getMessage(), Alert.AlertType.ERROR);
+        }
     }
     
 }

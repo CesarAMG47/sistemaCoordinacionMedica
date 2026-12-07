@@ -10,8 +10,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="sistemacoordinacionmedica.controller.FXMLInsertSubjectController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLInsertSubjectController">
    <children>
       <Pane prefHeight="60.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
@@ -20,7 +19,7 @@
                   <Font name="Humnst777 Blk BT Black Italic" size="24.0" />
                </font>
             </Label>
-            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#cerrarVentana" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#handleGoToManageSubjects" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/icons8-undo-48.png" />
                </image>
@@ -38,7 +37,7 @@
             <Font name="System Bold" size="16.0" />
          </font>
       </Label>
-      <TextArea fx:id="txaDescription" layoutX="35.0" layoutY="167.0" prefHeight="102.0" prefWidth="531.0" promptText="Ej. Esto es una descripcion de ejemplo" />
-      <Button fx:id="btnInsert" layoutX="247.0" layoutY="311.0" mnemonicParsing="false" text="Registrar materia" />
+      <TextArea fx:id="txaDescription" layoutX="35.0" layoutY="167.0" prefHeight="102.0" prefWidth="531.0" promptText="Ej. Esto es una descripcion de ejemplo" wrapText="true" />
+      <Button fx:id="btnInsert" layoutX="247.0" layoutY="311.0" mnemonicParsing="false" onAction="#handleInsertSubject" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Registrar materia" />
    </children>
 </AnchorPane>

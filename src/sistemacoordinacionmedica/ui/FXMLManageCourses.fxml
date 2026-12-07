@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="sistemacoordinacionmedica.controller.FXMLManageCoursesController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLManageCoursesController">
    <children>
       <Pane prefHeight="60.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
@@ -28,11 +27,11 @@
             </ImageView>
          </children>
       </Pane>
-      <TextField fx:id="txtSearchCourse" layoutX="59.0" layoutY="77.0" promptText="Ej. Juan Escutia" />
-      <Button fx:id="btnSearch" layoutX="222.0" layoutY="77.0" mnemonicParsing="false" text="Buscar" />
-      <Button fx:id="btnInsert" layoutX="316.0" layoutY="77.0" mnemonicParsing="false" text="Dar alta" />
-      <Button fx:id="btnEdit" layoutX="393.0" layoutY="77.0" mnemonicParsing="false" text="Editar" />
-      <Button fx:id="btnDisable" layoutX="458.0" layoutY="77.0" mnemonicParsing="false" text="Dar baja" />
+      <TextField fx:id="txtSearchCourse" layoutX="20.0" layoutY="77.0" promptText="Ej. Juan Escutia" />
+      <Button fx:id="btnSearch" layoutX="176.0" layoutY="77.0" mnemonicParsing="false" text="Buscar" />
+      <Button fx:id="btnInsert" layoutX="265.0" layoutY="77.0" mnemonicParsing="false" text="Dar alta" />
+      <Button fx:id="btnEdit" layoutX="333.0" layoutY="77.0" mnemonicParsing="false" text="Editar" />
+      <Button fx:id="btnDisable" layoutX="393.0" layoutY="77.0" mnemonicParsing="false" text="Dar baja" />
       <TableView fx:id="tbvCourses" layoutX="13.0" layoutY="112.0" prefHeight="282.0" prefWidth="574.0">
          <columns>
             <TableColumn fx:id="colCode" prefWidth="68.0" text="Clave" />
@@ -42,5 +41,6 @@
             <TableColumn fx:id="colIsActive" prefWidth="64.0" text="Activo" />
          </columns>
       </TableView>
+      <Button fx:id="btnEditScheduleCourse" layoutX="490.0" layoutY="77.0" mnemonicParsing="false" text="Editar horario" />
    </children>
 </AnchorPane>
