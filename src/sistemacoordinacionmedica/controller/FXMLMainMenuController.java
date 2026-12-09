@@ -220,20 +220,17 @@ public class FXMLMainMenuController implements Initializable {
 
     @FXML
     private void handleGoToMainDocument(ActionEvent event) {
-            try {
-                URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainDocument.fxml");
-           if (fxmlUrl == null) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainDocument.fxml");
+            if (fxmlUrl == null) {
                 throw new IllegalStateException("No se encontro FXMLMainDocument.fxml");
-           }
-
-           FXMLLoader loader = new FXMLLoader(fxmlUrl);
-           Parent vista = loader.load();
-
-           FXMLMainDocumentController controller = loader.getController();
-           if (controller != null) {
-                //controller.initialize();
             }
 
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLMainDocumentController controller = loader.getController();
+            
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
@@ -241,9 +238,7 @@ public class FXMLMainMenuController implements Initializable {
             secondaryStage.setTitle("Gestion de Documentos");
             secondaryStage.showAndWait();
         } catch (IOException | IllegalStateException ex) {
-           ex.printStackTrace();
+            ex.printStackTrace();
         }
-    }
-    
-    
+    }    
 }
