@@ -24,8 +24,9 @@ public class StudentUserDomain {
     private final IAuditFacade audit;
     private static final int INVALID_ID = 0;
     private static final int STATUS_DISABLED = 3;
-    private static final Pattern EMAIL_CHARS_PATTERN = Pattern.compile("[a-zA-Z0-9@._\\-]*");
-    private static final Pattern PASSWORD_PATTERN =
+    private static final Pattern EMAIL_PATTERN =
+        Pattern.compile("^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+    private static final Pattern PASSWORD_VALIDATION_PATTERN =
             Pattern.compile("^(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8}$");
     
     public StudentUserDomain(IStudentUserRepository contract, int performedByUserId){
@@ -78,7 +79,7 @@ public class StudentUserDomain {
             return result;
         }
 
-        if (!PASSWORD_PATTERN.matcher(rawPassword).matches()) {
+        if (!PASSWORD_VALIDATION_PATTERN.matcher(rawPassword).matches()) {
             result.setError(true);
             result.setMensaje("La contraseña debe tener exactamente 8 caracteres, al menos una mayúscula, "
                     + "un número y un carácter especial.");
@@ -212,9 +213,9 @@ public class StudentUserDomain {
             return result;
         }
 
-        if (!EMAIL_CHARS_PATTERN.matcher(student.getEmail().trim()).matches()) {
+        if (!EMAIL_PATTERN.matcher(student.getEmail().trim()).matches()) {
             result.setError(true);
-            result.setMensaje("El correo electrónico contiene caracteres no válidos.");
+            result.setMensaje("El correo electrónico no tiene un formato válido.");
             return result;
         }
 

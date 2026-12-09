@@ -120,6 +120,22 @@ public class FXMLMainMenuController implements Initializable {
 
     @FXML
     private void handleGoToManageCourses(ActionEvent event) {
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(""
+                    + "/sistemacoordinacionmedica/ui/FXMLManageCourses.fxml"));
+            Parent vista = loader.load();
+            FXMLManageCoursesController controller = loader.getController();
+            controller.getInfoStaff(userInfo.getUserId());
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(APPLICATION_MODAL);
+            secondaryStage.setTitle("Administracion de Estudiantes");
+            secondaryStage.showAndWait();
+        }catch (IOException ex){
+            ex.printStackTrace();
+        }
     }
 
     @FXML

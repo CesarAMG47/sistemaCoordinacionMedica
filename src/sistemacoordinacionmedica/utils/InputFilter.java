@@ -24,6 +24,7 @@ public final class InputFilter {
             Pattern.compile("[a-zA-Z0-9áéíóúÁÉÍÓÚüÜñÑ\\s.,#\\-]*");
     public static final Pattern PASSWORD_ALLOWED_CHARS_PATTERN = 
             Pattern.compile("[A-Za-z0-9!\"#$%&/()=?¡¿*+\\-.,:;@_\\[\\]{}~^]*");
+    public static final Pattern TIME_CHARS_PATTERN = Pattern.compile("[0-9:]*");
     //public static final Pattern DECIMAL_PATTERN = Pattern.compile("\\d*(\\.\\d{0,2})?");
     //public static final Pattern SECTION_RANGE_PATTERN = Pattern.compile("[1-3]?");
 
