@@ -49,12 +49,32 @@ public class FXMLMainDocumentController implements Initializable {
 
     @FXML
     private void handleGoToBack(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainMenu.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLMainMenu.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLMainMenuController controller = loader.getController();
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
 
     @FXML
     private void handleGoToMainDocumentType(ActionEvent event) {
         try {
-            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainDocumentyte.fxml");
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainDocumentType.fxml");
             if (fxmlUrl == null) {
                 throw new IllegalStateException("No se encontro FXMLMainDocumentType.fxml");
             }
@@ -112,12 +132,12 @@ public class FXMLMainDocumentController implements Initializable {
             Parent vista = loader.load();
 
             FXMLMainGuardController controller = loader.getController();
-            
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Gestion de Guardias");
             secondaryStage.showAndWait();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();

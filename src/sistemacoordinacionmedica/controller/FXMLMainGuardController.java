@@ -87,8 +87,8 @@ public class FXMLMainGuardController implements Initializable {
     private void handleGoToEditGuard(ActionEvent event) {
         try {
             URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLEditGuard.fxml");
-            if (fxmlUrl == null) {
-                throw new IllegalStateException("No se encontro FXMLEditGuard.fxml");
+             if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLInsertGuard.fxml");
             }
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
@@ -133,6 +133,27 @@ public class FXMLMainGuardController implements Initializable {
 
     @FXML
     private void handleGoToAssignGuardToStudent(ActionEvent event) {
+        
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLAssingGuardToStudent.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLAssingGuardToStudent.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLAssingGuardToStudentController controller = loader.getController();
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
     
 }

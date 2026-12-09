@@ -63,7 +63,7 @@ public class FXMLAssingGuardToStudentController implements Initializable {
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Gestion de Guardia");
             secondaryStage.showAndWait();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
