@@ -46,6 +46,26 @@ public class FXMLMainStudentController implements Initializable {
 
     @FXML
     private void handleGoToBack(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLLogin.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLLogin.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLLoginController controller = loader.getController();
+
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
 
     @FXML
@@ -53,22 +73,19 @@ public class FXMLMainStudentController implements Initializable {
         try {
             URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainAttendance.fxml");
             if (fxmlUrl == null) {
-                throw new IllegalStateException("No se encontro FXMLMainDocument.fxml");
+                throw new IllegalStateException("No se encontro FXMLMainAttendance.fxml");
             }
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent vista = loader.load();
 
-            FXMLMainDocumentController controller = loader.getController();
-            if (controller != null) {
-//                controller.initialize();
-            }
+            FXMLMainAttendanceController controller = loader.getController();
 
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Gestion de Guardias");
             secondaryStage.showAndWait();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
@@ -77,10 +94,50 @@ public class FXMLMainStudentController implements Initializable {
 
     @FXML
     private void handleGoToCourseInscription(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainCourseInscription.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLMainCourseInscription.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLMainCourseInscriptionController controller = loader.getController();
+
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
 
     @FXML
     private void handleGoToScheduleIncident(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainScheduleIncident.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLMainScheduleIncident.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLMainScheduleIncidentStudentController controller = loader.getController();
+
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
     
 }
