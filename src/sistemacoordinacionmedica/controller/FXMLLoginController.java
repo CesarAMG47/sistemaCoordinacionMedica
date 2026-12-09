@@ -190,7 +190,7 @@ public class FXMLLoginController implements Initializable {
             FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLMainStudent.fxml"));
             Parent view = loader.load();
             FXMLMainStudentController controller = loader.getController();
-            controller.initializeInfo(user);
+            //controller.initializeInfo(user);
             
             Scene escena = new Scene(view);
             stage.setScene(escena);

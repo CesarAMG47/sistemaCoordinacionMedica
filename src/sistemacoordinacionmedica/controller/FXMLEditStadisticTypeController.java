@@ -2,12 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
-
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -15,7 +19,18 @@ import javafx.fxml.Initializable;
  * @author estud
  */
 public class FXMLEditStadisticTypeController implements Initializable {
-   
+
+    @FXML
+    private Label lblUser;
+    @FXML
+    private Button btnGoBack;
+    @FXML
+    private TextField tfName;
+    @FXML
+    private Button btnCancel;
+    @FXML
+    private Button btnAccept;
+
     /**
      * Initializes the controller class.
      */
@@ -24,4 +39,16 @@ public class FXMLEditStadisticTypeController implements Initializable {
         // TODO
     }    
 
+    @FXML
+    private void handleGoToBack(ActionEvent event) {
+    }
+
+    @FXML
+    private void hadleCancel(ActionEvent event) {
+    }
+
+    @FXML
+    private void hadleAccept(ActionEvent event) {
+    }
+    
 }

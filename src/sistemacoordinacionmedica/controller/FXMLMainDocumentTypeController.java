@@ -2,12 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
-
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
 
 /**
  * FXML Controller class
@@ -15,7 +19,20 @@ import javafx.fxml.Initializable;
  * @author estud
  */
 public class FXMLMainDocumentTypeController implements Initializable {
-   
+
+    @FXML
+    private Button btnGoBack;
+    @FXML
+    private Label lblUser;
+    @FXML
+    private Button btnDelete;
+    @FXML
+    private Button btnEdit;
+    @FXML
+    private Button btnInsert;
+    @FXML
+    private TableColumn<?, ?> colName;
+
     /**
      * Initializes the controller class.
      */
@@ -24,4 +41,20 @@ public class FXMLMainDocumentTypeController implements Initializable {
         // TODO
     }    
 
+    @FXML
+    private void handleGoToBack(ActionEvent event) {
+    }
+
+    @FXML
+    private void handleDeleteDocumentType(ActionEvent event) {
+    }
+
+    @FXML
+    private void handleGoToEditDocumentType(ActionEvent event) {
+    }
+
+    @FXML
+    private void handleGoToInsertDocumentType(ActionEvent event) {
+    }
+    
 }

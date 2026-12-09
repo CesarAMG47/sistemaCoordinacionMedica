@@ -2,13 +2,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
-
 package sistemacoordinacionmedica.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import sistemacoordinacionmedica.domain.pojo.User;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -16,9 +24,18 @@ import sistemacoordinacionmedica.domain.pojo.User;
  * @author estud
  */
 public class FXMLMainStudentController implements Initializable {
-   
-    User studentUser;
-    
+
+    @FXML
+    private Button btnRegresar;
+    @FXML
+    private Label lblUsuario;
+    @FXML
+    private Button btnAsistencia;
+    @FXML
+    private Button btnRegistrarInscripcion;
+    @FXML
+    private Button btnIncidenciaHorario;
+
     /**
      * Initializes the controller class.
      */
@@ -27,8 +44,43 @@ public class FXMLMainStudentController implements Initializable {
         // TODO
     }    
 
-    void initializeInfo(User user) {
-        this.studentUser = user;
+    @FXML
+    private void handleGoToBack(ActionEvent event) {
     }
 
+    @FXML
+    private void handleGoToMainAttendance(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainAttendance.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLMainDocument.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLMainDocumentController controller = loader.getController();
+            if (controller != null) {
+//                controller.initialize();
+            }
+
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleGoToCourseInscription(ActionEvent event) {
+    }
+
+    @FXML
+    private void handleGoToScheduleIncident(ActionEvent event) {
+    }
+    
 }

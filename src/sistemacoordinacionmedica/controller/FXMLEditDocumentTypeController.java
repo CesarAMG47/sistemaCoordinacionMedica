@@ -6,7 +6,12 @@ package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -15,6 +20,17 @@ import javafx.fxml.Initializable;
  */
 public class FXMLEditDocumentTypeController implements Initializable {
 
+    @FXML
+    private Button btnGoBack;
+    @FXML
+    private Label lblUser;
+    @FXML
+    private Button btnCancel;
+    @FXML
+    private Button btnAccept;
+    @FXML
+    private TextField tfName;
+
     /**
      * Initializes the controller class.
      */
@@ -22,5 +38,17 @@ public class FXMLEditDocumentTypeController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void handleGoToBack(ActionEvent event) {
+    }
+
+    @FXML
+    private void hadleCancel(ActionEvent event) {
+    }
+
+    @FXML
+    private void hadleAccept(ActionEvent event) {
+    }
     
 }
