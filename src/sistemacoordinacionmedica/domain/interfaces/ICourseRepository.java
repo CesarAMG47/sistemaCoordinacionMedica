@@ -6,6 +6,8 @@ package sistemacoordinacionmedica.domain.interfaces;
 
 import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.Course;
+import sistemacoordinacionmedica.domain.pojo.CourseSchedule;
+import sistemacoordinacionmedica.domain.pojo.DetailsCourse;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 
 /**
@@ -14,12 +16,22 @@ import sistemacoordinacionmedica.domain.pojo.MethodResult;
  */
 public interface ICourseRepository {
     
-    public List<Course> listAllCourses() throws RuntimeException;
+    public List<CourseSchedule> listAllCoursesWithSchedule() throws RuntimeException;
+
+    public List<CourseSchedule> searchCourses(String filter) throws RuntimeException;
     
-    public MethodResult insertCourse(Course course) throws RuntimeException;
+    MethodResult insertCourseWithSchedule(Course course, List<DetailsCourse> details) throws RuntimeException;
     
-    public MethodResult editCourse(Course course) throws RuntimeException;
+    public boolean existsCourseByCode(String code) throws RuntimeException;
     
-    public MethodResult disableCourse(int idSubject) throws RuntimeException;
+    public int findActivePeriodId() throws RuntimeException;
+    
+    Course getCourseById(int courseId) throws RuntimeException;
+    
+    MethodResult updateCourse(Course course) throws RuntimeException;
+    
+    MethodResult updateCourseDetail(DetailsCourse detail) throws RuntimeException;
+    
+    MethodResult disableCourse(int courseId) throws RuntimeException;
     
 }
