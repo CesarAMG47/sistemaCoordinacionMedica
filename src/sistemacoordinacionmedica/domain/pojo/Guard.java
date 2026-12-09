@@ -13,71 +13,71 @@ import java.time.LocalTime;
  */
 public class Guard {
     
-    private int idGuardia;
-    private int idHorario;
-    private LocalDate fechaGuardia;
-    private LocalTime horaEntrada;
-    private LocalTime horaSalida;
-    private String descripcion;
+    private int guardId; 
+    private int scheduleId; 
+    private LocalDate guardDate; 
+    private LocalTime inputTime; 
+    private LocalTime outputTime; 
+    private String description;
 
     public Guard() {
     }
 
-    public Guard(int idGuardia, int idHorario, LocalDate fechaGuardia, LocalTime horaEntrada, LocalTime horaSalida, String descripcion) {
-        this.idGuardia = idGuardia;
-        this.idHorario = idHorario;
-        this.fechaGuardia = fechaGuardia;
-        this.horaEntrada = horaEntrada;
-        this.horaSalida = horaSalida;
-        this.descripcion = descripcion;
+    public Guard(int guardId, int scheduleId, LocalDate guardDate, LocalTime inputTime, LocalTime outputTime, String description) {
+        this.guardId = guardId;
+        this.scheduleId = scheduleId;
+        this.guardDate = guardDate;
+        this.inputTime = inputTime;
+        this.outputTime = outputTime;
+        this.description = description;
     }
 
-    public int getIdGuardia() {
-        return idGuardia;
+    public int getGuardId() {
+        return guardId;
     }
 
-    public void setIdGuardia(int idGuardia) {
-        this.idGuardia = idGuardia;
+    public void setGuardId(int guardId) {
+        this.guardId = guardId;
     }
 
-    public int getIdHorario() {
-        return idHorario;
+    public int getScheduleId() {
+        return scheduleId;
     }
 
-    public void setIdHorario(int idHorario) {
-        this.idHorario = idHorario;
+    public void setScheduleId(int scheduleId) {
+        this.scheduleId = scheduleId;
     }
 
-    public LocalDate getFechaGuardia() {
-        return fechaGuardia;
+    public LocalDate getGuardDate() {
+        return guardDate;
     }
 
-    public void setFechaGuardia(LocalDate fechaGuardia) {
-        this.fechaGuardia = fechaGuardia;
+    public void setGuardDate(LocalDate guardDate) {
+        this.guardDate = guardDate;
     }
 
-    public LocalTime getHoraEntrada() {
-        return horaEntrada;
+    public LocalTime getInputTime() {
+        return inputTime;
     }
 
-    public void setHoraEntrada(LocalTime horaEntrada) {
-        this.horaEntrada = horaEntrada;
+    public void setInputTime(LocalTime inputTime) {
+        this.inputTime = inputTime;
     }
 
-    public LocalTime getHoraSalida() {
-        return horaSalida;
+    public LocalTime getOutputTime() {
+        return outputTime;
     }
 
-    public void setHoraSalida(LocalTime horaSalida) {
-        this.horaSalida = horaSalida;
+    public void setOutputTime(LocalTime outputTime) {
+        this.outputTime = outputTime;
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setDescription(String description) {
+        this.description = description;
     }
-   
+
 }

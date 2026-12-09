@@ -12,61 +12,61 @@ import java.time.LocalDate;
  */
 public class CourseRegistration {
     
-    private int idInscripcion;
-    private int idEstudiante;
-    private int idCurso;
-    private LocalDate fechaInscripcion;
-    private String estado;
+    private int courseRegistrationId; 
+    private int studentId; 
+    private int courseId; 
+    private LocalDate registrationDate; 
+    private String state;
 
     public CourseRegistration() {
     }
 
-    public CourseRegistration(int idInscripcion, int idEstudiante, int idCurso, LocalDate fechaInscripcion, String estado) {
-        this.idInscripcion = idInscripcion;
-        this.idEstudiante = idEstudiante;
-        this.idCurso = idCurso;
-        this.fechaInscripcion = fechaInscripcion;
-        this.estado = estado;
+    public CourseRegistration(int courseRegistrationId, int studentId, int courseId, LocalDate registrationDate, String state) {
+        this.courseRegistrationId = courseRegistrationId;
+        this.studentId = studentId;
+        this.courseId = courseId;
+        this.registrationDate = registrationDate;
+        this.state = state;
     }
 
-    public int getIdInscripcion() {
-        return idInscripcion;
+    public int getCourseRegistrationId() {
+        return courseRegistrationId;
     }
 
-    public void setIdInscripcion(int idInscripcion) {
-        this.idInscripcion = idInscripcion;
+    public void setCourseRegistrationId(int courseRegistrationId) {
+        this.courseRegistrationId = courseRegistrationId;
     }
 
-    public int getIdEstudiante() {
-        return idEstudiante;
+    public int getStudentId() {
+        return studentId;
     }
 
-    public void setIdEstudiante(int idEstudiante) {
-        this.idEstudiante = idEstudiante;
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
     }
 
-    public int getIdCurso() {
-        return idCurso;
+    public int getCourseId() {
+        return courseId;
     }
 
-    public void setIdCurso(int idCurso) {
-        this.idCurso = idCurso;
+    public void setCourseId(int courseId) {
+        this.courseId = courseId;
     }
 
-    public LocalDate getFechaInscripcion() {
-        return fechaInscripcion;
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
     }
 
-    public void setFechaInscripcion(LocalDate fechaInscripcion) {
-        this.fechaInscripcion = fechaInscripcion;
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
     }
 
-    public String getEstado() {
-        return estado;
+    public String getState() {
+        return state;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
+    public void setState(String state) {
+        this.state = state;
     }
-    
+
 }

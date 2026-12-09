@@ -9,32 +9,30 @@ package sistemacoordinacionmedica.domain.pojo;
  * @author estud
  */
 public class DocumentType {
-    private int idTipoOficio;
-    private String nombreTipoOficio;
+    private int documentTypeId;
+    private String documentTypeName;
     
     public DocumentType(){    
     }
 
-    public DocumentType(int idTipoOficio, String nombreTipoOficio) {
-        this.idTipoOficio = idTipoOficio;
-        this.nombreTipoOficio = nombreTipoOficio;
+    public DocumentType(int documentTypeId, String documentTypeName) {
+        this.documentTypeId = documentTypeId;
+        this.documentTypeName = documentTypeName;
     }
 
-    public int getIdTipoOficio() {
-        return idTipoOficio;
+    public int getDocumentTypeId() {
+        return documentTypeId;
     }
 
-    public void setIdTipoOficio(int idTipoOficio) {
-        this.idTipoOficio = idTipoOficio;
+    public void setDocumentTypeId(int documentTypeId) {
+        this.documentTypeId = documentTypeId;
     }
 
-    public String getNombreTipoOficio() {
-        return nombreTipoOficio;
+    public String getDocumentTypeName() {
+        return documentTypeName;
     }
 
-    public void setNombreTipoOficio(String nombreTipoOficio) {
-        this.nombreTipoOficio = nombreTipoOficio;
+    public void setDocumentTypeName(String documentTypeName) {
+        this.documentTypeName = documentTypeName;
     }
-    
-    
 }

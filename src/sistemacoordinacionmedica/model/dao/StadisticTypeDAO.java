@@ -16,6 +16,7 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
  *
  * @author estud
  */
+
 public class StadisticTypeDAO {
 
     private static final int INVALID_ID = 0;
@@ -23,7 +24,7 @@ public class StadisticTypeDAO {
     public List<StatisticType> listAllStatisticTypes() throws RuntimeException {
         List<StatisticType> statisticTypes = new ArrayList<>();
         String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica "
-                + "FROM tipoestadistica "
+                + "FROM estadisticatipo "
                 + "ORDER BY idEstadisticaTipo ASC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -46,7 +47,7 @@ public class StadisticTypeDAO {
         }
 
         String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica "
-                + "FROM tipoestadistica "
+                + "FROM estadisticatipo "
                 + "WHERE idEstadisticaTipo = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -70,19 +71,19 @@ public class StadisticTypeDAO {
         MethodResult methodResult = new MethodResult();
 
         if (statisticType == null
-                || statisticType.getNombreTipoEstadistica() == null
-                || statisticType.getNombreTipoEstadistica().trim().isEmpty()) {
+                || statisticType.getNameStadisticType() == null
+                || statisticType.getNameStadisticType().trim().isEmpty()) {
             methodResult.setError(true);
-            methodResult.setMensaje("El nombre del tipo de estadística no es válido.");
+            methodResult.setMensaje("El nombre del tipo de estadística es obligatorio.");
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO tipoestadistica (nombreTipoEstadistica) VALUES (?)";
+        String sqlQuery = "INSERT INTO estadisticatipo (nombreTipoEstadistica) VALUES (?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setString(1, statisticType.getNombreTipoEstadistica().trim());
+            preparedStatement.setString(1, statisticType.getNameStadisticType().trim());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -102,22 +103,26 @@ public class StadisticTypeDAO {
     public MethodResult editStatisticType(StatisticType statisticType) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (statisticType == null
-                || statisticType.getIdEstadisticaTipo() <= INVALID_ID
-                || statisticType.getNombreTipoEstadistica() == null
-                || statisticType.getNombreTipoEstadistica().trim().isEmpty()) {
+        if (statisticType == null || statisticType.getIdStadisticType() <= INVALID_ID) {
             methodResult.setError(true);
-            methodResult.setMensaje("Los datos del tipo de estadística para actualizar no son válidos.");
+            methodResult.setMensaje("No se encontró un identificador válido para actualizar el tipo de estadística.");
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE tipoestadistica SET nombreTipoEstadistica = ? WHERE idEstadisticaTipo = ?";
+        if (statisticType.getNameStadisticType() == null
+                || statisticType.getNameStadisticType().trim().isEmpty()) {
+            methodResult.setError(true);
+            methodResult.setMensaje("El nombre del tipo de estadística es obligatorio.");
+            return methodResult;
+        }
+
+        String sqlQuery = "UPDATE estadisticatipo SET nombreTipoEstadistica = ? WHERE idEstadisticaTipo = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setString(1, statisticType.getNombreTipoEstadistica().trim());
-            preparedStatement.setInt(2, statisticType.getIdEstadisticaTipo());
+            preparedStatement.setString(1, statisticType.getNameStadisticType().trim());
+            preparedStatement.setInt(2, statisticType.getIdStadisticType());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -125,7 +130,7 @@ public class StadisticTypeDAO {
                 methodResult.setMensaje("El tipo de estadística se actualizó correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible actualizar el tipo de estadística.");
+                methodResult.setMensaje("No fue posible actualizar el tipo de estadística seleccionado.");
             }
 
             return methodResult;
@@ -139,11 +144,11 @@ public class StadisticTypeDAO {
 
         if (statisticTypeId <= INVALID_ID) {
             methodResult.setError(true);
-            methodResult.setMensaje("El identificador del tipo de estadística no es válido.");
+            methodResult.setMensaje("No se encontró un identificador válido para eliminar el tipo de estadística.");
             return methodResult;
         }
 
-        String sqlQuery = "DELETE FROM tipoestadistica WHERE idEstadisticaTipo = ?";
+        String sqlQuery = "DELETE FROM estadisticatipo WHERE idEstadisticaTipo = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -156,7 +161,7 @@ public class StadisticTypeDAO {
                 methodResult.setMensaje("El tipo de estadística se eliminó correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible eliminar el tipo de estadística.");
+                methodResult.setMensaje("No fue posible eliminar el tipo de estadística seleccionado.");
             }
 
             return methodResult;
@@ -167,8 +172,8 @@ public class StadisticTypeDAO {
 
     private StatisticType mapResultSetToStatisticType(ResultSet resultSet) throws SQLException {
         StatisticType statisticType = new StatisticType();
-        statisticType.setIdEstadisticaTipo(resultSet.getInt("idEstadisticaTipo"));
-        statisticType.setNombreTipoEstadistica(resultSet.getString("nombreTipoEstadistica"));
+        statisticType.setIdStadisticType(resultSet.getInt("idEstadisticaTipo"));
+        statisticType.setNameStadisticType(resultSet.getString("nombreTipoEstadistica"));
         return statisticType;
     }
 }

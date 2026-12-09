@@ -12,92 +12,91 @@ import java.time.LocalDate;
  */
 public class StadisticReport {
     
-    private int idReporte;
-    private String clave;
-    private LocalDate fechaGenerado;
-    private int generadoPor;
-    private String parametros;
-    private String datosReporte;
-    private int idTipoEstadistica;
-    private int idOficio;
+    private int reportId; 
+    private String key; 
+    private LocalDate generatedDate; 
+    private int generatedBy; 
+    private String parameters; 
+    private String reportData; 
+    private int statTypeId; 
+    private int jobId;
 
     public StadisticReport() {
     }
 
-    public StadisticReport(int idReporte, String clave, LocalDate fechaGenerado, int generadoPor, String parametros, String datosReporte, int idTipoEstadistica, int idOficio) {
-        this.idReporte = idReporte;
-        this.clave = clave;
-        this.fechaGenerado = fechaGenerado;
-        this.generadoPor = generadoPor;
-        this.parametros = parametros;
-        this.datosReporte = datosReporte;
-        this.idTipoEstadistica = idTipoEstadistica;
-        this.idOficio = idOficio;
+    public StadisticReport(int reportId, String key, LocalDate generatedDate, int generatedBy, String parameters, String reportData, int statTypeId, int jobId) {
+        this.reportId = reportId;
+        this.key = key;
+        this.generatedDate = generatedDate;
+        this.generatedBy = generatedBy;
+        this.parameters = parameters;
+        this.reportData = reportData;
+        this.statTypeId = statTypeId;
+        this.jobId = jobId;
     }
 
-    public int getIdReporte() {
-        return idReporte;
+    public int getReportId() {
+        return reportId;
     }
 
-    public void setIdReporte(int idReporte) {
-        this.idReporte = idReporte;
+    public void setReportId(int reportId) {
+        this.reportId = reportId;
     }
 
-    public String getClave() {
-        return clave;
+    public String getKey() {
+        return key;
     }
 
-    public void setClave(String clave) {
-        this.clave = clave;
+    public void setKey(String key) {
+        this.key = key;
     }
 
-    public LocalDate getFechaGenerado() {
-        return fechaGenerado;
+    public LocalDate getGeneratedDate() {
+        return generatedDate;
     }
 
-    public void setFechaGenerado(LocalDate fechaGenerado) {
-        this.fechaGenerado = fechaGenerado;
+    public void setGeneratedDate(LocalDate generatedDate) {
+        this.generatedDate = generatedDate;
     }
 
-    public int getGeneradoPor() {
-        return generadoPor;
+    public int getGeneratedBy() {
+        return generatedBy;
     }
 
-    public void setGeneradoPor(int generadoPor) {
-        this.generadoPor = generadoPor;
+    public void setGeneratedBy(int generatedBy) {
+        this.generatedBy = generatedBy;
     }
 
-    public String getParametros() {
-        return parametros;
+    public String getParameters() {
+        return parameters;
     }
 
-    public void setParametros(String parametros) {
-        this.parametros = parametros;
+    public void setParameters(String parameters) {
+        this.parameters = parameters;
     }
 
-    public String getDatosReporte() {
-        return datosReporte;
+    public String getReportData() {
+        return reportData;
     }
 
-    public void setDatosReporte(String datosReporte) {
-        this.datosReporte = datosReporte;
+    public void setReportData(String reportData) {
+        this.reportData = reportData;
     }
 
-    public int getIdTipoEstadistica() {
-        return idTipoEstadistica;
+    public int getStatTypeId() {
+        return statTypeId;
     }
 
-    public void setIdTipoEstadistica(int idTipoEstadistica) {
-        this.idTipoEstadistica = idTipoEstadistica;
+    public void setStatTypeId(int statTypeId) {
+        this.statTypeId = statTypeId;
     }
 
-    public int getIdOficio() {
-        return idOficio;
+    public int getJobId() {
+        return jobId;
     }
 
-    public void setIdOficio(int idOficio) {
-        this.idOficio = idOficio;
+    public void setJobId(int jobId) {
+        this.jobId = jobId;
     }
     
-  
-}
+} 

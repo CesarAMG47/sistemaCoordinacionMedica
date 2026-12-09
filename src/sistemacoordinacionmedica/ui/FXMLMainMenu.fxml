@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainMenuController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainMenuController">
    <children>
       <Pane prefHeight="75.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
@@ -91,7 +91,7 @@
                   <Image url="@../resources/log.png" />
                </image>
             </ImageView>
-            <Button fx:id="btnDocument" alignment="BOTTOM_CENTER" layoutX="287.0" layoutY="163.0" mnemonicParsing="false" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Documento" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+            <Button fx:id="btnDocument" alignment="BOTTOM_CENTER" layoutX="287.0" layoutY="163.0" mnemonicParsing="false" onAction="#handleGoToMainDocument" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Documento" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>

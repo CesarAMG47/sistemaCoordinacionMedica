@@ -16,6 +16,10 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
  *
  * @author estud
  */
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 public class DocumentTypeDAO {
 
     private static final int INVALID_ID = 0;
@@ -70,10 +74,10 @@ public class DocumentTypeDAO {
         MethodResult methodResult = new MethodResult();
 
         if (documentType == null
-                || documentType.getNombreTipoOficio() == null
-                || documentType.getNombreTipoOficio().trim().isEmpty()) {
+                || documentType.getDocumentTypeName() == null
+                || documentType.getDocumentTypeName().trim().isEmpty()) {
             methodResult.setError(true);
-            methodResult.setMensaje("El nombre del tipo de oficio no es válido.");
+            methodResult.setMensaje("El nombre del tipo de oficio es obligatorio.");
             return methodResult;
         }
 
@@ -82,7 +86,7 @@ public class DocumentTypeDAO {
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setString(1, documentType.getNombreTipoOficio().trim());
+            preparedStatement.setString(1, documentType.getDocumentTypeName().trim());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -102,12 +106,16 @@ public class DocumentTypeDAO {
     public MethodResult editDocumentType(DocumentType documentType) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (documentType == null
-                || documentType.getIdTipoOficio() <= INVALID_ID
-                || documentType.getNombreTipoOficio() == null
-                || documentType.getNombreTipoOficio().trim().isEmpty()) {
+        if (documentType == null || documentType.getDocumentTypeId() <= INVALID_ID) {
             methodResult.setError(true);
-            methodResult.setMensaje("Los datos del tipo de oficio para actualizar no son válidos.");
+            methodResult.setMensaje("No se encontró un identificador válido para actualizar el tipo de oficio.");
+            return methodResult;
+        }
+
+        if (documentType.getDocumentTypeName() == null
+                || documentType.getDocumentTypeName().trim().isEmpty()) {
+            methodResult.setError(true);
+            methodResult.setMensaje("El nombre del tipo de oficio es obligatorio.");
             return methodResult;
         }
 
@@ -116,8 +124,8 @@ public class DocumentTypeDAO {
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setString(1, documentType.getNombreTipoOficio().trim());
-            preparedStatement.setInt(2, documentType.getIdTipoOficio());
+            preparedStatement.setString(1, documentType.getDocumentTypeName().trim());
+            preparedStatement.setInt(2, documentType.getDocumentTypeId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -125,7 +133,7 @@ public class DocumentTypeDAO {
                 methodResult.setMensaje("El tipo de oficio se actualizó correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible actualizar el tipo de oficio.");
+                methodResult.setMensaje("No fue posible actualizar el tipo de oficio seleccionado.");
             }
 
             return methodResult;
@@ -139,7 +147,7 @@ public class DocumentTypeDAO {
 
         if (documentTypeId <= INVALID_ID) {
             methodResult.setError(true);
-            methodResult.setMensaje("El identificador del tipo de oficio no es válido.");
+            methodResult.setMensaje("No se encontró un identificador válido para eliminar el tipo de oficio.");
             return methodResult;
         }
 
@@ -156,7 +164,7 @@ public class DocumentTypeDAO {
                 methodResult.setMensaje("El tipo de oficio se eliminó correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible eliminar el tipo de oficio.");
+                methodResult.setMensaje("No fue posible eliminar el tipo de oficio seleccionado.");
             }
 
             return methodResult;
@@ -167,8 +175,8 @@ public class DocumentTypeDAO {
 
     private DocumentType mapResultSetToDocumentType(ResultSet resultSet) throws SQLException {
         DocumentType documentType = new DocumentType();
-        documentType.setIdTipoOficio(resultSet.getInt("idTipoOficio"));
-        documentType.setNombreTipoOficio(resultSet.getString("nombreTipoOficio"));
+        documentType.setDocumentTypeId(resultSet.getInt("idTipoOficio"));
+        documentType.setDocumentTypeName(resultSet.getString("nombreTipoOficio"));
         return documentType;
     }
 }

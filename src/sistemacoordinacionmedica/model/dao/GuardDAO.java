@@ -25,14 +25,9 @@ public class GuardDAO {
 
     public List<Guard> listAllGuards() throws RuntimeException {
         List<Guard> guards = new ArrayList<>();
-        String sqlQuery = "SELECT idGuardia, "
-                + "idHorario, "
-                + "fechaGuardia, "
-                + "horaEntrada, "
-                + "horaSalida, "
-                + "descripcion "
+        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion "
                 + "FROM guardia "
-                + "ORDER BY fechaGuardia DESC, horaEntrada DESC";
+                + "ORDER BY fechaGuardia DESC, idGuardia DESC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery);
@@ -48,48 +43,17 @@ public class GuardDAO {
         }
     }
 
-    public Guard getGuardById(int guardId) throws RuntimeException {
-        if (guardId <= INVALID_ID) {
-            return null;
-        }
-
-        String sqlQuery = "SELECT idGuardia, "
-                + "idHorario, "
-                + "fechaGuardia, "
-                + "horaEntrada, "
-                + "horaSalida, "
-                + "descripcion "
-                + "FROM guardia "
-                + "WHERE idGuardia = ?";
-
-        try (Connection dbConnection = ConnectionToDB.establishConnection();
-                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
-
-            preparedStatement.setInt(1, guardId);
-
-            try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                if (resultSet.next()) {
-                    return mapResultSetToGuard(resultSet);
-                }
-            }
-
-            return null;
-        } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al consultar la guardia por identificador.", ex);
-        }
-    }
-
-    public List<Guard> listGuardsBySchedule(int scheduleId) throws RuntimeException {
+    public List<Guard> selectGuardsBySchedule(int scheduleId) throws RuntimeException {
         List<Guard> guards = new ArrayList<>();
-        String sqlQuery = "SELECT idGuardia, "
-                + "idHorario, "
-                + "fechaGuardia, "
-                + "horaEntrada, "
-                + "horaSalida, "
-                + "descripcion "
+
+        if (scheduleId <= INVALID_ID) {
+            return guards;
+        }
+
+        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion "
                 + "FROM guardia "
                 + "WHERE idHorario = ? "
-                + "ORDER BY fechaGuardia DESC, horaEntrada DESC";
+                + "ORDER BY fechaGuardia DESC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -111,9 +75,14 @@ public class GuardDAO {
     public MethodResult insertGuard(Guard guard) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (guard == null || guard.getIdHorario() <= INVALID_ID) {
+        if (guard == null
+                || guard.getGuardDate() == null
+                || guard.getInputTime() == null
+                || guard.getOutputTime() == null
+                || guard.getDescription() == null
+                || guard.getDescription().trim().isEmpty()) {
             methodResult.setError(true);
-            methodResult.setMensaje("Los datos del horario para la guardia no son válidos.");
+            methodResult.setMensaje("Los datos de la guardia son obligatorios.");
             return methodResult;
         }
 
@@ -123,27 +92,16 @@ public class GuardDAO {
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, guard.getIdHorario());
-
-            if (guard.getFechaGuardia() != null) {
-                preparedStatement.setDate(2, Date.valueOf(guard.getFechaGuardia()));
+            if (guard.getScheduleId() > INVALID_ID) {
+                preparedStatement.setInt(1, guard.getScheduleId());
             } else {
-                preparedStatement.setNull(2, Types.DATE);
+                preparedStatement.setNull(1, Types.INTEGER);
             }
 
-            if (guard.getHoraEntrada() != null) {
-                preparedStatement.setTime(3, Time.valueOf(guard.getHoraEntrada()));
-            } else {
-                preparedStatement.setNull(3, Types.TIME);
-            }
-
-            if (guard.getHoraSalida() != null) {
-                preparedStatement.setTime(4, Time.valueOf(guard.getHoraSalida()));
-            } else {
-                preparedStatement.setNull(4, Types.TIME);
-            }
-
-            preparedStatement.setString(5, guard.getDescripcion());
+            preparedStatement.setDate(2, Date.valueOf(guard.getGuardDate()));
+            preparedStatement.setTime(3, Time.valueOf(guard.getInputTime()));
+            preparedStatement.setTime(4, Time.valueOf(guard.getOutputTime()));
+            preparedStatement.setString(5, guard.getDescription().trim());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -163,9 +121,19 @@ public class GuardDAO {
     public MethodResult editGuard(Guard guard) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (guard == null || guard.getIdGuardia() <= INVALID_ID || guard.getIdHorario() <= INVALID_ID) {
+        if (guard == null || guard.getGuardId() <= INVALID_ID) {
             methodResult.setError(true);
-            methodResult.setMensaje("Los datos de la guardia para actualizar no son válidos.");
+            methodResult.setMensaje("No se encontró un identificador válido para actualizar la guardia.");
+            return methodResult;
+        }
+
+        if (guard.getGuardDate() == null
+                || guard.getInputTime() == null
+                || guard.getOutputTime() == null
+                || guard.getDescription() == null
+                || guard.getDescription().trim().isEmpty()) {
+            methodResult.setError(true);
+            methodResult.setMensaje("Los datos de la guardia son obligatorios para actualizar.");
             return methodResult;
         }
 
@@ -180,28 +148,17 @@ public class GuardDAO {
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, guard.getIdHorario());
-
-            if (guard.getFechaGuardia() != null) {
-                preparedStatement.setDate(2, Date.valueOf(guard.getFechaGuardia()));
+            if (guard.getScheduleId() > INVALID_ID) {
+                preparedStatement.setInt(1, guard.getScheduleId());
             } else {
-                preparedStatement.setNull(2, Types.DATE);
+                preparedStatement.setNull(1, Types.INTEGER);
             }
 
-            if (guard.getHoraEntrada() != null) {
-                preparedStatement.setTime(3, Time.valueOf(guard.getHoraEntrada()));
-            } else {
-                preparedStatement.setNull(3, Types.TIME);
-            }
-
-            if (guard.getHoraSalida() != null) {
-                preparedStatement.setTime(4, Time.valueOf(guard.getHoraSalida()));
-            } else {
-                preparedStatement.setNull(4, Types.TIME);
-            }
-
-            preparedStatement.setString(5, guard.getDescripcion());
-            preparedStatement.setInt(6, guard.getIdGuardia());
+            preparedStatement.setDate(2, Date.valueOf(guard.getGuardDate()));
+            preparedStatement.setTime(3, Time.valueOf(guard.getInputTime()));
+            preparedStatement.setTime(4, Time.valueOf(guard.getOutputTime()));
+            preparedStatement.setString(5, guard.getDescription().trim());
+            preparedStatement.setInt(6, guard.getGuardId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -209,7 +166,7 @@ public class GuardDAO {
                 methodResult.setMensaje("La guardia se actualizó correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible actualizar la guardia.");
+                methodResult.setMensaje("No fue posible actualizar la guardia seleccionada.");
             }
 
             return methodResult;
@@ -223,7 +180,7 @@ public class GuardDAO {
 
         if (guardId <= INVALID_ID) {
             methodResult.setError(true);
-            methodResult.setMensaje("El identificador de la guardia no es válido.");
+            methodResult.setMensaje("No se encontró un identificador válido para eliminar la guardia.");
             return methodResult;
         }
 
@@ -240,7 +197,7 @@ public class GuardDAO {
                 methodResult.setMensaje("La guardia se eliminó correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible eliminar la guardia.");
+                methodResult.setMensaje("No fue posible eliminar la guardia seleccionada.");
             }
 
             return methodResult;
@@ -251,25 +208,27 @@ public class GuardDAO {
 
     private Guard mapResultSetToGuard(ResultSet resultSet) throws SQLException {
         Guard guard = new Guard();
-        guard.setIdGuardia(resultSet.getInt("idGuardia"));
-        guard.setIdHorario(resultSet.getInt("idHorario"));
+        guard.setGuardId(resultSet.getInt("idGuardia"));
 
-        Date guardDateValue = resultSet.getDate("fechaGuardia");
-        if (guardDateValue != null) {
-            guard.setFechaGuardia(guardDateValue.toLocalDate());
+        int scheduleIdValue = resultSet.getInt("idHorario");
+        guard.setScheduleId(resultSet.wasNull() ? INVALID_ID : scheduleIdValue);
+
+        Date guardDateSql = resultSet.getDate("fechaGuardia");
+        if (guardDateSql != null) {
+            guard.setGuardDate(guardDateSql.toLocalDate());
         }
 
-        Time entryTimeValue = resultSet.getTime("horaEntrada");
-        if (entryTimeValue != null) {
-            guard.setHoraEntrada(entryTimeValue.toLocalTime());
+        Time inputTimeSql = resultSet.getTime("horaEntrada");
+        if (inputTimeSql != null) {
+            guard.setInputTime(inputTimeSql.toLocalTime());
         }
 
-        Time exitTimeValue = resultSet.getTime("horaSalida");
-        if (exitTimeValue != null) {
-            guard.setHoraSalida(exitTimeValue.toLocalTime());
+        Time outputTimeSql = resultSet.getTime("horaSalida");
+        if (outputTimeSql != null) {
+            guard.setOutputTime(outputTimeSql.toLocalTime());
         }
 
-        guard.setDescripcion(resultSet.getString("descripcion"));
+        guard.setDescription(resultSet.getString("descripcion"));
         return guard;
     }
 }

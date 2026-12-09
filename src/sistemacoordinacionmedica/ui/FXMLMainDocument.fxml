@@ -7,19 +7,19 @@
 
 <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainDocumentController">
    <children>
-      <Pane prefHeight="51.0" prefWidth="600.0">
+      <Pane prefHeight="51.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
-            <Button layoutX="526.0" layoutY="13.0" mnemonicParsing="false" text="Regresar" />
-            <Label layoutX="20.0" layoutY="17.0" text="Label" />
-            <Label layoutX="98.0" layoutY="17.0" text="Label" />
+            <Button fx:id="btnGoBack" layoutX="526.0" layoutY="13.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
+            <Label layoutX="20.0" layoutY="17.0" text="Bienvenido(a):" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="98.0" layoutY="17.0" text="Label" textFill="WHITE" />
          </children>
       </Pane>
-      <Pane layoutY="51.0" prefHeight="350.0" prefWidth="600.0">
+      <Pane fx:id="btnTipoEstadistica" layoutY="51.0" prefHeight="350.0" prefWidth="600.0">
          <children>
-            <Button layoutX="83.0" layoutY="126.0" mnemonicParsing="false" text="Tipo oficio" />
-            <Button layoutX="393.0" layoutY="126.0" mnemonicParsing="false" text="Tipo estadistica" />
-            <Button layoutX="274.0" layoutY="204.0" mnemonicParsing="false" text="Guardia" />
-            <Label layoutX="286.0" layoutY="25.0" text="Label" />
+            <Button fx:id="btnDocumentType" layoutX="83.0" layoutY="126.0" mnemonicParsing="false" onAction="#handleGoToMainDocumentType" text="Tipo oficio" />
+            <Button fx:id="btnStadisticType" layoutX="393.0" layoutY="126.0" mnemonicParsing="false" onAction="#handleGoToStadisticType" text="Tipo estadistica" />
+            <Button fx:id="btnGuard" layoutX="274.0" layoutY="204.0" mnemonicParsing="false" onAction="#handleGoToMainGuard" text="Guardia" />
+            <Label layoutX="286.0" layoutY="25.0" text="Documento" />
          </children>
       </Pane>
    </children>

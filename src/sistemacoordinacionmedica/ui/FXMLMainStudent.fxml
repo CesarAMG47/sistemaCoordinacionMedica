@@ -10,15 +10,15 @@
       <Pane layoutY="-7.0" prefHeight="36.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
             <Label layoutX="14.0" layoutY="10.0" text="Bienvenido(a):" textFill="WHITE" />
-            <Button layoutX="511.0" layoutY="9.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="Regresar" />
-            <Label layoutX="107.0" layoutY="10.0" text="Label" textFill="WHITE" />
+            <Button fx:id="btnRegresar" layoutX="511.0" layoutY="9.0" mnemonicParsing="false" onAction="#handleGoToBack" prefHeight="25.0" prefWidth="75.0" text="Regresar" />
+            <Label fx:id="lblUsuario" layoutX="107.0" layoutY="10.0" text="Label" textFill="WHITE" />
          </children>
       </Pane>
       <Pane layoutY="30.0" prefHeight="370.0" prefWidth="600.0">
          <children>
-            <Button layoutX="41.0" layoutY="135.0" mnemonicParsing="false" text="Registrar Asistencia" />
-            <Button layoutX="446.0" layoutY="135.0" mnemonicParsing="false" text="Registrar Inscripcion" />
-            <Button layoutX="236.0" layoutY="135.0" mnemonicParsing="false" text="Incidencia de horario" />
+            <Button fx:id="btnAsistencia" layoutX="41.0" layoutY="135.0" mnemonicParsing="false" onAction="#handleGoToMainAttendance" text="Asistencia" />
+            <Button fx:id="btnRegistrarInscripcion" layoutX="446.0" layoutY="135.0" mnemonicParsing="false" onAction="#handleGoToCourseInscription" text="Registrar Inscripcion" />
+            <Button fx:id="btnIncidenciaHorario" layoutX="236.0" layoutY="135.0" mnemonicParsing="false" onAction="#handleGoToScheduleIncident" text="Incidencia de horario" />
          </children>
       </Pane>
    </children>

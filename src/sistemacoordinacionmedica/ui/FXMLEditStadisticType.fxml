@@ -6,23 +6,22 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Pane prefHeight="63.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
-            <Label layoutX="26.0" layoutY="23.0" text="Label" textFill="WHITE" />
-            <Label layoutX="103.0" layoutY="23.0" text="Label" textFill="WHITE" />
-            <Button layoutX="502.0" layoutY="19.0" mnemonicParsing="false" text="Regresar" />
+            <Label layoutX="26.0" layoutY="23.0" text="Bienvenido(a):" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="103.0" layoutY="23.0" text="Label" textFill="WHITE" />
+            <Button fx:id="btnGoBack" layoutX="502.0" layoutY="19.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
          </children>
       </Pane>
       <Pane layoutY="63.0" prefHeight="337.0" prefWidth="600.0">
          <children>
-            <TextField layoutX="151.0" layoutY="137.0" />
-            <Button layoutX="114.0" layoutY="258.0" mnemonicParsing="false" text="cancelar" />
-            <Button layoutX="371.0" layoutY="258.0" mnemonicParsing="false" text="aceptar" />
+            <TextField fx:id="tfName" layoutX="151.0" layoutY="137.0" />
+            <Button fx:id="btnCancel" layoutX="114.0" layoutY="258.0" mnemonicParsing="false" onAction="#hadleCancel" text="cancelar" />
+            <Button fx:id="btnAccept" layoutX="371.0" layoutY="258.0" mnemonicParsing="false" onAction="#hadleAccept" text="aceptar" />
             <Label layoutX="79.0" layoutY="141.0" text="nombre" />
-            <Label layoutX="286.0" layoutY="25.0" text="Editar tipo estadistica" />
+            <Label layoutX="243.0" layoutY="28.0" text="Editar tipo estadistica" />
          </children>
       </Pane>
    </children>

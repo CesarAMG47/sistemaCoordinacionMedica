@@ -13,43 +13,43 @@ import java.time.LocalTime;
  */
 public class Document {
     
-    private int idOficio;
-    private String nombre;
-    private String extension;
-    private byte[] contenido;
-    private LocalDate fechaSubida;
-    private LocalTime horaSubida;
-    private int idUsuario;
-    private int idTipoOficio;
+    private int documentId; 
+    private String name; 
+    private String extension; 
+    private byte[] content; 
+    private LocalDate uploadDate; 
+    private LocalTime uploadTime; 
+    private int userId; 
+    private int documentTypeId;
 
     public Document() {
     }
 
-    public Document(int idOficio, String nombre, String extension, byte[] contenido, LocalDate fechaSubida, LocalTime horaSubida, int idUsuario, int idTipoOficio) {
-        this.idOficio = idOficio;
-        this.nombre = nombre;
+    public Document(int documentId, String name, String extension, byte[] content, LocalDate uploadDate, LocalTime uploadTime, int userId, int documentTypeId) {
+        this.documentId = documentId;
+        this.name = name;
         this.extension = extension;
-        this.contenido = contenido;
-        this.fechaSubida = fechaSubida;
-        this.horaSubida = horaSubida;
-        this.idUsuario = idUsuario;
-        this.idTipoOficio = idTipoOficio;
+        this.content = content;
+        this.uploadDate = uploadDate;
+        this.uploadTime = uploadTime;
+        this.userId = userId;
+        this.documentTypeId = documentTypeId;
     }
 
-    public int getIdOficio() {
-        return idOficio;
+    public int getDocumentId() {
+        return documentId;
     }
 
-    public void setIdOficio(int idOficio) {
-        this.idOficio = idOficio;
+    public void setDocumentId(int documentId) {
+        this.documentId = documentId;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getExtension() {
@@ -60,44 +60,44 @@ public class Document {
         this.extension = extension;
     }
 
-    public byte[] getContenido() {
-        return contenido;
+    public byte[] getContent() {
+        return content;
     }
 
-    public void setContenido(byte[] contenido) {
-        this.contenido = contenido;
+    public void setContent(byte[] content) {
+        this.content = content;
     }
 
-    public LocalDate getFechaSubida() {
-        return fechaSubida;
+    public LocalDate getUploadDate() {
+        return uploadDate;
     }
 
-    public void setFechaSubida(LocalDate fechaSubida) {
-        this.fechaSubida = fechaSubida;
+    public void setUploadDate(LocalDate uploadDate) {
+        this.uploadDate = uploadDate;
     }
 
-    public LocalTime getHoraSubida() {
-        return horaSubida;
+    public LocalTime getUploadTime() {
+        return uploadTime;
     }
 
-    public void setHoraSubida(LocalTime horaSubida) {
-        this.horaSubida = horaSubida;
+    public void setUploadTime(LocalTime uploadTime) {
+        this.uploadTime = uploadTime;
     }
 
-    public int getIdUsuario() {
-        return idUsuario;
+    public int getUserId() {
+        return userId;
     }
 
-    public void setIdUsuario(int idUsuario) {
-        this.idUsuario = idUsuario;
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
-    public int getIdTipoOficio() {
-        return idTipoOficio;
+    public int getDocumentTypeId() {
+        return documentTypeId;
     }
 
-    public void setIdTipoOficio(int idTipoOficio) {
-        this.idTipoOficio = idTipoOficio;
+    public void setDocumentTypeId(int documentTypeId) {
+        this.documentTypeId = documentTypeId;
     }
-      
+
 }

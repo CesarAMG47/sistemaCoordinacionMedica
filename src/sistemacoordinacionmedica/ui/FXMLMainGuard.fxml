@@ -7,28 +7,30 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Pane prefHeight="57.0" prefWidth="600.0">
+      <Pane prefHeight="57.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
-            <Button layoutX="522.0" layoutY="16.0" mnemonicParsing="false" text="Button" />
-            <Label layoutX="14.0" layoutY="20.0" text="Label" />
-            <Label layoutX="69.0" layoutY="20.0" text="Label" />
+            <Button fx:id="btnGoBack" layoutX="522.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
+            <Label layoutX="14.0" layoutY="20.0" text="Bienvenido(a):" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="105.0" layoutY="20.0" text="Label" textFill="WHITE" />
          </children>
       </Pane>
       <Pane layoutY="57.0" prefHeight="342.0" prefWidth="600.0">
          <children>
-            <Button layoutX="534.0" layoutY="69.0" mnemonicParsing="false" text="Eliminar" />
-            <Button layoutX="394.0" layoutY="69.0" mnemonicParsing="false" text="Editar" />
-            <Button layoutX="248.0" layoutY="69.0" mnemonicParsing="false" text="Insertar" />
+            <Button fx:id="btnDelete" layoutX="524.0" layoutY="69.0" mnemonicParsing="false" onAction="#handleDeleteGuard" text="Eliminar" />
+            <Button fx:id="btnEdit" layoutX="394.0" layoutY="69.0" mnemonicParsing="false" onAction="#handleGoToEditGuard" text="Editar" />
+            <Button fx:id="btnInsert" layoutX="248.0" layoutY="69.0" mnemonicParsing="false" onAction="#handleGoToInsertGuard" text="Insertar" />
             <Label layoutX="260.0" layoutY="21.0" text="guardia" />
-            <TableView layoutX="25.0" layoutY="113.0" prefHeight="200.0" prefWidth="532.0">
+            <TableView layoutX="18.0" layoutY="113.0" prefHeight="200.0" prefWidth="565.0">
               <columns>
-                <TableColumn prefWidth="75.0" text="C1" />
-                <TableColumn prefWidth="75.0" text="C2" />
+                <TableColumn fx:id="colGuardDate" prefWidth="86.66665649414062" text="fecha guardia" />
+                <TableColumn fx:id="colInputTime" prefWidth="82.6666259765625" text="hora entrada" />
+                  <TableColumn fx:id="colOutputTime" prefWidth="76.6666259765625" text="hora salida" />
+                  <TableColumn fx:id="colDescription" prefWidth="314.00006103515625" text="descripcion" />
               </columns>
             </TableView>
+            <Button fx:id="btnAssign" layoutX="25.0" layoutY="69.0" mnemonicParsing="false" onAction="#handleGoToAssignGuardToStudent" text="Asignar guardia a estudiante" />
          </children>
       </Pane>
    </children>

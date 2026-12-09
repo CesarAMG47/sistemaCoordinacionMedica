@@ -19,17 +19,19 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
  *
  * @author estud
  */
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
 public class CourseRegistrationDAO {
+
     private static final int INVALID_ID = 0;
 
     public List<CourseRegistration> listAllCourseRegistrations() throws RuntimeException {
         List<CourseRegistration> registrations = new ArrayList<>();
-        String sqlQuery = "SELECT idInscripcion, "
-                + "idEstudiante, "
-                + "idCurso, "
-                + "fechaInscripcion, "
-                + "estado "
-                + "FROM inscripcion "
+        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, estado "
+                + "FROM inscripcioncurso "
                 + "ORDER BY fechaInscripcion DESC, idInscripcion DESC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -42,7 +44,38 @@ public class CourseRegistrationDAO {
 
             return registrations;
         } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al consultar la lista de inscripciones.", ex);
+            throw new RuntimeException("Ocurrió un error al consultar las inscripciones a cursos.", ex);
+        }
+    }
+
+    public List<CourseRegistration> selectCourseRegistrationsByStudent(int studentId) throws RuntimeException {
+        List<CourseRegistration> registrations = new ArrayList<>();
+
+        if (studentId <= INVALID_ID) {
+            return registrations;
+        }
+
+        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, estado "
+                + "FROM inscripcioncurso "
+                + "WHERE idEstudiante = ? "
+                + "ORDER BY fechaInscripcion DESC";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, studentId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    registrations.add(mapResultSetToCourseRegistration(resultSet));
+                }
+            }
+
+            return registrations;
+        } catch (SQLException ex) {
+            throw new RuntimeException(
+                    "Ocurrió un error al consultar las inscripciones del estudiante.",
+                    ex);
         }
     }
 
@@ -50,54 +83,144 @@ public class CourseRegistrationDAO {
         MethodResult methodResult = new MethodResult();
 
         if (registration == null
-                || registration.getIdEstudiante() <= INVALID_ID
-                || registration.getIdCurso() <= INVALID_ID) {
+                || registration.getStudentId() <= INVALID_ID
+                || registration.getCourseId() <= INVALID_ID
+                || registration.getState() == null
+                || registration.getState().trim().isEmpty()) {
             methodResult.setError(true);
-            methodResult.setMensaje("Los datos del estudiante o del curso para la inscripción no son válidos.");
+            methodResult.setMensaje("Los datos de la inscripción son obligatorios.");
             return methodResult;
         }
 
-        LocalDate registrationDate = LocalDate.now();
-        registration.setFechaInscripcion(registrationDate);
+        LocalDate registrationDate = registration.getRegistrationDate() != null
+                ? registration.getRegistrationDate()
+                : LocalDate.now();
 
-        String sqlQuery = "INSERT INTO inscripcion (idEstudiante, idCurso, fechaInscripcion, estado) "
+        String sqlQuery = "INSERT INTO inscripcioncurso (idEstudiante, idCurso, fechaInscripcion, estado) "
                 + "VALUES (?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, registration.getIdEstudiante());
-            preparedStatement.setInt(2, registration.getIdCurso());
+            preparedStatement.setInt(1, registration.getStudentId());
+            preparedStatement.setInt(2, registration.getCourseId());
             preparedStatement.setDate(3, Date.valueOf(registrationDate));
-            preparedStatement.setString(4, registration.getEstado());
+            preparedStatement.setString(4, registration.getState().trim());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
                 methodResult.setError(false);
-                methodResult.setMensaje("La inscripción se registró correctamente.");
+                methodResult.setMensaje("La inscripción al curso se registró correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible registrar la inscripción.");
+                methodResult.setMensaje("No fue posible registrar la inscripción al curso.");
             }
 
             return methodResult;
         } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al registrar la inscripción en la base de datos.", ex);
+            throw new RuntimeException(
+                    "Ocurrió un error al registrar la inscripción al curso en la base de datos.",
+                    ex);
+        }
+    }
+
+    public MethodResult editCourseRegistration(CourseRegistration registration) throws RuntimeException {
+        MethodResult methodResult = new MethodResult();
+
+        if (registration == null || registration.getCourseRegistrationId() <= INVALID_ID) {
+            methodResult.setError(true);
+            methodResult.setMensaje("No se encontró un identificador válido para actualizar la inscripción.");
+            return methodResult;
+        }
+
+        if (registration.getStudentId() <= INVALID_ID
+                || registration.getCourseId() <= INVALID_ID
+                || registration.getRegistrationDate() == null
+                || registration.getState() == null
+                || registration.getState().trim().isEmpty()) {
+            methodResult.setError(true);
+            methodResult.setMensaje("Los datos de la inscripción son obligatorios para actualizar.");
+            return methodResult;
+        }
+
+        String sqlQuery = "UPDATE inscripcioncurso SET "
+                + "idEstudiante = ?, "
+                + "idCurso = ?, "
+                + "fechaInscripcion = ?, "
+                + "estado = ? "
+                + "WHERE idInscripcion = ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, registration.getStudentId());
+            preparedStatement.setInt(2, registration.getCourseId());
+            preparedStatement.setDate(3, Date.valueOf(registration.getRegistrationDate()));
+            preparedStatement.setString(4, registration.getState().trim());
+            preparedStatement.setInt(5, registration.getCourseRegistrationId());
+
+            int affectedRows = preparedStatement.executeUpdate();
+            if (affectedRows > 0) {
+                methodResult.setError(false);
+                methodResult.setMensaje("La inscripción al curso se actualizó correctamente.");
+            } else {
+                methodResult.setError(true);
+                methodResult.setMensaje("No fue posible actualizar la inscripción seleccionada.");
+            }
+
+            return methodResult;
+        } catch (SQLException ex) {
+            throw new RuntimeException(
+                    "Ocurrió un error al actualizar la inscripción al curso en la base de datos.",
+                    ex);
+        }
+    }
+
+    public MethodResult deleteCourseRegistration(int courseRegistrationId) throws RuntimeException {
+        MethodResult methodResult = new MethodResult();
+
+        if (courseRegistrationId <= INVALID_ID) {
+            methodResult.setError(true);
+            methodResult.setMensaje("No se encontró un identificador válido para eliminar la inscripción.");
+            return methodResult;
+        }
+
+        String sqlQuery = "DELETE FROM inscripcioncurso WHERE idInscripcion = ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, courseRegistrationId);
+
+            int affectedRows = preparedStatement.executeUpdate();
+            if (affectedRows > 0) {
+                methodResult.setError(false);
+                methodResult.setMensaje("La inscripción al curso se eliminó correctamente.");
+            } else {
+                methodResult.setError(true);
+                methodResult.setMensaje("No fue posible eliminar la inscripción seleccionada.");
+            }
+
+            return methodResult;
+        } catch (SQLException ex) {
+            throw new RuntimeException(
+                    "Ocurrió un error al eliminar la inscripción al curso en la base de datos.",
+                    ex);
         }
     }
 
     private CourseRegistration mapResultSetToCourseRegistration(ResultSet resultSet) throws SQLException {
         CourseRegistration registration = new CourseRegistration();
-        registration.setIdInscripcion(resultSet.getInt("idInscripcion"));
-        registration.setIdEstudiante(resultSet.getInt("idEstudiante"));
-        registration.setIdCurso(resultSet.getInt("idCurso"));
+        registration.setCourseRegistrationId(resultSet.getInt("idInscripcion"));
+        registration.setStudentId(resultSet.getInt("idEstudiante"));
+        registration.setCourseId(resultSet.getInt("idCurso"));
 
-        Date registrationDateValue = resultSet.getDate("fechaInscripcion");
-        if (registrationDateValue != null) {
-            registration.setFechaInscripcion(registrationDateValue.toLocalDate());
+        Date registrationDateSql = resultSet.getDate("fechaInscripcion");
+        if (registrationDateSql != null) {
+            registration.setRegistrationDate(registrationDateSql.toLocalDate());
         }
 
-        registration.setEstado(resultSet.getString("estado"));
+        registration.setState(resultSet.getString("estado"));
         return registration;
     }
 }

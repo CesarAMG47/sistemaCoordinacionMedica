@@ -12,71 +12,72 @@ import java.time.LocalTime;
  * @author estud
  */
 public class Attendance {
-    private int idAsistencia;
-    private int idEstudiante;
-    private LocalDate fecha;
-    private LocalTime horaEntrada;
-    private LocalTime horaSalida;
-    private boolean esExtemporanea;
+    
+    private int attendanceId;
+    private int studentId;
+    private LocalDate date;
+    private LocalTime entryTime;
+    private LocalTime exitTime;
+    private boolean isLateEntry;
 
     public Attendance() {
     }
 
-    public Attendance(int idAsistencia, int idEstudiante, LocalDate fecha, LocalTime horaEntrada, LocalTime horaSalida, boolean esExtemporanea) {
-        this.idAsistencia = idAsistencia;
-        this.idEstudiante = idEstudiante;
-        this.fecha = fecha;
-        this.horaEntrada = horaEntrada;
-        this.horaSalida = horaSalida;
-        this.esExtemporanea = esExtemporanea;
+    public Attendance(int attendanceId, int studentId, LocalDate date, LocalTime entryTime, LocalTime exitTime, boolean isLateEntry) {
+        this.attendanceId = attendanceId;
+        this.studentId = studentId;
+        this.date = date;
+        this.entryTime = entryTime;
+        this.exitTime = exitTime;
+        this.isLateEntry = isLateEntry;
     }
 
-    public int getIdAsistencia() {
-        return idAsistencia;
+    public int getAttendanceId() {
+        return attendanceId;
     }
 
-    public void setIdAsistencia(int idAsistencia) {
-        this.idAsistencia = idAsistencia;
+    public void setAttendanceId(int attendanceId) {
+        this.attendanceId = attendanceId;
     }
 
-    public int getIdEstudiante() {
-        return idEstudiante;
+    public int getStudentId() {
+        return studentId;
     }
 
-    public void setIdEstudiante(int idEstudiante) {
-        this.idEstudiante = idEstudiante;
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
     }
 
-    public LocalDate getFecha() {
-        return fecha;
+    public LocalDate getDate() {
+        return date;
     }
 
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
+    public void setDate(LocalDate date) {
+        this.date = date;
     }
 
-    public LocalTime getHoraEntrada() {
-        return horaEntrada;
+    public LocalTime getEntryTime() {
+        return entryTime;
     }
 
-    public void setHoraEntrada(LocalTime horaEntrada) {
-        this.horaEntrada = horaEntrada;
+    public void setEntryTime(LocalTime entryTime) {
+        this.entryTime = entryTime;
     }
 
-    public LocalTime getHoraSalida() {
-        return horaSalida;
+    public LocalTime getExitTime() {
+        return exitTime;
     }
 
-    public void setHoraSalida(LocalTime horaSalida) {
-        this.horaSalida = horaSalida;
+    public void setExitTime(LocalTime exitTime) {
+        this.exitTime = exitTime;
     }
 
-    public boolean isEsExtemporanea() {
-        return esExtemporanea;
+    public boolean isIsLateEntry() {
+        return isLateEntry;
     }
 
-    public void setEsExtemporanea(boolean esExtemporanea) {
-        this.esExtemporanea = esExtemporanea;
+    public void setIsLateEntry(boolean isLateEntry) {
+        this.isLateEntry = isLateEntry;
     }
-    
+
 }

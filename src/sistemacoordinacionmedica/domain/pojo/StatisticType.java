@@ -10,31 +10,31 @@ package sistemacoordinacionmedica.domain.pojo;
  */
 public class StatisticType {
     
-    private int idEstadisticaTipo;
-    private String nombreTipoEstadistica;
-
-    public StatisticType(int idEstadisticaTipo, String nombreTipoEstadistica) {
-        this.idEstadisticaTipo = idEstadisticaTipo;
-        this.nombreTipoEstadistica = nombreTipoEstadistica;
-    }
+    private int idStadisticType;
+    private String nameStadisticType;
 
     public StatisticType() {
     }
 
-    public int getIdEstadisticaTipo() {
-        return idEstadisticaTipo;
+    public StatisticType(int idStadisticType, String nameStadisticType) {
+        this.idStadisticType = idStadisticType;
+        this.nameStadisticType = nameStadisticType;
     }
 
-    public void setIdEstadisticaTipo(int idEstadisticaTipo) {
-        this.idEstadisticaTipo = idEstadisticaTipo;
+    public int getIdStadisticType() {
+        return idStadisticType;
     }
 
-    public String getNombreTipoEstadistica() {
-        return nombreTipoEstadistica;
+    public void setIdStadisticType(int idStadisticType) {
+        this.idStadisticType = idStadisticType;
     }
 
-    public void setNombreTipoEstadistica(String nombreTipoEstadistica) {
-        this.nombreTipoEstadistica = nombreTipoEstadistica;
+    public String getNameStadisticType() {
+        return nameStadisticType;
     }
 
-}
+    public void setNameStadisticType(String nameStadisticType) {
+        this.nameStadisticType = nameStadisticType;
+    }
+
+}   

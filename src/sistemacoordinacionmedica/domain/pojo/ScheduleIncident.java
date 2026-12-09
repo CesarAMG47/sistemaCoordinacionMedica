@@ -12,82 +12,82 @@ import java.time.LocalDate;
  */
 public class ScheduleIncident {
     
-    private int idIncidencia;
-    private int idEstudiante;
-    private String asunto;
-    private String cuerpo;
-    private String tipoIncidencia;
-    private LocalDate fechaRealizado;
-    private int idOficio;
+    private int incidentId; 
+    private int studentId; 
+    private String subject; 
+    private String body; 
+    private String incidentType; 
+    private LocalDate dateDone; 
+    private int DocumentId;
 
     public ScheduleIncident() {
     }
 
-    public ScheduleIncident(int idIncidencia, int idEstudiante, String asunto, String cuerpo, String tipoIncidencia, LocalDate fechaRealizado, int idOficio) {
-        this.idIncidencia = idIncidencia;
-        this.idEstudiante = idEstudiante;
-        this.asunto = asunto;
-        this.cuerpo = cuerpo;
-        this.tipoIncidencia = tipoIncidencia;
-        this.fechaRealizado = fechaRealizado;
-        this.idOficio = idOficio;
+    public ScheduleIncident(int incidentId, int studentId, String subject, String body, String incidentType, LocalDate dateDone, int DocumentId) {
+        this.incidentId = incidentId;
+        this.studentId = studentId;
+        this.subject = subject;
+        this.body = body;
+        this.incidentType = incidentType;
+        this.dateDone = dateDone;
+        this.DocumentId = DocumentId;
     }
 
-    public int getIdIncidencia() {
-        return idIncidencia;
+    public int getIncidentId() {
+        return incidentId;
     }
 
-    public void setIdIncidencia(int idIncidencia) {
-        this.idIncidencia = idIncidencia;
+    public void setIncidentId(int incidentId) {
+        this.incidentId = incidentId;
     }
 
-    public int getIdEstudiante() {
-        return idEstudiante;
+    public int getStudentId() {
+        return studentId;
     }
 
-    public void setIdEstudiante(int idEstudiante) {
-        this.idEstudiante = idEstudiante;
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
     }
 
-    public String getAsunto() {
-        return asunto;
+    public String getSubject() {
+        return subject;
     }
 
-    public void setAsunto(String asunto) {
-        this.asunto = asunto;
+    public void setSubject(String subject) {
+        this.subject = subject;
     }
 
-    public String getCuerpo() {
-        return cuerpo;
+    public String getBody() {
+        return body;
     }
 
-    public void setCuerpo(String cuerpo) {
-        this.cuerpo = cuerpo;
+    public void setBody(String body) {
+        this.body = body;
     }
 
-    public String getTipoIncidencia() {
-        return tipoIncidencia;
+    public String getIncidentType() {
+        return incidentType;
     }
 
-    public void setTipoIncidencia(String tipoIncidencia) {
-        this.tipoIncidencia = tipoIncidencia;
+    public void setIncidentType(String incidentType) {
+        this.incidentType = incidentType;
     }
 
-    public LocalDate getFechaRealizado() {
-        return fechaRealizado;
+    public LocalDate getDateDone() {
+        return dateDone;
     }
 
-    public void setFechaRealizado(LocalDate fechaRealizado) {
-        this.fechaRealizado = fechaRealizado;
+    public void setDateDone(LocalDate dateDone) {
+        this.dateDone = dateDone;
     }
 
-    public int getIdOficio() {
-        return idOficio;
+    public int getDocumentId() {
+        return DocumentId;
     }
 
-    public void setIdOficio(int idOficio) {
-        this.idOficio = idOficio;
+    public void setDocumentId(int DocumentId) {
+        this.DocumentId = DocumentId;
     }
-    
-    
+
+ 
 }

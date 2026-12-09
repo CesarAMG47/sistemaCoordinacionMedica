@@ -7,21 +7,28 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="sistemacoordinacionmedica.controller.FXMLMainScheduleIncidentStudentController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainScheduleIncidentStudentController">
    <children>
-      <Pane prefHeight="39.0" prefWidth="600.0" style="-fx-background-color: #000000;" />
+      <Pane prefHeight="39.0" prefWidth="600.0" style="-fx-background-color: #000000;">
+         <children>
+            <Button fx:id="btnGoBack" layoutX="521.0" layoutY="7.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
+            <Label layoutX="14.0" layoutY="11.0" text="Bienvenido(a):" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="113.0" layoutY="11.0" text="Label" textFill="WHITE" />
+         </children></Pane>
       <Pane layoutY="39.0" prefHeight="361.0" prefWidth="600.0">
          <children>
-            <Label layoutX="286.0" layoutY="14.0" text="Label" />
-            <TableView layoutX="14.0" layoutY="81.0" prefHeight="252.0" prefWidth="565.0">
+            <Label layoutX="244.0" layoutY="14.0" text="Incidencia de horario" />
+            <TableView layoutX="14.0" layoutY="81.0" prefHeight="252.0" prefWidth="571.0">
               <columns>
-                <TableColumn prefWidth="75.0" text="C1" />
-                <TableColumn prefWidth="75.0" text="C2" />
+                <TableColumn fx:id="colSubject" prefWidth="105.33331298828125" text="asunto" />
+                <TableColumn fx:id="colBody" prefWidth="254.66665649414062" text="cuerpo" />
+                  <TableColumn fx:id="colIncidentType" prefWidth="110.0" text="tipo de incidencia" />
+                  <TableColumn fx:id="dateDone" minWidth="0.0" prefWidth="96.0" text="fecha realizado" />
               </columns>
             </TableView>
-            <Button layoutX="425.0" layoutY="45.0" mnemonicParsing="false" text="Button" />
-            <Button layoutX="139.0" layoutY="45.0" mnemonicParsing="false" text="Button" />
+            <Button fx:id="btnEdit" layoutX="277.0" layoutY="45.0" mnemonicParsing="false" onAction="#handleGoToEditScheduleIncident" text="Editar" />
+            <Button fx:id="btnInsert" layoutX="139.0" layoutY="45.0" mnemonicParsing="false" onAction="#handleGoToInsertScheduleIncident" text="Agregar" />
+            <Button fx:id="btnDelete" layoutX="464.0" layoutY="45.0" mnemonicParsing="false" onAction="#handleDeleteScheduleIncident" text="Eliminar" />
          </children>
       </Pane>
    </children>

@@ -12,7 +12,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Time;
 import java.sql.Types;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.Attendance;
@@ -24,46 +23,48 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
  * @author estud
  */
 
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+
+
 public class AttendanceDAO {
-    
+
     private static final int INVALID_ID = 0;
-    
-    public List<Attendance> listAllAttendance() throws RuntimeException {
-        List<Attendance> attendance = new ArrayList<>();
-        String sqlQuery = "SELECT idAsistencia, "
-                + "idEstudiante, "
-                + "fecha, "
-                + "horaEntrada, "
-                + "horaSalida, "
-                + "esExtemporanea "
+
+    public List<Attendance> listAllAttendances() throws RuntimeException {
+        List<Attendance> attendances = new ArrayList<>();
+        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea "
                 + "FROM asistencia "
-                + "ORDER BY fecha DESC, horaEntrada DESC";
+                + "ORDER BY fecha DESC, idAsistencia DESC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery);
                 ResultSet resultSet = preparedStatement.executeQuery()) {
 
             while (resultSet.next()) {
-                attendance.add(mapResultSetToAttendance(resultSet));
+                attendances.add(mapResultSetToAttendance(resultSet));
             }
 
-            return attendance;
+            return attendances;
         } catch (SQLException ex) {
             throw new RuntimeException("Ocurrió un error al consultar la lista de asistencias.", ex);
         }
     }
 
-    public List<Attendance> listAttendanceByStudent(int studentId) throws RuntimeException {
-        List<Attendance> attendance = new ArrayList<>();
-        String sqlQuery = "SELECT idAsistencia, "
-                + "idEstudiante, "
-                + "fecha, "
-                + "horaEntrada, "
-                + "horaSalida, "
-                + "esExtemporanea "
+    public List<Attendance> selectAttendancesByStudent(int studentId) throws RuntimeException {
+        List<Attendance> attendances = new ArrayList<>();
+
+        if (studentId <= INVALID_ID) {
+            return attendances;
+        }
+
+        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea "
                 + "FROM asistencia "
                 + "WHERE idEstudiante = ? "
-                + "ORDER BY fecha DESC, horaEntrada DESC";
+                + "ORDER BY fecha DESC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -72,22 +73,24 @@ public class AttendanceDAO {
 
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
-                    attendance.add(mapResultSetToAttendance(resultSet));
+                    attendances.add(mapResultSetToAttendance(resultSet));
                 }
             }
 
-            return attendance;
+            return attendances;
         } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al consultar las asistencias del estudiante.", ex);
+            throw new RuntimeException(
+                    "Ocurrió un error al consultar las asistencias del estudiante en la base de datos.",
+                    ex);
         }
     }
 
     public MethodResult insertAttendance(Attendance attendance) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (attendance == null || attendance.getIdEstudiante() <= INVALID_ID) {
+        if (attendance == null || attendance.getStudentId() <= INVALID_ID || attendance.getDate() == null) {
             methodResult.setError(true);
-            methodResult.setMensaje("Los datos del estudiante para la asistencia no son válidos.");
+            methodResult.setMensaje("Los datos de la asistencia son obligatorios.");
             return methodResult;
         }
 
@@ -97,27 +100,22 @@ public class AttendanceDAO {
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, attendance.getIdEstudiante());
+            preparedStatement.setInt(1, attendance.getStudentId());
+            preparedStatement.setDate(2, Date.valueOf(attendance.getDate()));
 
-            if (attendance.getFecha() != null) {
-                preparedStatement.setDate(2, Date.valueOf(attendance.getFecha()));
-            } else {
-                preparedStatement.setDate(2, Date.valueOf(LocalDate.now()));
-            }
-
-            if (attendance.getHoraEntrada() != null) {
-                preparedStatement.setTime(3, Time.valueOf(attendance.getHoraEntrada()));
+            if (attendance.getEntryTime() != null) {
+                preparedStatement.setTime(3, Time.valueOf(attendance.getEntryTime()));
             } else {
                 preparedStatement.setNull(3, Types.TIME);
             }
 
-            if (attendance.getHoraSalida() != null) {
-                preparedStatement.setTime(4, Time.valueOf(attendance.getHoraSalida()));
+            if (attendance.getExitTime() != null) {
+                preparedStatement.setTime(4, Time.valueOf(attendance.getExitTime()));
             } else {
                 preparedStatement.setNull(4, Types.TIME);
             }
 
-            preparedStatement.setBoolean(5, attendance.isEsExtemporanea());
+            preparedStatement.setBoolean(5, attendance.isIsLateEntry());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -134,27 +132,111 @@ public class AttendanceDAO {
         }
     }
 
+    public MethodResult editAttendance(Attendance attendance) throws RuntimeException {
+        MethodResult methodResult = new MethodResult();
+
+        if (attendance == null || attendance.getAttendanceId() <= INVALID_ID) {
+            methodResult.setError(true);
+            methodResult.setMensaje("No se encontró un identificador válido para actualizar la asistencia.");
+            return methodResult;
+        }
+
+        String sqlQuery = "UPDATE asistencia SET "
+                + "idEstudiante = ?, "
+                + "fecha = ?, "
+                + "horaEntrada = ?, "
+                + "horaSalida = ?, "
+                + "esExtemporanea = ? "
+                + "WHERE idAsistencia = ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, attendance.getStudentId());
+            preparedStatement.setDate(2, Date.valueOf(attendance.getDate()));
+
+            if (attendance.getEntryTime() != null) {
+                preparedStatement.setTime(3, Time.valueOf(attendance.getEntryTime()));
+            } else {
+                preparedStatement.setNull(3, Types.TIME);
+            }
+
+            if (attendance.getExitTime() != null) {
+                preparedStatement.setTime(4, Time.valueOf(attendance.getExitTime()));
+            } else {
+                preparedStatement.setNull(4, Types.TIME);
+            }
+
+            preparedStatement.setBoolean(5, attendance.isIsLateEntry());
+            preparedStatement.setInt(6, attendance.getAttendanceId());
+
+            int affectedRows = preparedStatement.executeUpdate();
+            if (affectedRows > 0) {
+                methodResult.setError(false);
+                methodResult.setMensaje("La asistencia se actualizó correctamente.");
+            } else {
+                methodResult.setError(true);
+                methodResult.setMensaje("No fue posible actualizar la asistencia seleccionada.");
+            }
+
+            return methodResult;
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al actualizar la asistencia en la base de datos.", ex);
+        }
+    }
+
+    public MethodResult deleteAttendance(int attendanceId) throws RuntimeException {
+        MethodResult methodResult = new MethodResult();
+
+        if (attendanceId <= INVALID_ID) {
+            methodResult.setError(true);
+            methodResult.setMensaje("No se encontró un identificador válido para eliminar la asistencia.");
+            return methodResult;
+        }
+
+        String sqlQuery = "DELETE FROM asistencia WHERE idAsistencia = ?";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, attendanceId);
+
+            int affectedRows = preparedStatement.executeUpdate();
+            if (affectedRows > 0) {
+                methodResult.setError(false);
+                methodResult.setMensaje("La asistencia se eliminó correctamente.");
+            } else {
+                methodResult.setError(true);
+                methodResult.setMensaje("No fue posible eliminar la asistencia seleccionada.");
+            }
+
+            return methodResult;
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al eliminar la asistencia en la base de datos.", ex);
+        }
+    }
+
     private Attendance mapResultSetToAttendance(ResultSet resultSet) throws SQLException {
         Attendance attendance = new Attendance();
-        attendance.setIdAsistencia(resultSet.getInt("idAsistencia"));
-        attendance.setIdEstudiante(resultSet.getInt("idEstudiante"));
+        attendance.setAttendanceId(resultSet.getInt("idAsistencia"));
+        attendance.setStudentId(resultSet.getInt("idEstudiante"));
 
-        Date dateValue = resultSet.getDate("fecha");
-        if (dateValue != null) {
-            attendance.setFecha(dateValue.toLocalDate());
+        Date dateSql = resultSet.getDate("fecha");
+        if (dateSql != null) {
+            attendance.setDate(dateSql.toLocalDate());
         }
 
-        Time entryTimeValue = resultSet.getTime("horaEntrada");
-        if (entryTimeValue != null) {
-            attendance.setHoraEntrada(entryTimeValue.toLocalTime());
+        Time entryTimeSql = resultSet.getTime("horaEntrada");
+        if (entryTimeSql != null) {
+            attendance.setEntryTime(entryTimeSql.toLocalTime());
         }
 
-        Time exitTimeValue = resultSet.getTime("horaSalida");
-        if (exitTimeValue != null) {
-            attendance.setHoraSalida(exitTimeValue.toLocalTime());
+        Time exitTimeSql = resultSet.getTime("horaSalida");
+        if (exitTimeSql != null) {
+            attendance.setExitTime(exitTimeSql.toLocalTime());
         }
 
-        attendance.setEsExtemporanea(resultSet.getBoolean("esExtemporanea"));
+        attendance.setIsLateEntry(resultSet.getBoolean("esExtemporanea"));
         return attendance;
     }
 }

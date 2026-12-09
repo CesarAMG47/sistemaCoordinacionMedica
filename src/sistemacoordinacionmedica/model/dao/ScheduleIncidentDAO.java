@@ -13,27 +13,21 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Types;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.ScheduleIncident;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.ConnectionToDB;
+
 public class ScheduleIncidentDAO {
 
     private static final int INVALID_ID = 0;
 
-    public List<ScheduleIncident> listAllIncidents() throws RuntimeException {
+    public List<ScheduleIncident> listAllScheduleIncidents() throws RuntimeException {
         List<ScheduleIncident> incidents = new ArrayList<>();
-        String sqlQuery = "SELECT idIncidencia, "
-                + "idEstudiante, "
-                + "asunto, "
-                + "cuerpo, "
-                + "tipoIncidencia, "
-                + "fechaRealizado, "
-                + "idOficio "
-                + "FROM incidencia "
+        String sqlQuery = "SELECT idIncidencia, idEstudiante, asunto, cuerpo, tipoIncidencia, fechaRealizado, idOficio "
+                + "FROM incidenciahorario "
                 + "ORDER BY fechaRealizado DESC, idIncidencia DESC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -41,27 +35,26 @@ public class ScheduleIncidentDAO {
                 ResultSet resultSet = preparedStatement.executeQuery()) {
 
             while (resultSet.next()) {
-                incidents.add(mapResultSetToIncident(resultSet));
+                incidents.add(mapResultSetToScheduleIncident(resultSet));
             }
 
             return incidents;
         } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al consultar la lista de incidencias.", ex);
+            throw new RuntimeException("Ocurrió un error al consultar las incidencias de horario.", ex);
         }
     }
 
-    public List<ScheduleIncident> listIncidentsByStudent(int studentId) throws RuntimeException {
+    public List<ScheduleIncident> selectScheduleIncidentsByStudent(int studentId) throws RuntimeException {
         List<ScheduleIncident> incidents = new ArrayList<>();
-        String sqlQuery = "SELECT idIncidencia, "
-                + "idEstudiante, "
-                + "asunto, "
-                + "cuerpo, "
-                + "tipoIncidencia, "
-                + "fechaRealizado, "
-                + "idOficio "
-                + "FROM incidencia "
+
+        if (studentId <= INVALID_ID) {
+            return incidents;
+        }
+
+        String sqlQuery = "SELECT idIncidencia, idEstudiante, asunto, cuerpo, tipoIncidencia, fechaRealizado, idOficio "
+                + "FROM incidenciahorario "
                 + "WHERE idEstudiante = ? "
-                + "ORDER BY fechaRealizado DESC, idIncidencia DESC";
+                + "ORDER BY fechaRealizado DESC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -70,73 +63,94 @@ public class ScheduleIncidentDAO {
 
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
-                    incidents.add(mapResultSetToIncident(resultSet));
+                    incidents.add(mapResultSetToScheduleIncident(resultSet));
                 }
             }
 
             return incidents;
         } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al consultar las incidencias del estudiante.", ex);
+            throw new RuntimeException(
+                    "Ocurrió un error al consultar las incidencias de horario del estudiante.",
+                    ex);
         }
     }
 
-    public MethodResult insertIncident(ScheduleIncident scheduleincident) throws RuntimeException {
+    public MethodResult insertScheduleIncident(ScheduleIncident incident) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (scheduleincident == null || scheduleincident.getIdEstudiante() <= INVALID_ID) {
+        if (incident == null
+                || incident.getStudentId() <= INVALID_ID
+                || incident.getDocumentId() <= INVALID_ID
+                || incident.getSubject() == null
+                || incident.getSubject().trim().isEmpty()
+                || incident.getBody() == null
+                || incident.getBody().trim().isEmpty()
+                || incident.getIncidentType() == null
+                || incident.getIncidentType().trim().isEmpty()) {
             methodResult.setError(true);
-            methodResult.setMensaje("Los datos del estudiante para la incidencia no son válidos.");
+            methodResult.setMensaje("Los datos de la incidencia de horario son obligatorios.");
             return methodResult;
         }
 
-        LocalDate executionDate = scheduleincident.getFechaRealizado() != null
-                ? scheduleincident.getFechaRealizado()
+        LocalDate dateDone = incident.getDateDone() != null
+                ? incident.getDateDone()
                 : LocalDate.now();
-        scheduleincident.setFechaRealizado(executionDate);
 
-        String sqlQuery = "INSERT INTO incidencia (idEstudiante, asunto, cuerpo, tipoIncidencia, fechaRealizado, idOficio) "
+        String sqlQuery = "INSERT INTO incidenciahorario "
+                + "(idEstudiante, asunto, cuerpo, tipoIncidencia, fechaRealizado, idOficio) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, scheduleincident.getIdEstudiante());
-            preparedStatement.setString(2, scheduleincident.getAsunto());
-            preparedStatement.setString(3, scheduleincident.getCuerpo());
-            preparedStatement.setString(4, scheduleincident.getTipoIncidencia());
-            preparedStatement.setDate(5, Date.valueOf(executionDate));
-
-            if (scheduleincident.getIdOficio() > INVALID_ID) {
-                preparedStatement.setInt(6, scheduleincident.getIdOficio());
-            } else {
-                preparedStatement.setNull(6, Types.INTEGER);
-            }
+            preparedStatement.setInt(1, incident.getStudentId());
+            preparedStatement.setString(2, incident.getSubject().trim());
+            preparedStatement.setString(3, incident.getBody().trim());
+            preparedStatement.setString(4, incident.getIncidentType().trim());
+            preparedStatement.setDate(5, Date.valueOf(dateDone));
+            preparedStatement.setInt(6, incident.getDocumentId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
                 methodResult.setError(false);
-                methodResult.setMensaje("La incidencia se registró correctamente.");
+                methodResult.setMensaje("La incidencia de horario se registró correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible registrar la incidencia.");
+                methodResult.setMensaje("No fue posible registrar la incidencia de horario.");
             }
 
             return methodResult;
         } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al registrar la incidencia en la base de datos.", ex);
+            throw new RuntimeException(
+                    "Ocurrió un error al registrar la incidencia de horario en la base de datos.",
+                    ex);
         }
     }
 
-    public MethodResult editIncident(ScheduleIncident scheduleincident) throws RuntimeException {
+    public MethodResult editScheduleIncident(ScheduleIncident incident) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (scheduleincident == null || scheduleincident.getIdIncidencia() <= INVALID_ID) {
+        if (incident == null || incident.getIncidentId() <= INVALID_ID) {
             methodResult.setError(true);
-            methodResult.setMensaje("El identificador de la incidencia no es válido.");
+            methodResult.setMensaje("No se encontró un identificador válido para actualizar la incidencia.");
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE incidencia SET "
+        if (incident.getStudentId() <= INVALID_ID
+                || incident.getDocumentId() <= INVALID_ID
+                || incident.getDateDone() == null
+                || incident.getSubject() == null
+                || incident.getSubject().trim().isEmpty()
+                || incident.getBody() == null
+                || incident.getBody().trim().isEmpty()
+                || incident.getIncidentType() == null
+                || incident.getIncidentType().trim().isEmpty()) {
+            methodResult.setError(true);
+            methodResult.setMensaje("Los datos de la incidencia de horario son obligatorios para actualizar.");
+            return methodResult;
+        }
+
+        String sqlQuery = "UPDATE incidenciahorario SET "
                 + "idEstudiante = ?, "
                 + "asunto = ?, "
                 + "cuerpo = ?, "
@@ -148,56 +162,78 @@ public class ScheduleIncidentDAO {
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, scheduleincident.getIdEstudiante());
-            preparedStatement.setString(2, scheduleincident.getAsunto());
-            preparedStatement.setString(3, scheduleincident.getCuerpo());
-            preparedStatement.setString(4, scheduleincident.getTipoIncidencia());
-
-            if (scheduleincident.getFechaRealizado() != null) {
-                preparedStatement.setDate(5, Date.valueOf(scheduleincident.getFechaRealizado()));
-            } else {
-                preparedStatement.setNull(5, Types.DATE);
-            }
-
-            if (scheduleincident.getIdOficio() > INVALID_ID) {
-                preparedStatement.setInt(6, scheduleincident.getIdOficio());
-            } else {
-                preparedStatement.setNull(6, Types.INTEGER);
-            }
-
-            preparedStatement.setInt(7, scheduleincident.getIdIncidencia());
+            preparedStatement.setInt(1, incident.getStudentId());
+            preparedStatement.setString(2, incident.getSubject().trim());
+            preparedStatement.setString(3, incident.getBody().trim());
+            preparedStatement.setString(4, incident.getIncidentType().trim());
+            preparedStatement.setDate(5, Date.valueOf(incident.getDateDone()));
+            preparedStatement.setInt(6, incident.getDocumentId());
+            preparedStatement.setInt(7, incident.getIncidentId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
                 methodResult.setError(false);
-                methodResult.setMensaje("La incidencia se actualizó correctamente.");
+                methodResult.setMensaje("La incidencia de horario se actualizó correctamente.");
             } else {
                 methodResult.setError(true);
-                methodResult.setMensaje("No fue posible actualizar la incidencia.");
+                methodResult.setMensaje("No fue posible actualizar la incidencia seleccionada.");
             }
 
             return methodResult;
         } catch (SQLException ex) {
-            throw new RuntimeException("Ocurrió un error al actualizar la incidencia en la base de datos.", ex);
+            throw new RuntimeException(
+                    "Ocurrió un error al actualizar la incidencia de horario en la base de datos.",
+                    ex);
         }
     }
 
-    private ScheduleIncident mapResultSetToIncident(ResultSet resultSet) throws SQLException {
-        ScheduleIncident scheduleincident = new ScheduleIncident();
-        scheduleincident.setIdIncidencia(resultSet.getInt("idIncidencia"));
-        scheduleincident.setIdEstudiante(resultSet.getInt("idEstudiante"));
-        scheduleincident.setAsunto(resultSet.getString("asunto"));
-        scheduleincident.setCuerpo(resultSet.getString("cuerpo"));
-        scheduleincident.setTipoIncidencia(resultSet.getString("tipoIncidencia"));
+    public MethodResult deleteScheduleIncident(int incidentId) throws RuntimeException {
+        MethodResult methodResult = new MethodResult();
 
-        Date executionDateValue = resultSet.getDate("fechaRealizado");
-        if (executionDateValue != null) {
-            scheduleincident.setFechaRealizado(executionDateValue.toLocalDate());
+        if (incidentId <= INVALID_ID) {
+            methodResult.setError(true);
+            methodResult.setMensaje("No se encontró un identificador válido para eliminar la incidencia.");
+            return methodResult;
         }
 
-        int oficioId = resultSet.getInt("idOficio");
-        scheduleincident.setIdOficio(resultSet.wasNull() ? INVALID_ID : oficioId);
+        String sqlQuery = "DELETE FROM incidenciahorario WHERE idIncidencia = ?";
 
-        return scheduleincident;
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, incidentId);
+
+            int affectedRows = preparedStatement.executeUpdate();
+            if (affectedRows > 0) {
+                methodResult.setError(false);
+                methodResult.setMensaje("La incidencia de horario se eliminó correctamente.");
+            } else {
+                methodResult.setError(true);
+                methodResult.setMensaje("No fue posible eliminar la incidencia seleccionada.");
+            }
+
+            return methodResult;
+        } catch (SQLException ex) {
+            throw new RuntimeException(
+                    "Ocurrió un error al eliminar la incidencia de horario en la base de datos.",
+                    ex);
+        }
+    }
+
+    private ScheduleIncident mapResultSetToScheduleIncident(ResultSet resultSet) throws SQLException {
+        ScheduleIncident incident = new ScheduleIncident();
+        incident.setIncidentId(resultSet.getInt("idIncidencia"));
+        incident.setStudentId(resultSet.getInt("idEstudiante"));
+        incident.setSubject(resultSet.getString("asunto"));
+        incident.setBody(resultSet.getString("cuerpo"));
+        incident.setIncidentType(resultSet.getString("tipoIncidencia"));
+
+        Date dateDoneSql = resultSet.getDate("fechaRealizado");
+        if (dateDoneSql != null) {
+            incident.setDateDone(dateDoneSql.toLocalDate());
+        }
+
+        incident.setDocumentId(resultSet.getInt("idOficio"));
+        return incident;
     }
 }

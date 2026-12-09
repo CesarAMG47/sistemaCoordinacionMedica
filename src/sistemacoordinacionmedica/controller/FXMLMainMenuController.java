@@ -21,6 +21,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
 import static javafx.stage.Modality.APPLICATION_MODAL;
 import javafx.stage.Stage;
 import sistemacoordinacionmedica.SistemaCoordinacionMedica;
@@ -214,6 +215,33 @@ public class FXMLMainMenuController implements Initializable {
             secondaryStage.showAndWait();
         }catch (IOException ex){
             ex.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleGoToMainDocument(ActionEvent event) {
+            try {
+                URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainDocument.fxml");
+           if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLMainDocument.fxml");
+           }
+
+           FXMLLoader loader = new FXMLLoader(fxmlUrl);
+           Parent vista = loader.load();
+
+           FXMLMainDocumentController controller = loader.getController();
+           if (controller != null) {
+                //controller.initialize();
+            }
+
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+           ex.printStackTrace();
         }
     }
     
