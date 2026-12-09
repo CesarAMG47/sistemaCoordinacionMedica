@@ -4,14 +4,20 @@
  */
 package sistemacoordinacionmedica.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -51,6 +57,26 @@ public class FXMLMainGuardController implements Initializable {
 
     @FXML
     private void handleGoToBack(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainDocument.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLMainDocument.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLMainDocumentController controller = loader.getController();
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
 
     @FXML
@@ -59,10 +85,50 @@ public class FXMLMainGuardController implements Initializable {
 
     @FXML
     private void handleGoToEditGuard(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLEditGuard.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLEditGuard.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLEditGuardController controller = loader.getController();
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
 
     @FXML
     private void handleGoToInsertGuard(ActionEvent event) {
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLInsertGuard.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontro FXMLInsertGuard.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLInsertGuardController controller = loader.getController();
+            
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.showAndWait();
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+        }
     }
 
     @FXML
