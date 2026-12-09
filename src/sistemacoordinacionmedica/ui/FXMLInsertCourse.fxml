@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="sistemacoordinacionmedica.controller.FXMLInsertCourseController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLInsertCourseController">
    <children>
       <Pane prefHeight="60.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
@@ -21,7 +20,7 @@
                   <Font name="Humnst777 Blk BT Black Italic" size="24.0" />
                </font>
             </Label>
-            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#cerrarVentana" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#handleGoToManageCourses" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/icons8-undo-48.png" />
                </image>
@@ -39,14 +38,14 @@
             <Font name="System Bold" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="333.0" layoutY="75.0" text="Cupo:">
+      <Label layoutX="427.0" layoutY="75.0" text="Cupo:">
          <font>
             <Font name="System Bold" size="16.0" />
          </font>
       </Label>
-      <TextField fx:id="txtRoom" layoutX="331.0" layoutY="100.0" prefHeight="25.0" prefWidth="86.0" promptText="Ej. 30" />
-      <ComboBox fx:id="cboName" layoutX="142.0" layoutY="100.0" prefHeight="25.0" prefWidth="172.0" />
-      <Button fx:id="btnInsert" layoutX="451.0" layoutY="290.0" mnemonicParsing="false" text="Registrar curso" />
+      <TextField fx:id="txtRoom" layoutX="425.0" layoutY="100.0" prefHeight="25.0" prefWidth="86.0" promptText="Ej. 30" />
+      <ComboBox fx:id="cboName" layoutX="142.0" layoutY="100.0" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="25.0" prefWidth="273.0" />
+      <Button fx:id="btnInsert" layoutX="451.0" layoutY="290.0" mnemonicParsing="false" onAction="#handleInsertCourse" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Registrar curso" />
       <Label layoutX="32.0" layoutY="142.0" text="Dias establecidos para el curso:">
          <font>
             <Font name="System Bold" size="16.0" />
@@ -57,45 +56,45 @@
       <CheckBox fx:id="chkWednesday" layoutX="190.0" layoutY="174.0" mnemonicParsing="false" text="Miércoles" />
       <CheckBox fx:id="chkThursday" layoutX="286.0" layoutY="174.0" mnemonicParsing="false" text="Jueves" />
       <CheckBox fx:id="chkFriday" layoutX="355.0" layoutY="174.0" mnemonicParsing="false" text="Viernes" />
-      <Label layoutX="32.0" layoutY="198.0" text="Horas de entrada y salida:">
+      <Label layoutX="32.0" layoutY="198.0" text="Horas de entrada y salida (Formato 24:00 hrs):">
          <font>
             <Font name="System Bold" size="16.0" />
          </font>
       </Label>
-      <TextField fx:id="txtEntryMonday" layoutX="117.0" layoutY="223.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
+      <TextField fx:id="txtEntryMonday" layoutX="117.0" layoutY="223.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 08:00" />
       <Label layoutX="39.0" layoutY="223.0" text="Lunes:">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <TextField fx:id="txtExitMonday" layoutX="266.0" layoutY="223.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
-      <TextField fx:id="txtEntryTuesday" layoutX="117.0" layoutY="257.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
+      <TextField fx:id="txtExitMonday" layoutX="266.0" layoutY="223.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12:00" />
+      <TextField fx:id="txtEntryTuesday" layoutX="117.0" layoutY="257.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 08:00" />
       <Label layoutX="39.0" layoutY="257.0" text="Martes:">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <TextField fx:id="txtExitTuesday" layoutX="266.0" layoutY="257.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
-      <TextField fx:id="txtEntryWednesday" layoutX="117.0" layoutY="290.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
+      <TextField fx:id="txtExitTuesday" layoutX="266.0" layoutY="257.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12:00" />
+      <TextField fx:id="txtEntryWednesday" layoutX="117.0" layoutY="290.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 08:00" />
       <Label layoutX="39.0" layoutY="290.0" text="Miércoles:">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <TextField fx:id="txtExitWednesday" layoutX="266.0" layoutY="290.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
-      <TextField fx:id="txtEntryThursday" layoutX="117.0" layoutY="323.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
+      <TextField fx:id="txtExitWednesday" layoutX="266.0" layoutY="290.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12:00" />
+      <TextField fx:id="txtEntryThursday" layoutX="117.0" layoutY="323.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 08:00" />
       <Label layoutX="39.0" layoutY="323.0" text="Jueves:">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <TextField fx:id="txtExitThursday" layoutX="266.0" layoutY="323.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
-      <TextField fx:id="txtEntryFriday" layoutX="117.0" layoutY="358.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
+      <TextField fx:id="txtExitThursday" layoutX="266.0" layoutY="323.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12:00" />
+      <TextField fx:id="txtEntryFriday" layoutX="117.0" layoutY="358.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 08:00" />
       <Label layoutX="39.0" layoutY="358.0" text="Viernes:">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <TextField fx:id="txtExitFriday" layoutX="266.0" layoutY="358.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12345" />
+      <TextField fx:id="txtExitFriday" layoutX="266.0" layoutY="358.0" prefHeight="25.0" prefWidth="97.0" promptText="Ej. 12:00" />
    </children>
 </AnchorPane>

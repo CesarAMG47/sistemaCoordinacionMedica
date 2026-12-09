@@ -12,9 +12,7 @@ public class Course {
     
     private int courseId;
     private String code;
-    private String name;
     private int room;
-    private String description;
     private boolean isActive;
     private int periodId;
     private int subjectId;
@@ -22,12 +20,10 @@ public class Course {
     public Course() {
     }
 
-    public Course(int courseId, String code, String name, int room, String description, boolean isActive, int periodId, int subjectId) {
+    public Course(int courseId, String code, int room, boolean isActive, int periodId, int subjectId) {
         this.courseId = courseId;
         this.code = code;
-        this.name = name;
         this.room = room;
-        this.description = description;
         this.isActive = isActive;
         this.periodId = periodId;
         this.subjectId = subjectId;
@@ -49,28 +45,12 @@ public class Course {
         this.code = code;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public int getRoom() {
         return room;
     }
 
     public void setRoom(int room) {
         this.room = room;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
     }
 
     public boolean isIsActive() {

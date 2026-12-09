@@ -13,7 +13,6 @@ import java.time.LocalTime;
 public class DetailsCourse {
     private int detailCourseId;
     private int courseId;
-    private int weeklyScheduleId;
     private String weekDay;
     private LocalTime entryTime;
     private LocalTime exitTime;
@@ -21,10 +20,9 @@ public class DetailsCourse {
     public DetailsCourse() {
     }
 
-    public DetailsCourse(int detailCourseId, int courseId, int scheduleId, String weekDay, LocalTime entryTime, LocalTime exitTime) {
+    public DetailsCourse(int detailCourseId, int courseId, String weekDay, LocalTime entryTime, LocalTime exitTime) {
         this.detailCourseId = detailCourseId;
         this.courseId = courseId;
-        this.weeklyScheduleId = scheduleId;
         this.weekDay = weekDay;
         this.entryTime = entryTime;
         this.exitTime = exitTime;
@@ -44,14 +42,6 @@ public class DetailsCourse {
 
     public void setCourseId(int courseId) {
         this.courseId = courseId;
-    }
-
-    public int getScheduleId() {
-        return weeklyScheduleId;
-    }
-
-    public void setScheduleId(int scheduleId) {
-        this.weeklyScheduleId = scheduleId;
     }
 
     public String getWeekDay() {
