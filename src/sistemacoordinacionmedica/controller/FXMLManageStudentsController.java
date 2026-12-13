@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -23,12 +24,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import sistemacoordinacionmedica.SistemaCoordinacionMedica;
 import sistemacoordinacionmedica.domain.StudentUserDomain;
@@ -65,19 +67,21 @@ public class FXMLManageStudentsController implements Initializable {
     @FXML
     private TableView<StudentUser> tbvStudents;
     @FXML
-    private TableColumn colCode;
+    private TableColumn<StudentUser, String> colCode;
     @FXML
-    private TableColumn colName;
+    private TableColumn<StudentUser, String> colName;
     @FXML
-    private TableColumn colLastNameFirst;
+    private TableColumn<StudentUser, String> colLastNameFirst;
     @FXML
-    private TableColumn colLastNameSecond;
+    private TableColumn<StudentUser, String> colLastNameSecond;
     @FXML
-    private TableColumn colEmail;
+    private TableColumn<StudentUser, String> colEmail;
     @FXML
-    private TableColumn colArea;
+    private TableColumn<StudentUser, String> colArea;
     @FXML
-    private TableColumn colYearIntroduction;
+    private TableColumn<StudentUser, String> colYearIntroduction;
+    @FXML
+    private Button btnManageSchedule;
 
     /**
      * Initializes the controller class.
@@ -89,13 +93,169 @@ public class FXMLManageStudentsController implements Initializable {
     }    
     
     private void configureStudentsTableView(){
-        colCode.setCellValueFactory(new PropertyValueFactory("studentCode"));
-        colName.setCellValueFactory(new PropertyValueFactory("firstName"));
-        colLastNameFirst.setCellValueFactory(new PropertyValueFactory("lastNameFirst"));
-        colLastNameSecond.setCellValueFactory(new PropertyValueFactory("lastNameSecond"));
-        colEmail.setCellValueFactory(new PropertyValueFactory("email"));
-        colArea.setCellValueFactory(new PropertyValueFactory("areaId"));
-        colYearIntroduction.setCellValueFactory(new PropertyValueFactory("entryDate"));
+        colCode.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getStudentCode()));
+        colName.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getFirstName()));
+        colLastNameFirst.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getLastNameFirst()));
+        colLastNameSecond.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getLastNameSecond()));
+        colEmail.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
+        colArea.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAreaName()));
+        colYearIntroduction.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEntryDate().toString()));
+
+        colCode.setCellFactory(tc -> {
+            TableCell<StudentUser, String> cell = new TableCell<StudentUser, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+
+        colName.setCellFactory(tc -> {
+            TableCell<StudentUser, String> cell = new TableCell<StudentUser, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colLastNameFirst.setCellFactory(tc -> {
+            TableCell<StudentUser, String> cell = new TableCell<StudentUser, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colLastNameSecond.setCellFactory(tc -> {
+            TableCell<StudentUser, String> cell = new TableCell<StudentUser, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colEmail.setCellFactory(tc -> {
+            TableCell<StudentUser, String> cell = new TableCell<StudentUser, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colArea.setCellFactory(tc -> {
+            TableCell<StudentUser, String> cell = new TableCell<StudentUser, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colYearIntroduction.setCellFactory(tc -> {
+            TableCell<StudentUser, String> cell = new TableCell<StudentUser, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        tbvStudents.setFixedCellSize(javafx.scene.layout.Region.USE_COMPUTED_SIZE);
     }
     
     private void loadTableViewData(){
@@ -252,6 +412,35 @@ public class FXMLManageStudentsController implements Initializable {
             }
         } catch (RuntimeException exception) {
             Utils.showSimpleAlert("Error", exception.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+
+    @FXML
+    private void handleGoToManageSchedule(ActionEvent event) {
+        selectedStudent = tbvStudents.getSelectionModel().getSelectedItem();
+
+        if (selectedStudent == null) {
+            Utils.showSimpleAlert("Selección requerida",
+                "Debe seleccionar un estudiante de la tabla para gestionar su horario semanal.", 
+                Alert.AlertType.WARNING);
+            return;
+        }
+        
+        try {
+            Stage stage = (Stage) tbvStudents.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.getResource("ui/FXMLMainWeeklySchedule.fxml"));
+            Parent view = loader.load();
+            FXMLMainWeeklyScheduleController controller = loader.getController();
+            controller.initializeInfo(selectedStudent.getStudentId(), 
+                    selectedStudent.getFirstName() + selectedStudent.getLastNameFirst(), staffUserId);
+            
+            Scene escena = new Scene(view);
+            stage.setScene(escena);
+            stage.setTitle("Editar estudiante");
+            stage.show();
+        } catch (IOException ex) {
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.WARNING);
         }
     }
     

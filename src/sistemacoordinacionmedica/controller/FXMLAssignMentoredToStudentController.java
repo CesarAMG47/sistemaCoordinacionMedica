@@ -89,6 +89,8 @@ public class FXMLAssignMentoredToStudentController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         this.studentObservableList = FXCollections.observableArrayList();
+        this.assignmentDomain = new StudentTutorAssignmentDomain(new StudentTutorAssignmentDAO(), staffUserId);
+        this.studentDomain = new StudentUserDomain(new StudentUserDAO(), staffUserId);
 
         configureSelectedDoctorField();
         configureStudentsTableView();
@@ -118,8 +120,6 @@ public class FXMLAssignMentoredToStudentController implements Initializable {
     
     void initializeInfo(int staffUserId) {
         this.staffUserId = staffUserId;
-        this.assignmentDomain = new StudentTutorAssignmentDomain(new StudentTutorAssignmentDAO(), staffUserId);
-        this.studentDomain = new StudentUserDomain(new StudentUserDAO(), staffUserId);
     }
 
     public void setSelectedDoctor(DoctorUser doctor) {

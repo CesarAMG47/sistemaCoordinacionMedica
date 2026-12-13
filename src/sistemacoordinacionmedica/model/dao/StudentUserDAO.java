@@ -42,7 +42,8 @@ public class StudentUserDAO implements IStudentUserRepository {
                 + "eu.estado, "
                 + "e.matricula, "
                 + "e.anioResidencia, "
-                + "e.idArea "
+                + "e.idArea, "
+                + "a.nombre AS nombreArea "
                 + "FROM estudiante e "
                 + "INNER JOIN usuario u ON e.idEstudiante = u.idUsuario "
                 + "INNER JOIN rolusuario r ON u.idRol = r.idRol "
@@ -84,6 +85,7 @@ public class StudentUserDAO implements IStudentUserRepository {
 
                 int areaId = resultSet.getInt("idArea");
                 student.setAreaId(resultSet.wasNull() ? INVALID_ID : areaId);
+                student.setAreaName(resultSet.getString("nombreArea"));
 
                 students.add(student);
             }

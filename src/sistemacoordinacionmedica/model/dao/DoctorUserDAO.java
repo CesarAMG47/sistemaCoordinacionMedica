@@ -40,9 +40,10 @@ public class DoctorUserDAO implements IDoctorUserRepository {
         List<DoctorUser> doctors = new ArrayList<>();
         String sqlQuery = "SELECT u.idUsuario, u.nombre, u.apellidoPaterno, u.apellidoMaterno, "
                 + "u.correoElectronico, u.ultimoCambioContrasena, u.idEstado, u.idRol, "
-                + "m.claveMedico, m.especialidad, m.esTutor, m.idAreaMedica "
+                + "m.claveMedico, m.especialidad, m.esTutor, m.idAreaMedica, a.nombre AS nombreArea "
                 + "FROM usuario u "
                 + "INNER JOIN medico m ON u.idUsuario = m.idMedico "
+                + "INNER JOIN areamedica a ON m.idAreaMedica = a.idArea "
                 + "ORDER BY u.idUsuario ASC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -69,9 +70,10 @@ public class DoctorUserDAO implements IDoctorUserRepository {
 
         String sqlQuery = "SELECT u.idUsuario, u.nombre, u.apellidoPaterno, u.apellidoMaterno, "
                 + "u.correoElectronico, u.ultimoCambioContrasena, u.idEstado, u.idRol, "
-                + "m.claveMedico, m.especialidad, m.esTutor, m.idAreaMedica "
+                + "m.claveMedico, m.especialidad, m.esTutor, m.idAreaMedica, a.nombre AS nombreArea "
                 + "FROM usuario u "
                 + "INNER JOIN medico m ON u.idUsuario = m.idMedico "
+                + "INNER JOIN areamedica a ON m.idAreaMedica = a.idArea "
                 + "WHERE u.nombre LIKE ? OR u.apellidoPaterno LIKE ? OR u.apellidoMaterno LIKE ? "
                 + "ORDER BY u.idUsuario ASC";
 
@@ -250,6 +252,7 @@ public class DoctorUserDAO implements IDoctorUserRepository {
         doctor.setSpecialField(resultSet.getString("especialidad"));
         doctor.setIsTutor(resultSet.getInt("esTutor") == 1);
         doctor.setAreaId(resultSet.getInt("idAreaMedica"));
+        doctor.setAreaName(resultSet.getString("nombreArea"));
 
         Date lastChangeDate = resultSet.getDate("ultimoCambioContrasena");
         if (lastChangeDate != null) {

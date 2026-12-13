@@ -16,30 +16,30 @@ public class StudentUser extends User{
     private String studentCode;
     private LocalDate entryDate;
     private int areaId;
+    private String areaName; 
 
     public StudentUser() {
     }
 
-    public StudentUser(int studentId, String studentCode, LocalDate entryDate, int areaId) {
+    public StudentUser(int studentId, String studentCode, LocalDate entryDate, int areaId, String areaName) {
         this.studentId = studentId;
         this.studentCode = studentCode;
         this.entryDate = entryDate;
         this.areaId = areaId;
+        this.areaName = areaName;
     }
 
-    public StudentUser(int studentId, String studentCode, LocalDate entryDate, int areaId, 
-            int userId, String firstName, String lastNameFirst, String lastNameSecond, 
-            String email, LocalDate lastPasswordChange, int statusId, String status, 
-            int roleId, String role) {
-        super(userId, firstName, lastNameFirst, lastNameSecond, email, 
-                lastPasswordChange, statusId, status, roleId, role);
+    public StudentUser(int studentId, String studentCode, LocalDate entryDate, 
+            int areaId, String areaName, int userId, String firstName, String lastNameFirst, 
+            String lastNameSecond, String email, LocalDate lastPasswordChange, int statusId, 
+            String status, int roleId, String role) {
+        super(userId, firstName, lastNameFirst, lastNameSecond, email, lastPasswordChange, statusId, status, roleId, role);
         this.studentId = studentId;
         this.studentCode = studentCode;
         this.entryDate = entryDate;
         this.areaId = areaId;
+        this.areaName = areaName;
     }
-
-    
 
     public int getStudentId() {
         return studentId;
@@ -71,6 +71,14 @@ public class StudentUser extends User{
 
     public void setAreaId(int areaId) {
         this.areaId = areaId;
+    }
+
+    public String getAreaName() {
+        return areaName;
+    }
+
+    public void setAreaName(String areaName) {
+        this.areaName = areaName;
     }
     
     
