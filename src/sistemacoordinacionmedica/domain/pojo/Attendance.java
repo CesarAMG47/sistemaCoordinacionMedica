@@ -15,7 +15,7 @@ public class Attendance {
     
     private int attendanceId;
     private int studentId;
-    private LocalDate date;//asignar con date.now
+    private LocalDate date;
     private LocalTime entryTime;
     private LocalTime exitTime;
     private boolean isLateEntry;//deafult 0

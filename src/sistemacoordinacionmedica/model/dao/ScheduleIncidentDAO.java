@@ -200,12 +200,13 @@ public class ScheduleIncidentDAO {
             return methodResult;
         }
 
-        String sqlQuery = "DELETE FROM incidenciahorario WHERE idIncidencia = ?";
+        String sqlQuery = "UPDATE incidenciahorario SET active = ? WHERE idIncidencia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, incidentId);
+            preparedStatement.setBoolean(1, false);
+            preparedStatement.setInt(2, incidentId);
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {

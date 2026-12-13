@@ -6,8 +6,12 @@ package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -20,8 +24,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.pojo.MethodResult;
+import sistemacoordinacionmedica.domain.pojo.StatisticType;
+import sistemacoordinacionmedica.model.dao.StadisticTypeDAO;
 
 /**
  * FXML Controller class
@@ -41,15 +50,41 @@ public class FXMLMainStadisticTypeController implements Initializable {
     @FXML
     private Button btnInsert;
     @FXML
-    private TableColumn<?, ?> colName;
+    private TableView<StatisticType> tvStadisticTypes;
+    @FXML
+    private TableColumn<StatisticType, String> colName;
+
+    private final ObservableList<StatisticType> statisticTypesList = FXCollections.observableArrayList();
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
+        if (colName != null) {
+            colName.setCellValueFactory(new PropertyValueFactory<>("nameStadisticType"));
+        }
+        cargarTabla();
+    }
+
+    private void cargarTabla() {
+        try {
+            StadisticTypeDAO stadisticTypeDAO = new StadisticTypeDAO();
+            List<StatisticType> todos = stadisticTypeDAO.listAllStatisticTypes();
+            List<StatisticType> activos = new ArrayList<>();
+            for (StatisticType item : todos) {
+                if (item != null && item.isActive()) {
+                    activos.add(item);
+                }
+            }
+            statisticTypesList.setAll(activos);
+            if (tvStadisticTypes != null) {
+                tvStadisticTypes.setItems(statisticTypesList);
+            }
+        } catch (RuntimeException ex) {
+            ex.printStackTrace();
+        }
+    }
 
     @FXML
     private void handleGoToBack(ActionEvent event) {
@@ -71,6 +106,31 @@ public class FXMLMainStadisticTypeController implements Initializable {
 
     @FXML
     private void handleDeleteStadisticType(ActionEvent event) {
+        if (tvStadisticTypes == null) {
+            return;
+        }
+        StatisticType seleccionado = tvStadisticTypes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmación");
+        alert.setHeaderText(null);
+        alert.setContentText("¿Deseas continuar con esta acción?");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                StadisticTypeDAO stadisticTypeDAO = new StadisticTypeDAO();
+                MethodResult methodResult = stadisticTypeDAO.deleteStatisticType(seleccionado.getIdStadisticType());
+                if (methodResult != null && !methodResult.isError()) {
+                    cargarTabla();
+                }
+            } catch (RuntimeException ex) {
+                ex.printStackTrace();
+            }
+        }
     }
 
     @FXML
@@ -85,13 +145,17 @@ public class FXMLMainStadisticTypeController implements Initializable {
             Parent vista = loader.load();
 
             FXMLEditStadisticTypeController controller = loader.getController();
-            
+            if (tvStadisticTypes != null && tvStadisticTypes.getSelectionModel().getSelectedItem() != null) {
+                controller.setStatisticType(tvStadisticTypes.getSelectionModel().getSelectedItem());
+            }
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
             secondaryStage.setTitle("Gestion de Documentos");
             secondaryStage.showAndWait();
+            cargarTabla();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
         }
@@ -109,16 +173,17 @@ public class FXMLMainStadisticTypeController implements Initializable {
             Parent vista = loader.load();
 
             FXMLInsertStadisticTypeController controller = loader.getController();
-            
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
             secondaryStage.setTitle("Gestion de Documentos");
             secondaryStage.showAndWait();
+            cargarTabla();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
         }
     }
-    
+
 }

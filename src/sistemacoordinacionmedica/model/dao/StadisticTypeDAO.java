@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package sistemacoordinacionmedica.model.dao;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,18 +13,18 @@ import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StatisticType;
 import sistemacoordinacionmedica.model.ConnectionToDB;
+
 /**
  *
  * @author estud
  */
-
 public class StadisticTypeDAO {
 
     private static final int INVALID_ID = 0;
 
     public List<StatisticType> listAllStatisticTypes() throws RuntimeException {
         List<StatisticType> statisticTypes = new ArrayList<>();
-        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica "
+        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica, active "
                 + "FROM estadisticatipo "
                 + "ORDER BY idEstadisticaTipo ASC";
 
@@ -46,7 +47,7 @@ public class StadisticTypeDAO {
             return null;
         }
 
-        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica "
+        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica, active "
                 + "FROM estadisticatipo "
                 + "WHERE idEstadisticaTipo = ?";
 
@@ -78,12 +79,13 @@ public class StadisticTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO estadisticatipo (nombreTipoEstadistica) VALUES (?)";
+        String sqlQuery = "INSERT INTO estadisticatipo (nombreTipoEstadistica, active) VALUES (?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
             preparedStatement.setString(1, statisticType.getNameStadisticType().trim());
+            preparedStatement.setBoolean(2, statisticType.isActive());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -116,13 +118,14 @@ public class StadisticTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE estadisticatipo SET nombreTipoEstadistica = ? WHERE idEstadisticaTipo = ?";
+        String sqlQuery = "UPDATE estadisticatipo SET nombreTipoEstadistica = ?, active = ? WHERE idEstadisticaTipo = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
             preparedStatement.setString(1, statisticType.getNameStadisticType().trim());
-            preparedStatement.setInt(2, statisticType.getIdStadisticType());
+            preparedStatement.setBoolean(2, statisticType.isActive());
+            preparedStatement.setInt(3, statisticType.getIdStadisticType());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -148,12 +151,13 @@ public class StadisticTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "DELETE FROM estadisticatipo WHERE idEstadisticaTipo = ?";
+        String sqlQuery = "UPDATE estadisticatipo SET active = ? WHERE idEstadisticaTipo = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, statisticTypeId);
+            preparedStatement.setBoolean(1, false);
+            preparedStatement.setInt(2, statisticTypeId);
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -174,6 +178,7 @@ public class StadisticTypeDAO {
         StatisticType statisticType = new StatisticType();
         statisticType.setIdStadisticType(resultSet.getInt("idEstadisticaTipo"));
         statisticType.setNameStadisticType(resultSet.getString("nombreTipoEstadistica"));
+        statisticType.setActive(resultSet.getBoolean("active"));
         return statisticType;
     }
 }

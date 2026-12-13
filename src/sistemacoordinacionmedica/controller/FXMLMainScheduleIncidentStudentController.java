@@ -6,8 +6,13 @@ package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -20,8 +25,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.pojo.MethodResult;
+import sistemacoordinacionmedica.domain.pojo.ScheduleIncident;
+import sistemacoordinacionmedica.model.dao.ScheduleIncidentDAO;
 
 /**
  * FXML Controller class
@@ -35,30 +45,73 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
     @FXML
     private Label lblUser;
     @FXML
-    private TableColumn<?, ?> colSubject;
+    private TableView<ScheduleIncident> tvScheduleIncidents;
     @FXML
-    private TableColumn<?, ?> colBody;
+    private TableColumn<ScheduleIncident, String> colSubject;
     @FXML
-    private TableColumn<?, ?> colIncidentType;
+    private TableColumn<ScheduleIncident, String> colBody;
     @FXML
-    private TableColumn<?, ?> dateDone;
+    private TableColumn<ScheduleIncident, String> colIncidentType;
+    @FXML
+    private TableColumn<ScheduleIncident, LocalDate> dateDone;
     @FXML
     private Button btnEdit;
     @FXML
     private Button btnInsert;
     @FXML
     private Button btnDelete;
+
     private int studentUserId;
+    private final ObservableList<ScheduleIncident> scheduleIncidentsList = FXCollections.observableArrayList();
+
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
+        if (colSubject != null) {
+            colSubject.setCellValueFactory(new PropertyValueFactory<>("subject"));
+        }
+        if (colBody != null) {
+            colBody.setCellValueFactory(new PropertyValueFactory<>("body"));
+        }
+        if (colIncidentType != null) {
+            colIncidentType.setCellValueFactory(new PropertyValueFactory<>("incidentType"));
+        }
+        if (dateDone != null) {
+            dateDone.setCellValueFactory(new PropertyValueFactory<>("dateDone"));
+        }
+        cargarTabla();
+    }
+
     public void setStudentUserId(int studentUserId) {
         this.studentUserId = studentUserId;
+        cargarTabla();
     }
+
+    private void cargarTabla() {
+        try {
+            ScheduleIncidentDAO scheduleIncidentDAO = new ScheduleIncidentDAO();
+            List<ScheduleIncident> origen = this.studentUserId > 0
+                    ? scheduleIncidentDAO.selectScheduleIncidentsByStudent(this.studentUserId)
+                    : scheduleIncidentDAO.listAllScheduleIncidents();
+
+            List<ScheduleIncident> activos = new ArrayList<>();
+            for (ScheduleIncident item : origen) {
+                if (item != null && item.isActive()) {
+                    activos.add(item);
+                }
+            }
+
+            scheduleIncidentsList.setAll(activos);
+            if (tvScheduleIncidents != null) {
+                tvScheduleIncidents.setItems(scheduleIncidentsList);
+            }
+        } catch (RuntimeException ex) {
+            ex.printStackTrace();
+        }
+    }
+
     @FXML
     private void handleGoToBack(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -90,13 +143,17 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
 
             FXMLEditScheduleIncidentController controller = loader.getController();
             controller.setStudentUserId(this.studentUserId);
-            
+            if (tvScheduleIncidents != null && tvScheduleIncidents.getSelectionModel().getSelectedItem() != null) {
+                controller.setScheduleIncident(tvScheduleIncidents.getSelectionModel().getSelectedItem());
+            }
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
             secondaryStage.setTitle("Gestion de Guardias");
             secondaryStage.showAndWait();
+            cargarTabla();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
         }
@@ -115,13 +172,14 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
 
             FXMLInsertScheduleIncidentController controller = loader.getController();
             controller.setStudentUserId(this.studentUserId);
-            
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
             secondaryStage.setTitle("Gestion de Guardias");
             secondaryStage.showAndWait();
+            cargarTabla();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
         }
@@ -129,7 +187,31 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
 
     @FXML
     private void handleDeleteScheduleIncident(ActionEvent event) {
-        
+        if (tvScheduleIncidents == null) {
+            return;
+        }
+        ScheduleIncident seleccionado = tvScheduleIncidents.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmación");
+        alert.setHeaderText(null);
+        alert.setContentText("¿Deseas continuar con esta acción?");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                ScheduleIncidentDAO scheduleIncidentDAO = new ScheduleIncidentDAO();
+                MethodResult methodResult = scheduleIncidentDAO.deleteScheduleIncident(seleccionado.getIncidentId());
+                if (methodResult != null && !methodResult.isError()) {
+                    cargarTabla();
+                }
+            } catch (RuntimeException ex) {
+                ex.printStackTrace();
+            }
+        }
     }
-    
+
 }

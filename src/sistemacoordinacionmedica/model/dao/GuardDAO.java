@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package sistemacoordinacionmedica.model.dao;
+
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -15,6 +16,7 @@ import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.ConnectionToDB;
+
 /**
  *
  * @author estud
@@ -25,7 +27,7 @@ public class GuardDAO {
 
     public List<Guard> listAllGuards() throws RuntimeException {
         List<Guard> guards = new ArrayList<>();
-        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion "
+        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, active "
                 + "FROM guardia "
                 + "ORDER BY fechaGuardia DESC, idGuardia DESC";
 
@@ -50,7 +52,7 @@ public class GuardDAO {
             return guards;
         }
 
-        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion "
+        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, active "
                 + "FROM guardia "
                 + "WHERE idHorario = ? "
                 + "ORDER BY fechaGuardia DESC";
@@ -86,8 +88,8 @@ public class GuardDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO guardia (idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        String sqlQuery = "INSERT INTO guardia (idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, active) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -102,6 +104,7 @@ public class GuardDAO {
             preparedStatement.setTime(3, Time.valueOf(guard.getInputTime()));
             preparedStatement.setTime(4, Time.valueOf(guard.getOutputTime()));
             preparedStatement.setString(5, guard.getDescription().trim());
+            preparedStatement.setBoolean(6, guard.isActive());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -142,7 +145,8 @@ public class GuardDAO {
                 + "fechaGuardia = ?, "
                 + "horaEntrada = ?, "
                 + "horaSalida = ?, "
-                + "descripcion = ? "
+                + "descripcion = ?, "
+                + "active = ? "
                 + "WHERE idGuardia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -158,7 +162,8 @@ public class GuardDAO {
             preparedStatement.setTime(3, Time.valueOf(guard.getInputTime()));
             preparedStatement.setTime(4, Time.valueOf(guard.getOutputTime()));
             preparedStatement.setString(5, guard.getDescription().trim());
-            preparedStatement.setInt(6, guard.getGuardId());
+            preparedStatement.setBoolean(6, guard.isActive());
+            preparedStatement.setInt(7, guard.getGuardId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -184,12 +189,13 @@ public class GuardDAO {
             return methodResult;
         }
 
-        String sqlQuery = "DELETE FROM guardia WHERE idGuardia = ?";
+        String sqlQuery = "UPDATE guardia SET active = ? WHERE idGuardia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, guardId);
+            preparedStatement.setBoolean(1, false);
+            preparedStatement.setInt(2, guardId);
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -229,6 +235,7 @@ public class GuardDAO {
         }
 
         guard.setDescription(resultSet.getString("descripcion"));
+        guard.setActive(resultSet.getBoolean("active"));
         return guard;
     }
 }

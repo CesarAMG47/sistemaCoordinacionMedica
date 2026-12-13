@@ -66,14 +66,13 @@ public class FXMLInsertAttendanceController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-        LocalDate currentDate = LocalDate.now();
+        this.currentDate = LocalDate.now();
         if (lblDate != null) {
-            lblDate.setText(currentDate.toString());
+            lblDate.setText(this.currentDate.toString());
         }
         cargarCbxInputTime();
         cargarCbxOutputTime();
-    }  
+    }
     public void setStudentUserId(int studentUserId) {
         this.studentUserId = studentUserId;
     }
@@ -222,7 +221,6 @@ try {
             mostrarConfirmacionFaltantes(faltantes);
             return false;
         }
-
         return true;
     }
 
@@ -231,12 +229,13 @@ try {
     }
 
     private boolean validarFecha() {
-        Object currentDate = null;
-        LocalDate fechaRegistro = LocalDate.now();
-        Object fecha = null;
-        return fecha != null;
+        LocalDate fechaActual = LocalDate.now();
+        if (this.currentDate == null) {
+            this.currentDate = fechaActual;
+        }
+        return this.currentDate != null && fechaActual != null;
     }
-
+    
     private boolean validarHoraEntrada() {
         return parsearHora(cbxInputTime.getValue()) != null;
     }
@@ -253,7 +252,7 @@ try {
         }
         return entrada.isBefore(salida);
     }
-
+  
     private LocalTime parsearHora(Object valor) {
         if (valor == null) {
             return null;

@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package sistemacoordinacionmedica.model.dao;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -26,7 +27,7 @@ public class DocumentTypeDAO {
 
     public List<DocumentType> listAllDocumentTypes() throws RuntimeException {
         List<DocumentType> documentTypes = new ArrayList<>();
-        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio "
+        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio, active "
                 + "FROM tipooficio "
                 + "ORDER BY idTipoOficio ASC";
 
@@ -49,7 +50,7 @@ public class DocumentTypeDAO {
             return null;
         }
 
-        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio "
+        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio, active "
                 + "FROM tipooficio "
                 + "WHERE idTipoOficio = ?";
 
@@ -81,12 +82,13 @@ public class DocumentTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO tipooficio (nombreTipoOficio) VALUES (?)";
+        String sqlQuery = "INSERT INTO tipooficio (nombreTipoOficio, active) VALUES (?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
             preparedStatement.setString(1, documentType.getDocumentTypeName().trim());
+            preparedStatement.setBoolean(2, documentType.isActive());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -119,13 +121,14 @@ public class DocumentTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE tipooficio SET nombreTipoOficio = ? WHERE idTipoOficio = ?";
+        String sqlQuery = "UPDATE tipooficio SET nombreTipoOficio = ?, active = ? WHERE idTipoOficio = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
             preparedStatement.setString(1, documentType.getDocumentTypeName().trim());
-            preparedStatement.setInt(2, documentType.getDocumentTypeId());
+            preparedStatement.setBoolean(2, documentType.isActive());
+            preparedStatement.setInt(3, documentType.getDocumentTypeId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -151,12 +154,13 @@ public class DocumentTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "DELETE FROM tipooficio WHERE idTipoOficio = ?";
+        String sqlQuery = "UPDATE tipooficio SET active = ? WHERE idTipoOficio = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, documentTypeId);
+            preparedStatement.setBoolean(1, false);
+            preparedStatement.setInt(2, documentTypeId);
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -177,6 +181,7 @@ public class DocumentTypeDAO {
         DocumentType documentType = new DocumentType();
         documentType.setDocumentTypeId(resultSet.getInt("idTipoOficio"));
         documentType.setDocumentTypeName(resultSet.getString("nombreTipoOficio"));
+        documentType.setActive(resultSet.getBoolean("active"));
         return documentType;
     }
 }
