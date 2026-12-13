@@ -15,22 +15,18 @@ import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.CourseRegistration;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.ConnectionToDB;
+
 /**
  *
  * @author estud
  */
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
 public class CourseRegistrationDAO {
 
     private static final int INVALID_ID = 0;
 
     public List<CourseRegistration> listAllCourseRegistrations() throws RuntimeException {
         List<CourseRegistration> registrations = new ArrayList<>();
-        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, estado "
+        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, active "
                 + "FROM inscripcioncurso "
                 + "ORDER BY fechaInscripcion DESC, idInscripcion DESC";
 
@@ -55,7 +51,7 @@ public class CourseRegistrationDAO {
             return registrations;
         }
 
-        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, estado "
+        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, active "
                 + "FROM inscripcioncurso "
                 + "WHERE idEstudiante = ? "
                 + "ORDER BY fechaInscripcion DESC";
@@ -84,9 +80,7 @@ public class CourseRegistrationDAO {
 
         if (registration == null
                 || registration.getStudentId() <= INVALID_ID
-                || registration.getCourseId() <= INVALID_ID
-                || registration.getState() == null
-                || registration.getState().trim().isEmpty()) {
+                || registration.getCourseId() <= INVALID_ID) {
             methodResult.setError(true);
             methodResult.setMensaje("Los datos de la inscripción son obligatorios.");
             return methodResult;
@@ -96,7 +90,7 @@ public class CourseRegistrationDAO {
                 ? registration.getRegistrationDate()
                 : LocalDate.now();
 
-        String sqlQuery = "INSERT INTO inscripcioncurso (idEstudiante, idCurso, fechaInscripcion, estado) "
+        String sqlQuery = "INSERT INTO inscripcioncurso (idEstudiante, idCurso, fechaInscripcion, active) "
                 + "VALUES (?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -105,7 +99,7 @@ public class CourseRegistrationDAO {
             preparedStatement.setInt(1, registration.getStudentId());
             preparedStatement.setInt(2, registration.getCourseId());
             preparedStatement.setDate(3, Date.valueOf(registrationDate));
-            preparedStatement.setString(4, registration.getState().trim());
+            preparedStatement.setBoolean(4, registration.isActive());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -135,9 +129,7 @@ public class CourseRegistrationDAO {
 
         if (registration.getStudentId() <= INVALID_ID
                 || registration.getCourseId() <= INVALID_ID
-                || registration.getRegistrationDate() == null
-                || registration.getState() == null
-                || registration.getState().trim().isEmpty()) {
+                || registration.getRegistrationDate() == null) {
             methodResult.setError(true);
             methodResult.setMensaje("Los datos de la inscripción son obligatorios para actualizar.");
             return methodResult;
@@ -147,7 +139,7 @@ public class CourseRegistrationDAO {
                 + "idEstudiante = ?, "
                 + "idCurso = ?, "
                 + "fechaInscripcion = ?, "
-                + "estado = ? "
+                + "active = ? "
                 + "WHERE idInscripcion = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -156,7 +148,7 @@ public class CourseRegistrationDAO {
             preparedStatement.setInt(1, registration.getStudentId());
             preparedStatement.setInt(2, registration.getCourseId());
             preparedStatement.setDate(3, Date.valueOf(registration.getRegistrationDate()));
-            preparedStatement.setString(4, registration.getState().trim());
+            preparedStatement.setBoolean(4, registration.isActive());
             preparedStatement.setInt(5, registration.getCourseRegistrationId());
 
             int affectedRows = preparedStatement.executeUpdate();
@@ -220,7 +212,7 @@ public class CourseRegistrationDAO {
             registration.setRegistrationDate(registrationDateSql.toLocalDate());
         }
 
-        registration.setState(resultSet.getString("estado"));
+        registration.setActive(resultSet.getBoolean("active"));
         return registration;
     }
 }

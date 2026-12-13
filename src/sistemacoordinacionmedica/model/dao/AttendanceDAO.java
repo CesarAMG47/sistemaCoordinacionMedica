@@ -36,7 +36,7 @@ public class AttendanceDAO {
 
     public List<Attendance> listAllAttendances() throws RuntimeException {
         List<Attendance> attendances = new ArrayList<>();
-        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea "
+        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, active "
                 + "FROM asistencia "
                 + "ORDER BY fecha DESC, idAsistencia DESC";
 
@@ -61,7 +61,7 @@ public class AttendanceDAO {
             return attendances;
         }
 
-        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea "
+        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, active "
                 + "FROM asistencia "
                 + "WHERE idEstudiante = ? "
                 + "ORDER BY fecha DESC";
@@ -94,8 +94,8 @@ public class AttendanceDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO asistencia (idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        String sqlQuery = "INSERT INTO asistencia (idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, active) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -147,6 +147,7 @@ public class AttendanceDAO {
                 + "horaEntrada = ?, "
                 + "horaSalida = ?, "
                 + "esExtemporanea = ? "
+                + "active = ?"
                 + "WHERE idAsistencia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();

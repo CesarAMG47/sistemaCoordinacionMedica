@@ -16,17 +16,18 @@ public class CourseRegistration {
     private int studentId; 
     private int courseId; 
     private LocalDate registrationDate; 
-    private String state;
+    private boolean active;
+    
 
     public CourseRegistration() {
     }
 
-    public CourseRegistration(int courseRegistrationId, int studentId, int courseId, LocalDate registrationDate, String state) {
+    public CourseRegistration(int courseRegistrationId, int studentId, int courseId, LocalDate registrationDate, boolean active) {
         this.courseRegistrationId = courseRegistrationId;
         this.studentId = studentId;
         this.courseId = courseId;
         this.registrationDate = registrationDate;
-        this.state = state;
+        this.active = active;
     }
 
     public int getCourseRegistrationId() {
@@ -61,12 +62,17 @@ public class CourseRegistration {
         this.registrationDate = registrationDate;
     }
 
-    public String getState() {
-        return state;
+    public boolean isActive() {
+        return active;
     }
 
-    public void setState(String state) {
-        this.state = state;
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
+    public void setState(String estado) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    
 }

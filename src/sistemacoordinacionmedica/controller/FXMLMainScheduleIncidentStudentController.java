@@ -6,14 +6,18 @@ package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.stage.Modality;
@@ -44,7 +48,7 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
     private Button btnInsert;
     @FXML
     private Button btnDelete;
-
+    private int studentUserId;
     /**
      * Initializes the controller class.
      */
@@ -52,28 +56,24 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
-
+    public void setStudentUserId(int studentUserId) {
+        this.studentUserId = studentUserId;
+    }
     @FXML
     private void handleGoToBack(ActionEvent event) {
-        try {
-            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLMainStudent.fxml");
-            if (fxmlUrl == null) {
-                throw new IllegalStateException("No se encontro FXMLMainStudent.fxml");
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmación");
+        alert.setHeaderText(null);
+        alert.setContentText("¿Deseas continuar con esta acción?");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                currentStage.close();
+            } catch (NullPointerException | ClassCastException ex) {
+                ex.printStackTrace();
             }
-
-            FXMLLoader loader = new FXMLLoader(fxmlUrl);
-            Parent vista = loader.load();
-
-            FXMLMainStudentController controller = loader.getController();
-
-            Scene escena = new Scene(vista);
-            Stage secondaryStage = new Stage();
-            secondaryStage.setScene(escena);
-            secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Guardias");
-            secondaryStage.showAndWait();
-        } catch (IOException | IllegalStateException ex) {
-            ex.printStackTrace();
         }
     }
 
@@ -89,7 +89,8 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
             Parent vista = loader.load();
 
             FXMLEditScheduleIncidentController controller = loader.getController();
-
+            controller.setStudentUserId(this.studentUserId);
+            
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
@@ -113,7 +114,8 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
             Parent vista = loader.load();
 
             FXMLInsertScheduleIncidentController controller = loader.getController();
-
+            controller.setStudentUserId(this.studentUserId);
+            
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);

@@ -11,14 +11,16 @@ package sistemacoordinacionmedica.domain.pojo;
 public class StatisticType {
     
     private int idStadisticType;
-    private String nameStadisticType;
+    private String nameStadisticType; //no repetido, no numeros, limite de caracteres
+    private boolean active;// default 1
 
     public StatisticType() {
     }
 
-    public StatisticType(int idStadisticType, String nameStadisticType) {
+    public StatisticType(int idStadisticType, String nameStadisticType, boolean active) {
         this.idStadisticType = idStadisticType;
         this.nameStadisticType = nameStadisticType;
+        this.active = active;
     }
 
     public int getIdStadisticType() {
@@ -37,4 +39,13 @@ public class StatisticType {
         this.nameStadisticType = nameStadisticType;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    
 }   

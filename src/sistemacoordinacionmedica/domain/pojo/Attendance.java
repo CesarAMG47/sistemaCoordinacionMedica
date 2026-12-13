@@ -15,21 +15,23 @@ public class Attendance {
     
     private int attendanceId;
     private int studentId;
-    private LocalDate date;
+    private LocalDate date;//asignar con date.now
     private LocalTime entryTime;
     private LocalTime exitTime;
-    private boolean isLateEntry;
+    private boolean isLateEntry;//deafult 0
+    private boolean active;//default 1
 
     public Attendance() {
     }
 
-    public Attendance(int attendanceId, int studentId, LocalDate date, LocalTime entryTime, LocalTime exitTime, boolean isLateEntry) {
+    public Attendance(int attendanceId, int studentId, LocalDate date, LocalTime entryTime, LocalTime exitTime, boolean isLateEntry, boolean active) {
         this.attendanceId = attendanceId;
         this.studentId = studentId;
         this.date = date;
         this.entryTime = entryTime;
         this.exitTime = exitTime;
         this.isLateEntry = isLateEntry;
+        this.active = active;
     }
 
     public int getAttendanceId() {
@@ -79,5 +81,15 @@ public class Attendance {
     public void setIsLateEntry(boolean isLateEntry) {
         this.isLateEntry = isLateEntry;
     }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    
 
 }

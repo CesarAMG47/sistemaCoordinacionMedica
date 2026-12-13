@@ -18,18 +18,20 @@ public class Guard {
     private LocalDate guardDate; 
     private LocalTime inputTime; 
     private LocalTime outputTime; 
-    private String description;
+    private String description; 
+    private boolean active;
 
     public Guard() {
     }
 
-    public Guard(int guardId, int scheduleId, LocalDate guardDate, LocalTime inputTime, LocalTime outputTime, String description) {
+    public Guard(int guardId, int scheduleId, LocalDate guardDate, LocalTime inputTime, LocalTime outputTime, String description, boolean active) {
         this.guardId = guardId;
         this.scheduleId = scheduleId;
         this.guardDate = guardDate;
         this.inputTime = inputTime;
         this.outputTime = outputTime;
         this.description = description;
+        this.active = active;
     }
 
     public int getGuardId() {
@@ -80,4 +82,13 @@ public class Guard {
         this.description = description;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    
 }

@@ -18,19 +18,21 @@ public class ScheduleIncident {
     private String body; 
     private String incidentType; 
     private LocalDate dateDone; 
-    private int DocumentId;
+    private int attendanceId; 
+    private boolean active;
 
     public ScheduleIncident() {
     }
 
-    public ScheduleIncident(int incidentId, int studentId, String subject, String body, String incidentType, LocalDate dateDone, int DocumentId) {
+    public ScheduleIncident(int incidentId, int studentId, String subject, String body, String incidentType, LocalDate dateDone, int attendanceId, boolean active) {
         this.incidentId = incidentId;
         this.studentId = studentId;
         this.subject = subject;
         this.body = body;
         this.incidentType = incidentType;
         this.dateDone = dateDone;
-        this.DocumentId = DocumentId;
+        this.attendanceId = attendanceId;
+        this.active = active;
     }
 
     public int getIncidentId() {
@@ -81,13 +83,21 @@ public class ScheduleIncident {
         this.dateDone = dateDone;
     }
 
-    public int getDocumentId() {
-        return DocumentId;
+    public int getAttendanceId() {
+        return attendanceId;
     }
 
-    public void setDocumentId(int DocumentId) {
-        this.DocumentId = DocumentId;
+    public void setAttendanceId(int attendanceId) {
+        this.attendanceId = attendanceId;
     }
 
- 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    
 }

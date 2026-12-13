@@ -20,12 +20,13 @@ public class Document {
     private LocalDate uploadDate; 
     private LocalTime uploadTime; 
     private int userId; 
-    private int documentTypeId;
+    private int documentTypeId; 
+    private boolean active;
 
     public Document() {
     }
 
-    public Document(int documentId, String name, String extension, byte[] content, LocalDate uploadDate, LocalTime uploadTime, int userId, int documentTypeId) {
+    public Document(int documentId, String name, String extension, byte[] content, LocalDate uploadDate, LocalTime uploadTime, int userId, int documentTypeId, boolean active) {
         this.documentId = documentId;
         this.name = name;
         this.extension = extension;
@@ -34,6 +35,7 @@ public class Document {
         this.uploadTime = uploadTime;
         this.userId = userId;
         this.documentTypeId = documentTypeId;
+        this.active = active;
     }
 
     public int getDocumentId() {
@@ -98,6 +100,14 @@ public class Document {
 
     public void setDocumentTypeId(int documentTypeId) {
         this.documentTypeId = documentTypeId;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
 }

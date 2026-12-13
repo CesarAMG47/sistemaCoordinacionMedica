@@ -19,12 +19,13 @@ public class StadisticReport {
     private String parameters; 
     private String reportData; 
     private int statTypeId; 
-    private int jobId;
+    private int documentId; 
+    private boolean active;
 
     public StadisticReport() {
     }
 
-    public StadisticReport(int reportId, String key, LocalDate generatedDate, int generatedBy, String parameters, String reportData, int statTypeId, int jobId) {
+    public StadisticReport(int reportId, String key, LocalDate generatedDate, int generatedBy, String parameters, String reportData, int statTypeId, int documentId, boolean active) {
         this.reportId = reportId;
         this.key = key;
         this.generatedDate = generatedDate;
@@ -32,7 +33,8 @@ public class StadisticReport {
         this.parameters = parameters;
         this.reportData = reportData;
         this.statTypeId = statTypeId;
-        this.jobId = jobId;
+        this.documentId = documentId;
+        this.active = active;
     }
 
     public int getReportId() {
@@ -91,12 +93,21 @@ public class StadisticReport {
         this.statTypeId = statTypeId;
     }
 
-    public int getJobId() {
-        return jobId;
+    public int getDocumentId() {
+        return documentId;
     }
 
-    public void setJobId(int jobId) {
-        this.jobId = jobId;
+    public void setDocumentId(int documentId) {
+        this.documentId = documentId;
     }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
     
 } 
