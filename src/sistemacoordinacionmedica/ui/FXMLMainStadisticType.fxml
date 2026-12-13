@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="317.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainStadisticTypeController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="317.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainStadisticTypeController">
    <children>
       <Pane prefHeight="53.0" prefWidth="317.0" style="-fx-background-color: #000000;">
          <children>
@@ -22,7 +22,7 @@
             <Button fx:id="btnEdit" layoutX="45.0" layoutY="161.0" mnemonicParsing="false" onAction="#handleGoToEditStadisticType" text="editar" />
             <Button fx:id="btnInsert" layoutX="40.0" layoutY="101.0" mnemonicParsing="false" onAction="#handleGoToInsertStadisticType" text="agregar" />
             <Label layoutX="141.0" layoutY="14.0" text="Tipo estadistica" />
-            <TableView layoutX="173.0" layoutY="101.0" prefHeight="200.0" prefWidth="78.0">
+            <TableView fx:id="tvStadisticTypes" layoutX="173.0" layoutY="101.0" prefHeight="200.0" prefWidth="78.0">
               <columns>
                 <TableColumn fx:id="colName" prefWidth="75.0" text="Nombre" />
               </columns>

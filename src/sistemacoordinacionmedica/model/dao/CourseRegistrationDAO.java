@@ -12,6 +12,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import sistemacoordinacionmedica.domain.pojo.Course;
 import sistemacoordinacionmedica.domain.pojo.CourseRegistration;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.ConnectionToDB;
@@ -24,9 +25,61 @@ public class CourseRegistrationDAO {
 
     private static final int INVALID_ID = 0;
 
+    public List<Course> listActiveCoursesWithActiveSubject() throws RuntimeException {
+        List<Course> courses = new ArrayList<>();
+        String sqlQuery = "SELECT c.idCurso, c.clave, c.cupo, c.estaActivo, c.idPeriodo, c.idMateria "
+                + "FROM curso c "
+                + "INNER JOIN materia m ON c.idMateria = m.idMateria "
+                + "WHERE c.estaActivo = 1 "
+                + "ORDER BY m.nombre ASC, c.clave ASC";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery);
+                ResultSet resultSet = preparedStatement.executeQuery()) {
+
+            while (resultSet.next()) {
+                Course course = new Course();
+                course.setCourseId(resultSet.getInt("idCurso"));
+                course.setCode(resultSet.getString("clave"));
+                course.setRoom(resultSet.getInt("cupo"));
+                course.setIsActive(resultSet.getBoolean("estaActivo"));
+                course.setPeriodId(resultSet.getInt("idPeriodo"));
+                course.setSubjectId(resultSet.getInt("idMateria"));
+                courses.add(course);
+            }
+
+            return courses;
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al consultar los cursos activos.", ex);
+        }
+    }
+
+    public String getActiveSubjectNameById(int subjectId) throws RuntimeException {
+        if (subjectId <= INVALID_ID) {
+            return null;
+        }
+
+        String sqlQuery = "SELECT nombre FROM materia WHERE idMateria = ? LIMIT 1";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+
+            preparedStatement.setInt(1, subjectId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getString("nombre");
+                }
+            }
+
+            return null;
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al consultar el nombre de la materia.", ex);
+        }
+    }
     public List<CourseRegistration> listAllCourseRegistrations() throws RuntimeException {
         List<CourseRegistration> registrations = new ArrayList<>();
-        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, active "
+        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, estaActivo "
                 + "FROM inscripcioncurso "
                 + "ORDER BY fechaInscripcion DESC, idInscripcion DESC";
 
@@ -51,7 +104,7 @@ public class CourseRegistrationDAO {
             return registrations;
         }
 
-        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, active "
+        String sqlQuery = "SELECT idInscripcion, idEstudiante, idCurso, fechaInscripcion, estaActivo "
                 + "FROM inscripcioncurso "
                 + "WHERE idEstudiante = ? "
                 + "ORDER BY fechaInscripcion DESC";
@@ -90,7 +143,7 @@ public class CourseRegistrationDAO {
                 ? registration.getRegistrationDate()
                 : LocalDate.now();
 
-        String sqlQuery = "INSERT INTO inscripcioncurso (idEstudiante, idCurso, fechaInscripcion, active) "
+        String sqlQuery = "INSERT INTO inscripcioncurso (idEstudiante, idCurso, fechaInscripcion, estaActivo) "
                 + "VALUES (?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -139,7 +192,7 @@ public class CourseRegistrationDAO {
                 + "idEstudiante = ?, "
                 + "idCurso = ?, "
                 + "fechaInscripcion = ?, "
-                + "active = ? "
+                + "estaActivo = ? "
                 + "WHERE idInscripcion = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -177,12 +230,13 @@ public class CourseRegistrationDAO {
             return methodResult;
         }
 
-        String sqlQuery = "DELETE FROM inscripcioncurso WHERE idInscripcion = ?";
+        String sqlQuery = "UPDATE inscripcioncurso SET estaActivo = ? WHERE idInscripcion = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, courseRegistrationId);
+            preparedStatement.setBoolean(1, false);
+            preparedStatement.setInt(2, courseRegistrationId);
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -212,7 +266,7 @@ public class CourseRegistrationDAO {
             registration.setRegistrationDate(registrationDateSql.toLocalDate());
         }
 
-        registration.setActive(resultSet.getBoolean("active"));
+        registration.setActive(resultSet.getBoolean("estaActivo"));
         return registration;
     }
 }

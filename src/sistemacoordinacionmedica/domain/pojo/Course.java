@@ -76,8 +76,4 @@ public class Course {
     public void setSubjectId(int subjectId) {
         this.subjectId = subjectId;
     }
-
-    
-    
-    
 }

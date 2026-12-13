@@ -22,10 +22,11 @@ public class StadisticTypeDAO {
 
     private static final int INVALID_ID = 0;
 
-    public List<StatisticType> listAllStatisticTypes() throws RuntimeException {
+   public List<StatisticType> listAllStatisticTypes() throws RuntimeException {
         List<StatisticType> statisticTypes = new ArrayList<>();
-        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica, active "
+        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica, estaActivo "
                 + "FROM estadisticatipo "
+                + "WHERE estaActivo = 1 "
                 + "ORDER BY idEstadisticaTipo ASC";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -47,7 +48,7 @@ public class StadisticTypeDAO {
             return null;
         }
 
-        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica, active "
+        String sqlQuery = "SELECT idEstadisticaTipo, nombreTipoEstadistica, estaActivo "
                 + "FROM estadisticatipo "
                 + "WHERE idEstadisticaTipo = ?";
 
@@ -79,7 +80,7 @@ public class StadisticTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO estadisticatipo (nombreTipoEstadistica, active) VALUES (?, ?)";
+        String sqlQuery = "INSERT INTO estadisticatipo (nombreTipoEstadistica, estaActivo) VALUES (?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -118,7 +119,7 @@ public class StadisticTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE estadisticatipo SET nombreTipoEstadistica = ?, active = ? WHERE idEstadisticaTipo = ?";
+        String sqlQuery = "UPDATE estadisticatipo SET nombreTipoEstadistica = ?, estaActivo = ? WHERE idEstadisticaTipo = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -151,7 +152,7 @@ public class StadisticTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE estadisticatipo SET active = ? WHERE idEstadisticaTipo = ?";
+        String sqlQuery = "UPDATE estadisticatipo SET estaActivo = ? WHERE idEstadisticaTipo = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -178,7 +179,7 @@ public class StadisticTypeDAO {
         StatisticType statisticType = new StatisticType();
         statisticType.setIdStadisticType(resultSet.getInt("idEstadisticaTipo"));
         statisticType.setNameStadisticType(resultSet.getString("nombreTipoEstadistica"));
-        statisticType.setActive(resultSet.getBoolean("active"));
+        statisticType.setActive(resultSet.getBoolean("estaActivo"));
         return statisticType;
     }
 }

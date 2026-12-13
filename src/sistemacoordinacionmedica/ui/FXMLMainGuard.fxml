@@ -22,7 +22,7 @@
             <Button fx:id="btnEdit" layoutX="394.0" layoutY="69.0" mnemonicParsing="false" onAction="#handleGoToEditGuard" text="Editar" />
             <Button fx:id="btnInsert" layoutX="248.0" layoutY="69.0" mnemonicParsing="false" onAction="#handleGoToInsertGuard" text="Insertar" />
             <Label layoutX="260.0" layoutY="21.0" text="guardia" />
-            <TableView layoutX="18.0" layoutY="113.0" prefHeight="200.0" prefWidth="565.0">
+            <TableView fx:id="tvGuards" layoutX="18.0" layoutY="113.0" prefHeight="200.0" prefWidth="565.0">
               <columns>
                 <TableColumn fx:id="colGuardDate" prefWidth="86.66665649414062" text="fecha guardia" />
                 <TableColumn fx:id="colInputTime" prefWidth="82.6666259765625" text="hora entrada" />

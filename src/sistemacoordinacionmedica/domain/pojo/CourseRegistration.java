@@ -11,13 +11,13 @@ import java.time.LocalDate;
  * @author estud
  */
 public class CourseRegistration {
-    
-    private int courseRegistrationId; 
-    private int studentId; 
-    private int courseId; 
-    private LocalDate registrationDate; 
+
+    private int courseRegistrationId;
+    private int studentId;
+    private int courseId;
+    private LocalDate registrationDate;
+    private String state;
     private boolean active;
-    
 
     public CourseRegistration() {
     }
@@ -27,6 +27,15 @@ public class CourseRegistration {
         this.studentId = studentId;
         this.courseId = courseId;
         this.registrationDate = registrationDate;
+        this.active = active;
+    }
+
+    public CourseRegistration(int courseRegistrationId, int studentId, int courseId, LocalDate registrationDate, String state, boolean active) {
+        this.courseRegistrationId = courseRegistrationId;
+        this.studentId = studentId;
+        this.courseId = courseId;
+        this.registrationDate = registrationDate;
+        this.state = state;
         this.active = active;
     }
 
@@ -62,6 +71,14 @@ public class CourseRegistration {
         this.registrationDate = registrationDate;
     }
 
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
     public boolean isActive() {
         return active;
     }
@@ -69,10 +86,4 @@ public class CourseRegistration {
     public void setActive(boolean active) {
         this.active = active;
     }
-
-    public void setState(String estado) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    
 }

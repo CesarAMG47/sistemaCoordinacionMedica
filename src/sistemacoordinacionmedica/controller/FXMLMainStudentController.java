@@ -76,11 +76,33 @@ public class FXMLMainStudentController implements Initializable {
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
+            
             try {
                 Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 currentStage.close();
             } catch (NullPointerException | ClassCastException ex) {
                 ex.printStackTrace();
+            }finally{
+                try {
+                    URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLLogin.fxml");
+                    if (fxmlUrl == null) {
+                        throw new IllegalStateException("No se encontro FXMLLogin.fxml");
+                    }
+
+                    FXMLLoader loader = new FXMLLoader(fxmlUrl);
+                    Parent vista = loader.load();
+
+                    FXMLLoginController controller = loader.getController();
+                    
+                    Scene escena = new Scene(vista);
+                    Stage secondaryStage = new Stage();
+                    secondaryStage.setScene(escena);
+                    secondaryStage.initModality(Modality.APPLICATION_MODAL);
+                    secondaryStage.setTitle("Gestion de Guardias");
+                    secondaryStage.showAndWait();
+                } catch (IOException | IllegalStateException ex) {
+                    ex.printStackTrace();
+                }
             }
         }
     }

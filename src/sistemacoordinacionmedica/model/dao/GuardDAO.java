@@ -9,6 +9,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Time;
 import java.sql.Types;
 import java.util.ArrayList;
@@ -16,18 +17,20 @@ import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.ConnectionToDB;
-
 /**
  *
  * @author estud
  */
+
+
+
 public class GuardDAO {
 
     private static final int INVALID_ID = 0;
 
     public List<Guard> listAllGuards() throws RuntimeException {
         List<Guard> guards = new ArrayList<>();
-        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, active "
+        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, estaActiva "
                 + "FROM guardia "
                 + "ORDER BY fechaGuardia DESC, idGuardia DESC";
 
@@ -52,7 +55,7 @@ public class GuardDAO {
             return guards;
         }
 
-        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, active "
+        String sqlQuery = "SELECT idGuardia, idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, estaActiva "
                 + "FROM guardia "
                 + "WHERE idHorario = ? "
                 + "ORDER BY fechaGuardia DESC";
@@ -88,11 +91,11 @@ public class GuardDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO guardia (idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, active) "
+        String sqlQuery = "INSERT INTO guardia (idHorario, fechaGuardia, horaEntrada, horaSalida, descripcion, estaActiva) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
-                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery, Statement.RETURN_GENERATED_KEYS)) {
 
             if (guard.getScheduleId() > INVALID_ID) {
                 preparedStatement.setInt(1, guard.getScheduleId());
@@ -108,6 +111,11 @@ public class GuardDAO {
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
+                try (ResultSet generatedKeys = preparedStatement.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        guard.setGuardId(generatedKeys.getInt(1));
+                    }
+                }
                 methodResult.setError(false);
                 methodResult.setMensaje("La guardia se registró correctamente.");
             } else {
@@ -146,7 +154,7 @@ public class GuardDAO {
                 + "horaEntrada = ?, "
                 + "horaSalida = ?, "
                 + "descripcion = ?, "
-                + "active = ? "
+                + "estaActiva = ? "
                 + "WHERE idGuardia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -189,7 +197,7 @@ public class GuardDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE guardia SET active = ? WHERE idGuardia = ?";
+        String sqlQuery = "UPDATE guardia SET estaActiva = ? WHERE idGuardia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -235,7 +243,7 @@ public class GuardDAO {
         }
 
         guard.setDescription(resultSet.getString("descripcion"));
-        guard.setActive(resultSet.getBoolean("active"));
+        guard.setActive(resultSet.getBoolean("estaActiva"));
         return guard;
     }
 }

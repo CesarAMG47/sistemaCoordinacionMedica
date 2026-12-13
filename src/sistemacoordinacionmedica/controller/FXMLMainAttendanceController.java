@@ -37,17 +37,21 @@ public class FXMLMainAttendanceController implements Initializable {
     private Button btnInsertAttendance;
     @FXML
     private Button btnInsertScheduleIncident;
+
     private int studentUserId;
+
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-    }    
+    }
+
     public void setStudentUserId(int studentUserId) {
         this.studentUserId = studentUserId;
     }
+
     @FXML
     private void handleGoToBack(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -78,12 +82,15 @@ public class FXMLMainAttendanceController implements Initializable {
             Parent vista = loader.load();
 
             FXMLInsertAttendanceController controller = loader.getController();
-            controller.setStudentUserId(this.studentUserId);
+            if (controller != null) {
+                controller.setStudentId(this.studentUserId);
+            }
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.setTitle("Registrar asistencia");
             secondaryStage.showAndWait();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
@@ -102,16 +109,19 @@ public class FXMLMainAttendanceController implements Initializable {
             Parent vista = loader.load();
 
             FXMLInsertScheduleIncidentController controller = loader.getController();
-            controller.setStudentUserId(this.studentUserId);
+            if (controller != null) {
+                controller.setStudentUserId(this.studentUserId);
+            }
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.setTitle("Generar incidencia de horario");
             secondaryStage.showAndWait();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
         }
     }
-    
+
 }

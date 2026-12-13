@@ -23,6 +23,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -63,6 +64,17 @@ public class FXMLMainDocumentTypeController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         if (colName != null) {
             colName.setCellValueFactory(new PropertyValueFactory<>("documentTypeName"));
+            colName.setCellFactory(column -> new TableCell<DocumentType, String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                    } else {
+                        setText(item.trim());
+                    }
+                }
+            });
         }
         cargarTabla();
     }
@@ -70,28 +82,36 @@ public class FXMLMainDocumentTypeController implements Initializable {
     private void cargarTabla() {
         try {
             DocumentTypeDAO documentTypeDAO = new DocumentTypeDAO();
-            List<DocumentType> todos = documentTypeDAO.listAllDocumentTypes();
-            List<DocumentType> activos = new ArrayList<>();
-            for (DocumentType item : todos) {
-                if (item != null && item.isActive()) {
-                    activos.add(item);
+            List<DocumentType> activos = documentTypeDAO.listActiveDocumentTypes();
+            List<DocumentType> filtrados = new ArrayList<>();
+            for (DocumentType item : activos) {
+                if (item != null
+                        && item.getDocumentTypeName() != null
+                        && !item.getDocumentTypeName().trim().isEmpty()) {
+                    filtrados.add(item);
                 }
             }
-            documentTypesList.setAll(activos);
+            documentTypesList.setAll(filtrados);
             if (tvDocumentTypes != null) {
                 tvDocumentTypes.setItems(documentTypesList);
+                tvDocumentTypes.refresh();
             }
         } catch (RuntimeException ex) {
             ex.printStackTrace();
+            Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+            errorAlert.setTitle("Error al cargar");
+            errorAlert.setHeaderText(null);
+            errorAlert.setContentText("No se pudieron cargar los tipos de documento: " + ex.getMessage());
+            errorAlert.showAndWait();
         }
     }
 
     @FXML
     private void handleGoToBack(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmación");
+        alert.setTitle("Confirmacion");
         alert.setHeaderText(null);
-        alert.setContentText("¿Deseas continuar con esta acción?");
+        alert.setContentText("Deseas continuar con esta accion?");
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
@@ -111,13 +131,18 @@ public class FXMLMainDocumentTypeController implements Initializable {
         }
         DocumentType seleccionado = tvDocumentTypes.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
+            Alert aviso = new Alert(Alert.AlertType.CONFIRMATION);
+            aviso.setTitle("Seleccion requerida");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Debes seleccionar un tipo de documento de la tabla para eliminarlo. Deseas continuar?");
+            aviso.showAndWait();
             return;
         }
 
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmación");
+        alert.setTitle("Confirmacion");
         alert.setHeaderText(null);
-        alert.setContentText("¿Deseas continuar con esta acción?");
+        alert.setContentText("Deseas continuar con esta accion?");
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
@@ -135,6 +160,19 @@ public class FXMLMainDocumentTypeController implements Initializable {
 
     @FXML
     private void handleGoToEditDocumentType(ActionEvent event) {
+        if (tvDocumentTypes == null) {
+            return;
+        }
+        DocumentType seleccionado = tvDocumentTypes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert aviso = new Alert(Alert.AlertType.CONFIRMATION);
+            aviso.setTitle("Seleccion requerida");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Debes seleccionar un tipo de documento de la tabla para editarlo. Deseas continuar?");
+            aviso.showAndWait();
+            return;
+        }
+
         try {
             URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLEditDocumentType.fxml");
             if (fxmlUrl == null) {
@@ -145,9 +183,7 @@ public class FXMLMainDocumentTypeController implements Initializable {
             Parent vista = loader.load();
 
             FXMLEditDocumentTypeController controller = loader.getController();
-            if (tvDocumentTypes != null && tvDocumentTypes.getSelectionModel().getSelectedItem() != null) {
-                controller.setDocumentType(tvDocumentTypes.getSelectionModel().getSelectedItem());
-            }
+            controller.setDocumentType(seleccionado);
 
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();

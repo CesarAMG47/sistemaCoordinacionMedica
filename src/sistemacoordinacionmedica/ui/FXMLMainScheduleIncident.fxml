@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainScheduleIncidentStudentController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainScheduleIncidentStudentController">
    <children>
       <Pane prefHeight="39.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
@@ -18,7 +18,7 @@
       <Pane layoutY="39.0" prefHeight="361.0" prefWidth="600.0">
          <children>
             <Label layoutX="244.0" layoutY="14.0" text="Incidencia de horario" />
-            <TableView layoutX="14.0" layoutY="81.0" prefHeight="252.0" prefWidth="571.0">
+            <TableView fx:id="tvScheduleIncidents" layoutX="14.0" layoutY="81.0" prefHeight="252.0" prefWidth="571.0">
               <columns>
                 <TableColumn fx:id="colSubject" prefWidth="105.33331298828125" text="asunto" />
                 <TableColumn fx:id="colBody" prefWidth="254.66665649414062" text="cuerpo" />

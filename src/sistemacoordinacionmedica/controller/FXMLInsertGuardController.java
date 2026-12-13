@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+
 package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
@@ -14,6 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -32,41 +30,44 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.dao.GuardDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLInsertGuardController implements Initializable {
 
     private static final int MAX_DESCRIPTION_LENGTH = 200;
 
     @FXML
     private Button btnGoBack;
+
     @FXML
     private Label lblUser;
+
     @FXML
     private Button btnInsertAndAssignToStudent;
+
     @FXML
     private Button btnInsert;
+
     @FXML
     private Button btnCancel;
+
     @FXML
     private TextArea taDescription;
+
     @FXML
     private ComboBox<String> cbxOutputTime;
+
     @FXML
     private ComboBox<String> cbxInputTime;
+
     @FXML
     private DatePicker dpDate;
 
-    /**
-     * Initializes the controller class.
-     */
+    private Guard insertedGuard;
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         if (dpDate != null) {
@@ -132,7 +133,7 @@ public class FXMLInsertGuardController implements Initializable {
 
     @FXML
     private void handleInsertAndAssignToStudent(ActionEvent event) {
-        if (insert(event) == true) {
+        if (insert(event) == true && this.insertedGuard != null) {
             try {
                 URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLAssingGuardToStudent.fxml");
                 if (fxmlUrl == null) {
@@ -143,13 +144,19 @@ public class FXMLInsertGuardController implements Initializable {
                 Parent vista = loader.load();
 
                 FXMLAssingGuardToStudentController controller = loader.getController();
+                if (controller != null) {
+                    controller.setGuard(this.insertedGuard);
+                }
 
                 Scene escena = new Scene(vista);
                 Stage secondaryStage = new Stage();
                 secondaryStage.setScene(escena);
                 secondaryStage.initModality(Modality.APPLICATION_MODAL);
-                secondaryStage.setTitle("Gestion de Documentos");
+                secondaryStage.setTitle("Asignar guardia a estudiante");
                 secondaryStage.showAndWait();
+
+                Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                currentStage.close();
             } catch (IOException | IllegalStateException ex) {
                 ex.printStackTrace();
             }
@@ -178,6 +185,7 @@ public class FXMLInsertGuardController implements Initializable {
             GuardDAO guardDAO = new GuardDAO();
             MethodResult result = guardDAO.insertGuard(guard);
             if (result != null && !result.isError()) {
+                this.insertedGuard = guard;
                 return true;
             }
             String mensajeError = (result != null && result.getMensaje() != null)

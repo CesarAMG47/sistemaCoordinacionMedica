@@ -54,44 +54,267 @@ public class FXMLInsertAttendanceController implements Initializable {
     @FXML
     private Label lblIsLateEntry;
     @FXML
-    private ComboBox<?> cbxInputTime;
+    private ComboBox<String> cbxInputTime;
     @FXML
-    private ComboBox<?> cbxOutputTime;
+    private ComboBox<String> cbxOutputTime;
     @FXML
     private Label lblDate;
-    private int studentUserId;
-    private LocalDate currentDate;
+
+    private int studentId;
+    private LocalDate attendanceDate;
+
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        this.currentDate = LocalDate.now();
+        this.attendanceDate = LocalDate.now();
         if (lblDate != null) {
-            lblDate.setText(this.currentDate.toString());
+            lblDate.setText(this.attendanceDate.toString());
         }
-        cargarCbxInputTime();
-        cargarCbxOutputTime();
+        cargarHoras();
+        configurarDeteccionExtemporanea();
+        actualizarEstadoExtemporanea();
     }
+
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
+    }
+
     public void setStudentUserId(int studentUserId) {
-        this.studentUserId = studentUserId;
+        setStudentId(studentUserId);
     }
-    private void cargarCbxInputTime() {
-        ObservableList opciones = FXCollections.observableArrayList(
-            "7:00", "8:00", "9:00", "10:00", "11:00", "12:00", "13:00",
-            "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"
-        );
-        cbxInputTime.setItems(opciones);
+
+    public void setAttendanceDate(LocalDate attendanceDate) {
+        if (attendanceDate != null) {
+            this.attendanceDate = attendanceDate;
+            if (lblDate != null) {
+                lblDate.setText(this.attendanceDate.toString());
+            }
+        }
+    }
+
+    private void cargarHoras() {
+        ObservableList<String> horas = FXCollections.observableArrayList();
+        for (int hora = 7; hora <= 21; hora++) {
+            horas.add(String.format("%02d:00", hora));
+        }
+
+        if (cbxInputTime != null) {
+            cbxInputTime.setItems(horas);
+        }
+        if (cbxOutputTime != null) {
+            cbxOutputTime.setItems(FXCollections.observableArrayList(horas));
+        }
+    }
+
+    private void configurarDeteccionExtemporanea() {
+        if (cbxInputTime != null) {
+            cbxInputTime.valueProperty().addListener((obs, oldVal, newVal) -> actualizarEstadoExtemporanea());
+            cbxInputTime.getEditor().textProperty().addListener((obs, oldVal, newVal) -> actualizarEstadoExtemporanea());
+        }
+    }
+
+    private LocalTime parsearHoraCombo(ComboBox<String> comboBox) {
+        if (comboBox == null) {
+            return null;
+        }
+        String valor = comboBox.getValue();
+        if ((valor == null || valor.trim().isEmpty()) && comboBox.isEditable()) {
+            valor = comboBox.getEditor().getText();
+        }
+        if (valor == null || valor.trim().isEmpty()) {
+            return null;
+        }
+        String texto = valor.trim();
+        if (texto.length() == 4 && texto.charAt(1) == ':') {
+            texto = "0" + texto;
+        }
+        try {
+            return LocalTime.parse(texto);
+        } catch (DateTimeParseException ex) {
+            return null;
+        }
+    }
+
+    private boolean esEntradaExtemporanea() {
+        return false;
+    }
+
+    private void actualizarEstadoExtemporanea() {
+        if (lblIsLateEntry != null) {
+            lblIsLateEntry.setText("No");
+        }
+    }
+
+    @FXML
+    private void handleGoToBack(ActionEvent event) {
+        cerrar(event);
+    }
+
+    @FXML
+    private void handleCancel(ActionEvent event) {
+        cerrar(event);
+    }
+
+    @FXML
+    private void handleInsert(ActionEvent event) {
+        if (insert(event)) {
+            cerrar(event);
+        }
+    }
+    private int lastInsertedAttendanceId;
+
+    public int getLastInsertedAttendanceId() {
+        return lastInsertedAttendanceId;
     }
     
-    private void cargarCbxOutputTime() {
-        ObservableList opciones = FXCollections.observableArrayList(
-            "7:00", "8:00", "9:00", "10:00", "11:00", "12:00", "13:00",
-            "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"
-        );
-        cbxOutputTime.setItems(opciones);
+    @FXML
+    private void handleInsertAndInsertScheduleIncident(ActionEvent event) {
+       if (!insert(event)) {
+            return;
+        }
+
+        try {
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLInsertScheduleIncident.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("No se encontró FXMLInsertScheduleIncident.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent vista = loader.load();
+
+            FXMLInsertScheduleIncidentController controller = loader.getController();
+            if (controller != null) {
+                controller.initIncidentData(this.studentId, this.lastInsertedAttendanceId);
+            }
+
+            Scene escena = new Scene(vista);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(escena);
+            secondaryStage.initModality(Modality.APPLICATION_MODAL);
+            secondaryStage.setTitle("Generar incidencia de horario");
+            secondaryStage.showAndWait();
+
+            cerrar(event);
+        } catch (IOException | IllegalStateException ex) {
+            ex.printStackTrace();
+            mostrarAlertaFaltantes(Collections.singletonList("No fue posible abrir la ventana de incidencia: " + ex.getMessage()));
+        }
     }
-    
+    private boolean insert(ActionEvent event) {
+        if (!validacion()) {
+            return false;
+        }
+
+        LocalDate fechaRegistro = this.attendanceDate != null ? this.attendanceDate : LocalDate.now();
+        LocalTime horaEntrada = parsearHoraCombo(cbxInputTime);
+        LocalTime horaSalida = parsearHoraCombo(cbxOutputTime);
+        boolean extemporanea = esEntradaExtemporanea();
+
+        Attendance attendance = new Attendance();
+        attendance.setStudentId(this.studentId);
+        attendance.setDate(fechaRegistro);
+        attendance.setEntryTime(horaEntrada);
+        attendance.setExitTime(horaSalida);
+        attendance.setIsLateEntry(extemporanea);
+        attendance.setActive(true);
+
+        try {
+            AttendanceDAO attendanceDAO = new AttendanceDAO();
+            MethodResult result = attendanceDAO.insertAttendance(attendance);
+            if (result != null && !result.isError()) {
+                this.lastInsertedAttendanceId = attendance.getAttendanceId();
+                return true;
+            }
+            String mensajeError = (result != null && result.getMensaje() != null)
+                    ? result.getMensaje()
+                    : "No fue posible registrar la asistencia.";
+            mostrarAlertaFaltantes(Collections.singletonList(mensajeError));
+            return false;
+        } catch (RuntimeException ex) {
+            ex.printStackTrace();
+            String detalleSql = (ex.getCause() != null && ex.getCause().getMessage() != null)
+                    ? ex.getCause().getMessage()
+                    : ex.getMessage();
+            mostrarAlertaFaltantes(
+                    Collections.singletonList("Error al registrar asistencia: " + detalleSql)
+            );
+            return false;
+        }
+    }
+    private boolean validacion() {
+        List<String> faltantes = new ArrayList<>();
+
+        if (this.studentId <= 0) {
+            faltantes.add("Identificador de estudiante (studentId) faltante o no válido.");
+        }
+        LocalDate fechaValidar = this.attendanceDate != null ? this.attendanceDate : LocalDate.now();
+        if (fechaValidar == null) {
+            faltantes.add("Fecha de asistencia faltante.");
+        }
+        LocalTime entrada = parsearHoraCombo(cbxInputTime);
+        LocalTime salida = parsearHoraCombo(cbxOutputTime);
+        if (entrada == null) {
+            faltantes.add("Hora de inicio (cbxInputTime) faltante o con formato inválido.");
+        }
+        if (salida == null) {
+            faltantes.add("Hora final (cbxOutputTime) faltante o con formato inválido.");
+        }
+        if (entrada != null && salida != null && !salida.isAfter(entrada)) {
+            faltantes.add("La hora final debe ser posterior a la hora de inicio.");
+        }
+        if (this.studentId > 0 && fechaValidar != null && entrada != null && salida != null && salida.isAfter(entrada)) {
+            try {
+                AttendanceDAO attendanceDAO = new AttendanceDAO();
+                List<Attendance> asistenciasAlumno = attendanceDAO.selectAttendancesByStudent(this.studentId);
+                boolean hayConflictoHorario = false;
+                if (asistenciasAlumno != null) {
+                    for (Attendance registro : asistenciasAlumno) {
+                        if (registro != null
+                                && registro.isActive()
+                                && registro.getDate() != null
+                                && registro.getDate().equals(fechaValidar)
+                                && registro.getEntryTime() != null
+                                && registro.getExitTime() != null) {
+                            boolean seTraslapa = entrada.isBefore(registro.getExitTime())
+                                    && salida.isAfter(registro.getEntryTime());
+                            if (seTraslapa) {
+                                hayConflictoHorario = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (hayConflictoHorario) {
+                    faltantes.add("Ya existe una asistencia activa para el alumno en esa fecha que coincide o se traslapa con el horario indicado.");
+                }
+            } catch (RuntimeException ex) {
+                faltantes.add("No fue posible verificar horarios existentes: " + ex.getMessage());
+            }
+        }
+
+        if (!faltantes.isEmpty()) {
+            mostrarAlertaFaltantes(faltantes);
+            return false;
+        }
+
+        return true;
+    }
+
+    private void mostrarAlertaFaltantes(List<String> faltantes) {
+        StringBuilder detalle = new StringBuilder("Revisa los siguientes datos antes de continuar:\n\n");
+        for (String item : faltantes) {
+            detalle.append("- ").append(item).append("\n");
+        }
+
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Validación incompleta");
+        alert.setHeaderText(null);
+        alert.setContentText(detalle.toString());
+        alert.showAndWait();
+    }
+
     private void cerrar(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmación");
@@ -107,185 +330,5 @@ public class FXMLInsertAttendanceController implements Initializable {
                 ex.printStackTrace();
             }
         }
-    }
-    
-    @FXML
-    private void handleGoToBack(ActionEvent event) {
-        cerrar(event);
-    }
-    @FXML
-    private void hadleCancel(ActionEvent event) {
-        cerrar(event);
-    }
-
-    /*private boolean validarHoraEntrada(String horaEntrada){
-        //nulo        
-        //vacio       
-        //longitud    
-        //duplicados
-        //logica
-        //formato
-        //requisitos 
-    }*/ 
-    @FXML
-    private void hadleInsertAndInsertScheduleIncident(ActionEvent event) {
-        if (insert(event) == true) {
-            try {
-                URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLInsertScheduleIncident.fxml");
-                if (fxmlUrl == null) {
-                    throw new IllegalStateException("No se encontro FXMLInsertScheduleIncident.fxml");
-                }
-
-                FXMLLoader loader = new FXMLLoader(fxmlUrl);
-                Parent vista = loader.load();
-
-                FXMLInsertScheduleIncidentController controller = loader.getController();
-                controller.setStudentUserId(this.studentUserId);
-                
-                Scene escena = new Scene(vista);
-                Stage secondaryStage = new Stage();
-                secondaryStage.setScene(escena);
-                secondaryStage.initModality(Modality.APPLICATION_MODAL);
-                secondaryStage.setTitle("Registrar incidencia de horario");
-                secondaryStage.showAndWait();
-            } catch (IOException | IllegalStateException ex) {
-                ex.printStackTrace();
-            }
-        }
-    }
-
-    @FXML
-    private void hadleInsert(ActionEvent event) {
-        if (insert(event) == true) {
-            cerrar(event);
-        }
-    }
-    private boolean insert(ActionEvent event) {
-        if (validacion() == false) {
-            return false;
-        }
-        Object currentDate = null;
-
-        LocalDate fechaRegistro = LocalDate.now();
-        LocalTime horaEntrada = parsearHora(cbxInputTime.getValue());
-        LocalTime horaSalida = parsearHora(cbxOutputTime.getValue());
-        boolean esExtemporanea = false;
-        boolean activa = true;
-
-        Attendance attendance = new Attendance();
-        attendance.setStudentId(this.studentUserId);
-        attendance.setDate(fechaRegistro);
-        attendance.setEntryTime(horaEntrada);
-        attendance.setExitTime(horaSalida);
-        attendance.setIsLateEntry(esExtemporanea);
-        attendance.setActive(activa);
-
-try {
-            AttendanceDAO attendanceDAO = new AttendanceDAO();
-            MethodResult result = attendanceDAO.insertAttendance(attendance);
-            if (result != null && !result.isError()) {
-                return true;
-            }
-            String mensajeError = (result != null && result.getMensaje() != null)
-                    ? result.getMensaje()
-                    : "No fue posible guardar la asistencia.";
-            mostrarConfirmacionFaltantes(Collections.singletonList(mensajeError));
-            return false;
-        } catch (RuntimeException ex) {
-            mostrarConfirmacionFaltantes(
-                    Collections.singletonList("Error al guardar asistencia: " + ex.getMessage())
-            );
-            return false;
-        }
-    }
-    private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
-
-        if (validarIdEstudiante() == false) {
-            faltantes.add("Identificador de estudiante (idEstudiante) no válido.");
-        }
-        if (validarFecha() == false) {
-            faltantes.add("Fecha de asistencia (fecha) faltante o inválida.");
-        }
-        if (validarHoraEntrada() == false) {
-            faltantes.add("Hora de entrada (horaEntrada) faltante o con formato inválido.");
-        }
-        if (validarHoraSalida() == false) {
-            faltantes.add("Hora de salida (horaSalida) faltante o con formato inválido.");
-        }
-        if (validarHoraEntrada() == true && validarHoraSalida() == true && validarOrdenHoras() == false) {
-            faltantes.add("La hora de entrada debe ser anterior a la hora de salida.");
-        }
-
-        if (!faltantes.isEmpty()) {
-            mostrarConfirmacionFaltantes(faltantes);
-            return false;
-        }
-        return true;
-    }
-
-    private boolean validarIdEstudiante() {
-        return this.studentUserId > 0;
-    }
-
-    private boolean validarFecha() {
-        LocalDate fechaActual = LocalDate.now();
-        if (this.currentDate == null) {
-            this.currentDate = fechaActual;
-        }
-        return this.currentDate != null && fechaActual != null;
-    }
-    
-    private boolean validarHoraEntrada() {
-        return parsearHora(cbxInputTime.getValue()) != null;
-    }
-
-    private boolean validarHoraSalida() {
-        return parsearHora(cbxOutputTime.getValue()) != null;
-    }
-
-    private boolean validarOrdenHoras() {
-        LocalTime entrada = parsearHora(cbxInputTime.getValue());
-        LocalTime salida = parsearHora(cbxOutputTime.getValue());
-        if (entrada == null || salida == null) {
-            return false;
-        }
-        return entrada.isBefore(salida);
-    }
-  
-    private LocalTime parsearHora(Object valor) {
-        if (valor == null) {
-            return null;
-        }
-
-        String textoHora = valor.toString().trim();
-        if (textoHora.isEmpty() || textoHora.length() < 4 || textoHora.length() > 5) {
-            return null;
-        }
-
-        if (!textoHora.matches("^(?:[01]?\\d|2[0-3]):[0-5]\\d$")) {
-            return null;
-        }
-
-        try {
-            String horaNormalizada = textoHora.length() == 4 ? "0" + textoHora : textoHora;
-            return LocalTime.parse(horaNormalizada);
-        } catch (DateTimeParseException ex) {
-            return null;
-        }
-    }
-
-    private void mostrarConfirmacionFaltantes(List<String> faltantes) {
-        StringBuilder detalle = new StringBuilder("Faltaron o no pasaron las siguientes validaciones:\n\n");
-        for (String item : faltantes) {
-            detalle.append("- ").append(item).append("\n");
-        }
-        detalle.append("\n¿Deseas continuar revisando el formulario?");
-
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Validación incompleta");
-        alert.setHeaderText("Revisa los datos de asistencia");
-        alert.setContentText(detalle.toString());
-        alert.showAndWait();
     }
 }

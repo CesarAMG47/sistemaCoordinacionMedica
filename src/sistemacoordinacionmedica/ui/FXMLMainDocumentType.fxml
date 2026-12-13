@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainDocumentTypeController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainDocumentTypeController">
    <children>
       <Pane prefHeight="51.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
@@ -21,7 +21,7 @@
             <Button fx:id="btnDelete" layoutX="81.0" layoutY="289.0" mnemonicParsing="false" onAction="#handleDeleteDocumentType" text="Eliminar" />
             <Button fx:id="btnEdit" layoutX="87.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleGoToEditDocumentType" text="Editar" />
             <Button fx:id="btnInsert" layoutX="81.0" layoutY="150.0" mnemonicParsing="false" onAction="#handleGoToInsertDocumentType" text="Ingresar" />
-            <TableView layoutX="282.0" layoutY="89.0" prefHeight="235.0" prefWidth="291.0">
+            <TableView fx:id="tvDocumentTypes" layoutX="282.0" layoutY="89.0" prefHeight="235.0" prefWidth="291.0">
               <columns>
                 <TableColumn fx:id="colName" prefWidth="286.00006103515625" text="Nombre" />
               </columns>

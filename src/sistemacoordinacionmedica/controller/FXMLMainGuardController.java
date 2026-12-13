@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+
 package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
@@ -12,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -30,45 +28,48 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.dao.GuardDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLMainGuardController implements Initializable {
 
     @FXML
     private Button btnGoBack;
+
     @FXML
     private Label lblUser;
+
     @FXML
     private Button btnDelete;
+
     @FXML
     private Button btnEdit;
+
     @FXML
     private Button btnInsert;
+
     @FXML
     private TableView<Guard> tvGuards;
+
     @FXML
     private TableColumn<Guard, LocalDate> colGuardDate;
+
     @FXML
     private TableColumn<Guard, LocalTime> colInputTime;
+
     @FXML
     private TableColumn<Guard, LocalTime> colOutputTime;
+
     @FXML
     private TableColumn<Guard, String> colDescription;
+
     @FXML
     private Button btnAssign;
 
     private final ObservableList<Guard> guardsList = FXCollections.observableArrayList();
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         if (colGuardDate != null) {
@@ -105,6 +106,14 @@ public class FXMLMainGuardController implements Initializable {
         }
     }
 
+    private void mostrarAlertaSeleccion(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Selección requerida");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
     @FXML
     private void handleGoToBack(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -130,6 +139,7 @@ public class FXMLMainGuardController implements Initializable {
         }
         Guard seleccionada = tvGuards.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
+            mostrarAlertaSeleccion("Selecciona una guardia para eliminar.");
             return;
         }
 
@@ -154,6 +164,12 @@ public class FXMLMainGuardController implements Initializable {
 
     @FXML
     private void handleGoToEditGuard(ActionEvent event) {
+        Guard seleccionada = tvGuards != null ? tvGuards.getSelectionModel().getSelectedItem() : null;
+        if (seleccionada == null) {
+            mostrarAlertaSeleccion("Selecciona una guardia para editar.");
+            return;
+        }
+
         try {
             URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLEditGuard.fxml");
             if (fxmlUrl == null) {
@@ -164,12 +180,15 @@ public class FXMLMainGuardController implements Initializable {
             Parent vista = loader.load();
 
             FXMLEditGuardController controller = loader.getController();
+            if (controller != null) {
+                controller.setGuard(seleccionada);
+            }
 
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Editar guardia");
             secondaryStage.showAndWait();
             cargarTabla();
         } catch (IOException | IllegalStateException ex) {
@@ -194,7 +213,7 @@ public class FXMLMainGuardController implements Initializable {
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Registrar guardia");
             secondaryStage.showAndWait();
             cargarTabla();
         } catch (IOException | IllegalStateException ex) {
@@ -204,27 +223,35 @@ public class FXMLMainGuardController implements Initializable {
 
     @FXML
     private void handleGoToAssignGuardToStudent(ActionEvent event) {
+        Guard seleccionada = tvGuards != null ? tvGuards.getSelectionModel().getSelectedItem() : null;
+        if (seleccionada == null) {
+            mostrarAlertaSeleccion("Selecciona una guardia para asignar a un estudiante.");
+            return;
+        }
+
         try {
             URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLAssingGuardToStudent.fxml");
             if (fxmlUrl == null) {
-                throw new IllegalStateException("No se encontro FXMLAssingGuardToStudent.fxml");
+                throw new IllegalStateException("No se encontro FXMLAssignGuardToStudent.fxml");
             }
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent vista = loader.load();
 
             FXMLAssingGuardToStudentController controller = loader.getController();
+            if (controller != null) {
+                controller.setGuard(seleccionada);
+            }
 
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Asignar guardia a estudiante");
             secondaryStage.showAndWait();
             cargarTabla();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
         }
     }
-
 }

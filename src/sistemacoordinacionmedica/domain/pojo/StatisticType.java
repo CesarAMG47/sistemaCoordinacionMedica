@@ -45,7 +45,5 @@ public class StatisticType {
 
     public void setActive(boolean active) {
         this.active = active;
-    }
-
-    
+    }    
 }   

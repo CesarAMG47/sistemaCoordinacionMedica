@@ -144,6 +144,11 @@ public class FXMLInsertScheduleIncidentController implements Initializable {
             return;
         }
 
+        if (this.studentUserId <= 0) {
+            Utils.showSimpleAlert("Validación", "No se recibió un identificador válido de estudiante.", Alert.AlertType.WARNING);
+            return;
+        }
+
         ScheduleIncident incident = new ScheduleIncident();
         incident.setStudentId(this.studentUserId);
         incident.setAttendanceId(this.attendanceId);
@@ -164,7 +169,11 @@ public class FXMLInsertScheduleIncidentController implements Initializable {
                 Utils.showSimpleAlert("Aviso", result.getMensaje(), Alert.AlertType.WARNING);
             }
         } catch (RuntimeException ex) {
-            Utils.showSimpleAlert("Error", ex.getMessage(), Alert.AlertType.ERROR);
+            ex.printStackTrace();
+            String detalleSql = (ex.getCause() != null && ex.getCause().getMessage() != null)
+                    ? ex.getCause().getMessage()
+                    : ex.getMessage();
+            Utils.showSimpleAlert("Error", detalleSql, Alert.AlertType.ERROR);
         }
     }
 

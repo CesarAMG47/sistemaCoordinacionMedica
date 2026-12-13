@@ -13,21 +13,39 @@ import java.util.List;
 import sistemacoordinacionmedica.domain.pojo.DocumentType;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.ConnectionToDB;
+
 /**
  *
  * @author estud
- */
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 public class DocumentTypeDAO {
 
     private static final int INVALID_ID = 0;
 
+public List<DocumentType> listActiveDocumentTypes() throws RuntimeException {
+        List<DocumentType> documentTypes = new ArrayList<>();
+        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio, estaActivo "
+                + "FROM tipooficio "
+                + "WHERE estaActivo = 1 "
+                + "ORDER BY idTipoOficio ASC";
+
+        try (Connection dbConnection = ConnectionToDB.establishConnection();
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery);
+                ResultSet resultSet = preparedStatement.executeQuery()) {
+
+            while (resultSet.next()) {
+                documentTypes.add(mapResultSetToDocumentType(resultSet));
+            }
+
+            return documentTypes;
+        } catch (SQLException ex) {
+            throw new RuntimeException("Ocurrió un error al consultar los tipos de oficio activos.", ex);
+        }
+    }
+
     public List<DocumentType> listAllDocumentTypes() throws RuntimeException {
         List<DocumentType> documentTypes = new ArrayList<>();
-        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio, active "
+        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio, estaActivo "
                 + "FROM tipooficio "
                 + "ORDER BY idTipoOficio ASC";
 
@@ -50,7 +68,7 @@ public class DocumentTypeDAO {
             return null;
         }
 
-        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio, active "
+        String sqlQuery = "SELECT idTipoOficio, nombreTipoOficio, estaActivo "
                 + "FROM tipooficio "
                 + "WHERE idTipoOficio = ?";
 
@@ -82,7 +100,7 @@ public class DocumentTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO tipooficio (nombreTipoOficio, active) VALUES (?, ?)";
+        String sqlQuery = "INSERT INTO tipooficio (nombreTipoOficio, estaActivo) VALUES (?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -121,7 +139,7 @@ public class DocumentTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE tipooficio SET nombreTipoOficio = ?, active = ? WHERE idTipoOficio = ?";
+        String sqlQuery = "UPDATE tipooficio SET nombreTipoOficio = ?, estaActivo = ? WHERE idTipoOficio = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -154,7 +172,7 @@ public class DocumentTypeDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE tipooficio SET active = ? WHERE idTipoOficio = ?";
+        String sqlQuery = "UPDATE tipooficio SET estaActivo = ? WHERE idTipoOficio = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -181,7 +199,7 @@ public class DocumentTypeDAO {
         DocumentType documentType = new DocumentType();
         documentType.setDocumentTypeId(resultSet.getInt("idTipoOficio"));
         documentType.setDocumentTypeName(resultSet.getString("nombreTipoOficio"));
-        documentType.setActive(resultSet.getBoolean("active"));
+        documentType.setActive(resultSet.getBoolean("estaActivo"));
         return documentType;
     }
 }

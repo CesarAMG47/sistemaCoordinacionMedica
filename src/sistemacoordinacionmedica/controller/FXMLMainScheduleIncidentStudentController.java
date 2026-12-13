@@ -106,6 +106,7 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
             scheduleIncidentsList.setAll(activos);
             if (tvScheduleIncidents != null) {
                 tvScheduleIncidents.setItems(scheduleIncidentsList);
+                tvScheduleIncidents.refresh();
             }
         } catch (RuntimeException ex) {
             ex.printStackTrace();
@@ -132,6 +133,19 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
 
     @FXML
     private void handleGoToEditScheduleIncident(ActionEvent event) {
+        if (tvScheduleIncidents == null) {
+            return;
+        }
+        ScheduleIncident seleccionado = tvScheduleIncidents.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING);
+            aviso.setTitle("Selección requerida");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Debes seleccionar una incidencia de horario de la tabla para editarla.");
+            aviso.showAndWait();
+            return;
+        }
+
         try {
             URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLEditScheduleIncident.fxml");
             if (fxmlUrl == null) {
@@ -142,16 +156,16 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
             Parent vista = loader.load();
 
             FXMLEditScheduleIncidentController controller = loader.getController();
-            controller.setStudentUserId(this.studentUserId);
-            if (tvScheduleIncidents != null && tvScheduleIncidents.getSelectionModel().getSelectedItem() != null) {
-                controller.setScheduleIncident(tvScheduleIncidents.getSelectionModel().getSelectedItem());
+            if (controller != null) {
+                controller.setStudentUserId(this.studentUserId);
+                controller.setScheduleIncident(seleccionado);
             }
 
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.setTitle("Editar incidencia de horario");
             secondaryStage.showAndWait();
             cargarTabla();
         } catch (IOException | IllegalStateException ex) {
@@ -171,13 +185,15 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
             Parent vista = loader.load();
 
             FXMLInsertScheduleIncidentController controller = loader.getController();
-            controller.setStudentUserId(this.studentUserId);
+            if (controller != null) {
+                controller.setStudentUserId(this.studentUserId);
+            }
 
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.setTitle("Registrar incidencia de horario");
             secondaryStage.showAndWait();
             cargarTabla();
         } catch (IOException | IllegalStateException ex) {
@@ -192,6 +208,11 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
         }
         ScheduleIncident seleccionado = tvScheduleIncidents.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING);
+            aviso.setTitle("Selección requerida");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Debes seleccionar una incidencia de horario de la tabla para eliminarla.");
+            aviso.showAndWait();
             return;
         }
 

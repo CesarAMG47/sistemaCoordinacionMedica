@@ -80,9 +80,15 @@ public class FXMLMainStadisticTypeController implements Initializable {
             statisticTypesList.setAll(activos);
             if (tvStadisticTypes != null) {
                 tvStadisticTypes.setItems(statisticTypesList);
+                tvStadisticTypes.refresh();
             }
         } catch (RuntimeException ex) {
             ex.printStackTrace();
+            Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+            errorAlert.setTitle("Error al cargar");
+            errorAlert.setHeaderText(null);
+            errorAlert.setContentText("No se pudieron cargar los tipos de estadística: " + ex.getMessage());
+            errorAlert.showAndWait();
         }
     }
 
@@ -111,6 +117,11 @@ public class FXMLMainStadisticTypeController implements Initializable {
         }
         StatisticType seleccionado = tvStadisticTypes.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING);
+            aviso.setTitle("Selección requerida");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Debes seleccionar un tipo de estadística de la tabla para eliminarlo.");
+            aviso.showAndWait();
             return;
         }
 
@@ -135,6 +146,19 @@ public class FXMLMainStadisticTypeController implements Initializable {
 
     @FXML
     private void handleGoToEditStadisticType(ActionEvent event) {
+        if (tvStadisticTypes == null) {
+            return;
+        }
+        StatisticType seleccionado = tvStadisticTypes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING);
+            aviso.setTitle("Selección requerida");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Debes seleccionar un tipo de estadística de la tabla para editarlo.");
+            aviso.showAndWait();
+            return;
+        }
+
         try {
             URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLEditStadisticType.fxml");
             if (fxmlUrl == null) {
@@ -145,15 +169,15 @@ public class FXMLMainStadisticTypeController implements Initializable {
             Parent vista = loader.load();
 
             FXMLEditStadisticTypeController controller = loader.getController();
-            if (tvStadisticTypes != null && tvStadisticTypes.getSelectionModel().getSelectedItem() != null) {
-                controller.setStatisticType(tvStadisticTypes.getSelectionModel().getSelectedItem());
+            if (controller != null) {
+                controller.setStatisticType(seleccionado);
             }
 
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Gestion de Tipos de Estadistica");
             secondaryStage.showAndWait();
             cargarTabla();
         } catch (IOException | IllegalStateException ex) {
@@ -178,7 +202,7 @@ public class FXMLMainStadisticTypeController implements Initializable {
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Documentos");
+            secondaryStage.setTitle("Gestion de Tipos de Estadistica");
             secondaryStage.showAndWait();
             cargarTabla();
         } catch (IOException | IllegalStateException ex) {

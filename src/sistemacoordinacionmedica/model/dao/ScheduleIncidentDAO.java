@@ -27,7 +27,7 @@ public class ScheduleIncidentDAO {
 
     public List<ScheduleIncident> listAllScheduleIncidents() throws RuntimeException {
         List<ScheduleIncident> incidents = new ArrayList<>();
-        String sqlQuery = "SELECT idIncidencia, idEstudiante, asunto, cuerpo, tipoIncidencia, fechaRealizado, idOficio, active "
+        String sqlQuery = "SELECT idIncidencia, idEstudiante, idAsistencia, asunto, cuerpo, tipoIncidencia, fechaRealizado, estaActiva "
                 + "FROM incidenciahorario "
                 + "ORDER BY fechaRealizado DESC, idIncidencia DESC";
 
@@ -52,7 +52,7 @@ public class ScheduleIncidentDAO {
             return incidents;
         }
 
-        String sqlQuery = "SELECT idIncidencia, idEstudiante, asunto, cuerpo, tipoIncidencia, fechaRealizado, idOficio, active "
+        String sqlQuery = "SELECT idIncidencia, idEstudiante, idAsistencia, asunto, cuerpo, tipoIncidencia, fechaRealizado, estaActiva "
                 + "FROM incidenciahorario "
                 + "WHERE idEstudiante = ? "
                 + "ORDER BY fechaRealizado DESC";
@@ -97,22 +97,22 @@ public class ScheduleIncidentDAO {
                 : LocalDate.now();
 
         String sqlQuery = "INSERT INTO incidenciahorario "
-                + "(idEstudiante, asunto, cuerpo, tipoIncidencia, fechaRealizado, idOficio, active) "
+                + "(idEstudiante, idAsistencia, asunto, cuerpo, tipoIncidencia, fechaRealizado, estaActiva) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
             preparedStatement.setInt(1, incident.getStudentId());
-            preparedStatement.setString(2, incident.getSubject().trim());
-            preparedStatement.setString(3, incident.getBody().trim());
-            preparedStatement.setString(4, incident.getIncidentType().trim());
-            preparedStatement.setDate(5, Date.valueOf(dateDone));
             if (incident.getAttendanceId() > INVALID_ID) {
-                preparedStatement.setInt(6, incident.getAttendanceId());
+                preparedStatement.setInt(2, incident.getAttendanceId());
             } else {
-                preparedStatement.setNull(6, Types.INTEGER);
+                preparedStatement.setNull(2, Types.INTEGER);
             }
+            preparedStatement.setString(3, incident.getSubject().trim());
+            preparedStatement.setString(4, incident.getBody().trim());
+            preparedStatement.setString(5, incident.getIncidentType().trim());
+            preparedStatement.setDate(6, Date.valueOf(dateDone));
             preparedStatement.setBoolean(7, incident.isActive());
 
             int affectedRows = preparedStatement.executeUpdate();
@@ -156,23 +156,29 @@ public class ScheduleIncidentDAO {
 
         String sqlQuery = "UPDATE incidenciahorario SET "
                 + "idEstudiante = ?, "
+                + "idAsistencia = ?, "
                 + "asunto = ?, "
                 + "cuerpo = ?, "
                 + "tipoIncidencia = ?, "
                 + "fechaRealizado = ?, "
-                + "active = ? "
+                + "estaActiva = ? "
                 + "WHERE idIncidencia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
             preparedStatement.setInt(1, incident.getStudentId());
-            preparedStatement.setString(2, incident.getSubject().trim());
-            preparedStatement.setString(3, incident.getBody().trim());
-            preparedStatement.setString(4, incident.getIncidentType().trim());
-            preparedStatement.setDate(5, Date.valueOf(incident.getDateDone()));
-            preparedStatement.setBoolean(6, incident.isActive());
-            preparedStatement.setInt(7, incident.getIncidentId());
+            if (incident.getAttendanceId() > INVALID_ID) {
+                preparedStatement.setInt(2, incident.getAttendanceId());
+            } else {
+                preparedStatement.setNull(2, Types.INTEGER);
+            }
+            preparedStatement.setString(3, incident.getSubject().trim());
+            preparedStatement.setString(4, incident.getBody().trim());
+            preparedStatement.setString(5, incident.getIncidentType().trim());
+            preparedStatement.setDate(6, Date.valueOf(incident.getDateDone()));
+            preparedStatement.setBoolean(7, incident.isActive());
+            preparedStatement.setInt(8, incident.getIncidentId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -200,7 +206,7 @@ public class ScheduleIncidentDAO {
             return methodResult;
         }
 
-        String sqlQuery = "UPDATE incidenciahorario SET active = ? WHERE idIncidencia = ?";
+        String sqlQuery = "UPDATE incidenciahorario SET estaActiva = ? WHERE idIncidencia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
@@ -229,6 +235,7 @@ public class ScheduleIncidentDAO {
         ScheduleIncident incident = new ScheduleIncident();
         incident.setIncidentId(resultSet.getInt("idIncidencia"));
         incident.setStudentId(resultSet.getInt("idEstudiante"));
+        incident.setAttendanceId(resultSet.getInt("idAsistencia"));
         incident.setSubject(resultSet.getString("asunto"));
         incident.setBody(resultSet.getString("cuerpo"));
         incident.setIncidentType(resultSet.getString("tipoIncidencia"));
@@ -238,8 +245,7 @@ public class ScheduleIncidentDAO {
             incident.setDateDone(dateDoneSql.toLocalDate());
         }
 
-        incident.setAttendanceId(resultSet.getInt("idOficio"));
-        incident.setActive(resultSet.getBoolean("active"));
+        incident.setActive(resultSet.getBoolean("estaActiva"));
         return incident;
     }
 }

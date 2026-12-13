@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
@@ -14,6 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -27,6 +25,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
+
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StudentUser;
@@ -34,23 +33,22 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
 import sistemacoordinacionmedica.model.dao.GuardDAO;
 import sistemacoordinacionmedica.model.dao.StudentUserDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLAssingGuardToStudentController implements Initializable {
 
     private static final int STATUS_DISABLED = 3;
 
     @FXML
     private Button btnGoBack;
+
     @FXML
     private Label lblUser;
+
     @FXML
     private Button btnCancel;
+
     @FXML
     private Button btnAccept;
+
     @FXML
     private ComboBox<StudentUser> cbxStudent;
 
@@ -58,9 +56,6 @@ public class FXMLAssingGuardToStudentController implements Initializable {
     private int guardId;
     private int scheduleId;
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         cargarEstudiantes();
@@ -129,14 +124,11 @@ public class FXMLAssingGuardToStudentController implements Initializable {
     }
 
     private int obtenerScheduleIdPorEstudiante(int studentId) {
-        if (this.scheduleId > 0) {
-            return this.scheduleId;
-        }
         if (studentId <= 0) {
             return 0;
         }
 
-        String sqlQuery = "SELECT idHorario FROM horario WHERE idEstudiante = ? ORDER BY idHorario DESC LIMIT 1";
+        String sqlQuery = "SELECT idHorario FROM horariosemanal WHERE idEstudiante = ? AND estaActivo = 1 ORDER BY idHorario DESC LIMIT 1";
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
@@ -242,7 +234,7 @@ public class FXMLAssingGuardToStudentController implements Initializable {
             faltantes.add("Estudiante (cbxStudent) no seleccionado.");
         }
         if (validarEstudianteSeleccionado() == true && validarHorarioConector() == false) {
-            faltantes.add("Horario conectado (idHorario / scheduleId) no encontrado para el estudiante seleccionado.");
+            faltantes.add("Horario semanal conectado (idHorario en horariosemanal) no encontrado para el estudiante seleccionado.");
         }
 
         if (!faltantes.isEmpty()) {

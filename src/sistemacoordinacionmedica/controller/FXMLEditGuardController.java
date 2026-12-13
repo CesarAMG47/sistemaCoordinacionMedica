@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+
 package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
@@ -14,6 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -32,45 +30,47 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.dao.GuardDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLEditGuardController implements Initializable {
 
     private static final int MAX_DESCRIPTION_LENGTH = 200;
 
     @FXML
     private Button btnGoBack;
+
     @FXML
     private Label lblUser;
+
     @FXML
     private Button btnInsertAndAssignToStudent;
+
     @FXML
     private Button btnInsert;
+
     @FXML
     private Button btnCancel;
+
     @FXML
     private TextArea taDescription;
+
     @FXML
     private ComboBox<String> cbxOutputTime;
+
     @FXML
     private ComboBox<String> cbxInputTime;
+
     @FXML
     private DatePicker dpDate;
 
     private int guardId;
     private int scheduleId;
+    private boolean active = true;
     private Guard currentGuard;
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         cargarCbxInputTime();
@@ -82,6 +82,7 @@ public class FXMLEditGuardController implements Initializable {
         if (guard != null) {
             this.guardId = guard.getGuardId();
             this.scheduleId = guard.getScheduleId();
+            this.active = guard.isActive();
 
             if (dpDate != null && guard.getGuardDate() != null) {
                 dpDate.setValue(guard.getGuardDate());
@@ -156,16 +157,16 @@ public class FXMLEditGuardController implements Initializable {
 
     @FXML
     private void hadleAccept(ActionEvent event) {
-        if (insert(event) == true) {
+        if (updateGuard(event) == true) {
             cerrar(event);
         }
     }
 
     @FXML
     private void hadleInsertAndAssignToStudent(ActionEvent event) {
-        if (insert(event) == true) {
+        if (updateGuard(event) == true && this.currentGuard != null) {
             try {
-                URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLAssignGuardToStudent.fxml");
+                URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLAssingGuardToStudent.fxml");
                 if (fxmlUrl == null) {
                     throw new IllegalStateException("No se encontro FXMLAssignGuardToStudent.fxml");
                 }
@@ -174,20 +175,26 @@ public class FXMLEditGuardController implements Initializable {
                 Parent vista = loader.load();
 
                 FXMLAssingGuardToStudentController controller = loader.getController();
+                if (controller != null) {
+                    controller.setGuard(this.currentGuard);
+                }
 
                 Scene escena = new Scene(vista);
                 Stage secondaryStage = new Stage();
                 secondaryStage.setScene(escena);
                 secondaryStage.initModality(Modality.APPLICATION_MODAL);
-                secondaryStage.setTitle("Gestion de Documentos");
+                secondaryStage.setTitle("Asignar guardia a estudiante");
                 secondaryStage.showAndWait();
+
+                Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                currentStage.close();
             } catch (IOException | IllegalStateException ex) {
                 ex.printStackTrace();
             }
         }
     }
 
-    private boolean insert(ActionEvent event) {
+    private boolean updateGuard(ActionEvent event) {
         if (validacion() == false) {
             return false;
         }
@@ -196,7 +203,6 @@ public class FXMLEditGuardController implements Initializable {
         LocalTime horaEntrada = parsearHora(cbxInputTime.getValue());
         LocalTime horaSalida = parsearHora(cbxOutputTime.getValue());
         String descripcion = taDescription.getText().trim();
-        boolean activa = true;
 
         Guard guard = new Guard();
         guard.setGuardId(this.guardId);
@@ -205,7 +211,7 @@ public class FXMLEditGuardController implements Initializable {
         guard.setInputTime(horaEntrada);
         guard.setOutputTime(horaSalida);
         guard.setDescription(descripcion);
-        guard.setActive(activa);
+        guard.setActive(this.active);
 
         try {
             GuardDAO guardDAO = new GuardDAO();

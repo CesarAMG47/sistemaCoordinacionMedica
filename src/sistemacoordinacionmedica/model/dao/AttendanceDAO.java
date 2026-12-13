@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package sistemacoordinacionmedica.model.dao;
 
 import java.sql.Connection;
@@ -10,6 +9,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Time;
 import java.sql.Types;
 import java.util.ArrayList;
@@ -22,21 +22,13 @@ import sistemacoordinacionmedica.model.ConnectionToDB;
  *
  * @author estud
  */
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-
-
 public class AttendanceDAO {
 
     private static final int INVALID_ID = 0;
 
     public List<Attendance> listAllAttendances() throws RuntimeException {
         List<Attendance> attendances = new ArrayList<>();
-        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, active "
+        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, estaActiva "
                 + "FROM asistencia "
                 + "ORDER BY fecha DESC, idAsistencia DESC";
 
@@ -61,7 +53,7 @@ public class AttendanceDAO {
             return attendances;
         }
 
-        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, active "
+        String sqlQuery = "SELECT idAsistencia, idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, estaActiva "
                 + "FROM asistencia "
                 + "WHERE idEstudiante = ? "
                 + "ORDER BY fecha DESC";
@@ -94,11 +86,11 @@ public class AttendanceDAO {
             return methodResult;
         }
 
-        String sqlQuery = "INSERT INTO asistencia (idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, active) "
+        String sqlQuery = "INSERT INTO asistencia (idEstudiante, fecha, horaEntrada, horaSalida, esExtemporanea, estaActiva) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
-                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
+                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery, Statement.RETURN_GENERATED_KEYS)) {
 
             preparedStatement.setInt(1, attendance.getStudentId());
             preparedStatement.setDate(2, Date.valueOf(attendance.getDate()));
@@ -116,9 +108,15 @@ public class AttendanceDAO {
             }
 
             preparedStatement.setBoolean(5, attendance.isIsLateEntry());
+            preparedStatement.setBoolean(6, attendance.isActive());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
+                try (ResultSet generatedKeys = preparedStatement.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        attendance.setAttendanceId(generatedKeys.getInt(1));
+                    }
+                }
                 methodResult.setError(false);
                 methodResult.setMensaje("La asistencia se registró correctamente.");
             } else {
@@ -135,7 +133,7 @@ public class AttendanceDAO {
     public MethodResult editAttendance(Attendance attendance) throws RuntimeException {
         MethodResult methodResult = new MethodResult();
 
-        if (attendance == null || attendance.getAttendanceId() <= INVALID_ID) {
+        if (attendance == null || attendance.getAttendanceId() <= INVALID_ID || attendance.getDate() == null) {
             methodResult.setError(true);
             methodResult.setMensaje("No se encontró un identificador válido para actualizar la asistencia.");
             return methodResult;
@@ -146,8 +144,8 @@ public class AttendanceDAO {
                 + "fecha = ?, "
                 + "horaEntrada = ?, "
                 + "horaSalida = ?, "
-                + "esExtemporanea = ? "
-                + "active = ?"
+                + "esExtemporanea = ?, "
+                + "estaActiva = ? "
                 + "WHERE idAsistencia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
@@ -169,7 +167,8 @@ public class AttendanceDAO {
             }
 
             preparedStatement.setBoolean(5, attendance.isIsLateEntry());
-            preparedStatement.setInt(6, attendance.getAttendanceId());
+            preparedStatement.setBoolean(6, attendance.isActive());
+            preparedStatement.setInt(7, attendance.getAttendanceId());
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -195,12 +194,13 @@ public class AttendanceDAO {
             return methodResult;
         }
 
-        String sqlQuery = "DELETE FROM asistencia WHERE idAsistencia = ?";
+        String sqlQuery = "UPDATE asistencia SET estaActiva = ? WHERE idAsistencia = ?";
 
         try (Connection dbConnection = ConnectionToDB.establishConnection();
                 PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
 
-            preparedStatement.setInt(1, attendanceId);
+            preparedStatement.setBoolean(1, false);
+            preparedStatement.setInt(2, attendanceId);
 
             int affectedRows = preparedStatement.executeUpdate();
             if (affectedRows > 0) {
@@ -238,6 +238,7 @@ public class AttendanceDAO {
         }
 
         attendance.setIsLateEntry(resultSet.getBoolean("esExtemporanea"));
+        attendance.setActive(resultSet.getBoolean("estaActiva"));
         return attendance;
     }
 }

@@ -35,18 +35,25 @@ public class FXMLMainCourseInscriptionController implements Initializable {
     private Button btnGoBack;
     @FXML
     private Button btnInsert;
-    
+
     private int studentUserId;
+
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-    }    
+    }
+
     public void setStudentUserId(int studentUserId) {
         this.studentUserId = studentUserId;
     }
+
+    public void setStudentId(int studentId) {
+        this.studentUserId = studentId;
+    }
+
     @FXML
     private void handleGoToBack(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -77,17 +84,18 @@ public class FXMLMainCourseInscriptionController implements Initializable {
             Parent vista = loader.load();
 
             FXMLInsertCourseInscriptionController controller = loader.getController();
-            controller.setStudentUserId(this.studentUserId);
-            
+            if (controller != null) {
+                controller.setStudentId(this.studentUserId);
+            }
+
             Scene escena = new Scene(vista);
             Stage secondaryStage = new Stage();
             secondaryStage.setScene(escena);
             secondaryStage.initModality(Modality.APPLICATION_MODAL);
-            secondaryStage.setTitle("Gestion de Guardias");
+            secondaryStage.setTitle("Insertar inscripción a curso");
             secondaryStage.showAndWait();
         } catch (IOException | IllegalStateException ex) {
             ex.printStackTrace();
         }
     }
-    
 }
