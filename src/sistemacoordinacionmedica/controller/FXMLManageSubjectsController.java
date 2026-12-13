@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -19,16 +20,16 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import sistemacoordinacionmedica.SistemaCoordinacionMedica;
 import sistemacoordinacionmedica.domain.SubjectDomain;
-import sistemacoordinacionmedica.domain.pojo.StudentUser;
 import sistemacoordinacionmedica.domain.pojo.Subject;
 import sistemacoordinacionmedica.model.dao.SubjectDAO;
 import sistemacoordinacionmedica.utils.Utils;
@@ -58,9 +59,9 @@ public class FXMLManageSubjectsController implements Initializable {
     @FXML
     private TableView<Subject> tbvSubjects;
     @FXML
-    private TableColumn colName;
+    private TableColumn<Subject, String> colName;
     @FXML
-    private TableColumn colDescription;
+    private TableColumn<Subject, String> colDescription;
 
     /**
      * Initializes the controller class.
@@ -79,9 +80,61 @@ public class FXMLManageSubjectsController implements Initializable {
         
     }
     
-    private void configureSubjectsTableView(){
-        colName.setCellValueFactory(new PropertyValueFactory("name"));
-        colDescription.setCellValueFactory(new PropertyValueFactory("description"));
+    private void configureSubjectsTableView() {
+        // 1. Asignar los valores a las columnas
+        colName.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+        colDescription.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDescription()));
+
+        // 2. Configurar la columna "Nombre" con ajuste de texto manual
+        colName.setCellFactory(tc -> {
+            TableCell<Subject, String> cell = new TableCell<Subject, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                    // Opcional: agregar un poco de padding visual
+                    // text.setStyle("-fx-padding: 5px;"); 
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        // Vincular el ancho de envoltura al ancho de la columna (menos margen)
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        // Calcular la altura que ocupa el texto y asignarla a la celda
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+
+        colDescription.setCellFactory(tc -> {
+            TableCell<Subject, String> cell = new TableCell<Subject, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+
+        tbvSubjects.setFixedCellSize(javafx.scene.layout.Region.USE_COMPUTED_SIZE);
     }
     
     private void loadTableViewData() {

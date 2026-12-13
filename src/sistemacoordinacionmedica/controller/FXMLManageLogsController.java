@@ -18,14 +18,17 @@ import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import sistemacoordinacionmedica.domain.EventLogDomain;
 import sistemacoordinacionmedica.domain.pojo.EventLog;
+import sistemacoordinacionmedica.domain.pojo.Subject;
 import sistemacoordinacionmedica.model.dao.EventLogDAO;
 import sistemacoordinacionmedica.utils.Utils;
 
@@ -90,6 +93,81 @@ public class FXMLManageLogsController implements Initializable {
                             .format(java.time.format.DateTimeFormatter
                                     .ofPattern(DATE_TIME_PATTERN)));
         });
+        
+        colEventType.setCellFactory(tc -> {
+            TableCell<EventLog, String> cell = new TableCell<EventLog, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                    // Opcional: agregar un poco de padding visual
+                    // text.setStyle("-fx-padding: 5px;"); 
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        // Vincular el ancho de envoltura al ancho de la columna (menos margen)
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        // Calcular la altura que ocupa el texto y asignarla a la celda
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+
+        // 3. Configurar la columna "Descripción" con ajuste de texto manual
+        colDescription.setCellFactory(tc -> {
+            TableCell<EventLog, String> cell = new TableCell<EventLog, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colDateTime.setCellFactory(tc -> {
+            TableCell<EventLog, String> cell = new TableCell<EventLog, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+
+        // 4. Asegurar que la tabla no use un tamaño de celda fijo
+        tbvLogs.setFixedCellSize(javafx.scene.layout.Region.USE_COMPUTED_SIZE);
+        
     }
     
     private void loadLogs() {

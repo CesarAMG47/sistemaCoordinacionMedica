@@ -13,14 +13,14 @@
 
 <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLManageDoctorsController">
    <children>
-      <Pane prefHeight="60.0" prefWidth="600.0" style="-fx-background-color: #000000;">
+      <Pane prefHeight="60.0" prefWidth="687.0" style="-fx-background-color: #000000;">
          <children>
             <Label layoutX="31.0" layoutY="15.0" text="Administración de médicos" textFill="WHITE">
                <font>
                   <Font name="Humnst777 Blk BT Black Italic" size="24.0" />
                </font>
             </Label>
-            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="518.0" layoutY="6.0" onMouseClicked="#handleCloseWindow" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="imgGoBack" fitHeight="49.0" fitWidth="58.0" layoutX="618.0" layoutY="6.0" onMouseClicked="#handleCloseWindow" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/icons8-undo-48.png" />
                </image>
@@ -32,17 +32,20 @@
       <Button fx:id="btnInsert" layoutX="271.0" layoutY="74.0" mnemonicParsing="false" onAction="#handleGoToInsertDoctor" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Dar alta" />
       <Button fx:id="btnEdit" layoutX="342.0" layoutY="74.0" mnemonicParsing="false" onAction="#handleGoToEditDoctor" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Editar" />
       <Button fx:id="btnDisable" layoutX="396.0" layoutY="74.0" mnemonicParsing="false" onAction="#handleDisableDoctor" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Dar baja" />
-      <TableView fx:id="tbvDoctors" layoutY="112.0" prefHeight="282.0" prefWidth="600.0">
+      <TableView fx:id="tbvDoctors" layoutX="5.0" layoutY="111.0" prefHeight="282.0" prefWidth="677.0">
          <columns>
-            <TableColumn fx:id="colCode" prefWidth="45.0" text="Clave" />
-            <TableColumn fx:id="colName" prefWidth="96.0" text="Nombre" />
-            <TableColumn fx:id="colLastNameFirst" prefWidth="106.0" text="Apellido Paterno" />
-            <TableColumn fx:id="colLastNameSecond" prefWidth="111.0" text="Apellido Materno" />
-            <TableColumn fx:id="colEmail" prefWidth="65.0" text="Correo" />
-            <TableColumn fx:id="colSpecialField" prefWidth="93.0" text="Especialidad" />
-            <TableColumn fx:id="colIsTutor" prefWidth="42.0" text="Tutor" />
-            <TableColumn fx:id="colArea" prefWidth="41.0" text="Area" />
+            <TableColumn fx:id="colCode" editable="false" prefWidth="45.0" resizable="false" text="Clave" />
+            <TableColumn fx:id="colName" editable="false" prefWidth="76.0" resizable="false" text="Nombre" />
+            <TableColumn fx:id="colLastNameFirst" editable="false" prefWidth="102.0" resizable="false" text="Apellido Paterno" />
+            <TableColumn fx:id="colLastNameSecond" editable="false" prefWidth="115.0" resizable="false" text="Apellido Materno" />
+            <TableColumn fx:id="colEmail" editable="false" prefWidth="124.0" resizable="false" text="Correo" />
+            <TableColumn fx:id="colSpecialField" editable="false" prefWidth="98.0" resizable="false" text="Especialidad" />
+            <TableColumn fx:id="colIsTutor" editable="false" prefWidth="45.0" resizable="false" text="Tutor" />
+            <TableColumn fx:id="colArea" editable="false" prefWidth="70.0" resizable="false" text="Area" />
          </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
       </TableView>
       <Button fx:id="btnAssign" layoutX="480.0" layoutY="74.0" mnemonicParsing="false" onAction="#handleAssignTutor" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" text="Asignar tutorado" />
    </children>
