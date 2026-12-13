@@ -13,12 +13,12 @@ public class WeeklySchedule {
     private int weeklyScheduleId;
     private int studentId;
     private int schoolTermId;
-    private String status;
+    private boolean status;
 
     public WeeklySchedule() {
     }
 
-    public WeeklySchedule(int weeklyScheduleId, int studentId, int schoolTermId, String status) {
+    public WeeklySchedule(int weeklyScheduleId, int studentId, int schoolTermId, boolean status) {
         this.weeklyScheduleId = weeklyScheduleId;
         this.studentId = studentId;
         this.schoolTermId = schoolTermId;
@@ -49,11 +49,11 @@ public class WeeklySchedule {
         this.schoolTermId = schoolTermId;
     }
 
-    public String getStatus() {
+    public boolean getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(boolean status) {
         this.status = status;
     }
     
