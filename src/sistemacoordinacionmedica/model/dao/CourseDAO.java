@@ -215,6 +215,28 @@ public class CourseDAO implements ICourseRepository{
     }
     
     @Override
+    public List<String> getOccupiedWeekDaysByCourse(int courseId, int excludeDetailId) throws RuntimeException {
+        List<String> occupiedDays = new ArrayList<>();
+        String query = "SELECT diaSemana FROM detallehorariocurso "
+                     + "WHERE idCurso = ? AND idDetalleHorario != ?";
+
+        try (Connection conn = ConnectionToDB.establishConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, courseId);
+            ps.setInt(2, excludeDetailId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    occupiedDays.add(rs.getString("diaSemana"));
+                }
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException("Error al consultar los días ocupados del curso.", ex);
+        }
+        return occupiedDays;
+    }
+    
+    @Override
     public Course getCourseById(int courseId) throws RuntimeException {
         String query = "SELECT idCurso, clave, cupo, estaActivo, idPeriodo, idMateria FROM curso WHERE idCurso = ?";
         try (Connection conn = ConnectionToDB.establishConnection();

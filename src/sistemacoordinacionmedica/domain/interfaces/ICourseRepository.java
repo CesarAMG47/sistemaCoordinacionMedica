@@ -26,6 +26,8 @@ public interface ICourseRepository {
     
     public int findActivePeriodId() throws RuntimeException;
     
+    List<String> getOccupiedWeekDaysByCourse(int courseId, int excludeDetailId) throws RuntimeException;
+    
     Course getCourseById(int courseId) throws RuntimeException;
     
     MethodResult updateCourse(Course course) throws RuntimeException;
