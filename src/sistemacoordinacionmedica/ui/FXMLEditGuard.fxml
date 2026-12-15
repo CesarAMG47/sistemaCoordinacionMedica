@@ -13,16 +13,16 @@
       <Pane prefHeight="57.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
             <Button fx:id="btnGoBack" layoutX="523.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
-            <Label layoutX="23.0" layoutY="20.0" text="Bienvenido(a):" textFill="WHITE" />
-            <Label fx:id="lblUser" layoutX="105.0" layoutY="20.0" text="Label" textFill="WHITE" />
+            <Label layoutX="23.0" layoutY="20.0" text="Bienvenido(a)" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="105.0" layoutY="20.0" textFill="WHITE" />
          </children>
       </Pane>
       <Pane layoutY="57.0" prefHeight="343.0" prefWidth="600.0">
          <children>
-            <Button fx:id="btnInsertAndAssignToStudent" layoutX="383.0" layoutY="304.0" mnemonicParsing="false" onAction="#hadleInsertAndAssignToStudent" text="registrar y asignar a estudiante" />
+            <Button fx:id="btnInsertAndAssignToStudent" layoutX="383.0" layoutY="304.0" mnemonicParsing="false" onAction="#hadleInsertAndAssignToStudent" text="Registrar y asignar a estudiante" />
             <Label layoutX="258.0" layoutY="14.0" text="Editar guardia" />
-            <Button fx:id="btnInsert" layoutX="270.0" layoutY="304.0" mnemonicParsing="false" onAction="#hadleAccept" text="registrar" />
-            <Button fx:id="btnCancel" layoutX="107.0" layoutY="304.0" mnemonicParsing="false" onAction="#handleCancel" text="cancelar" />
+            <Button fx:id="btnInsert" layoutX="270.0" layoutY="304.0" mnemonicParsing="false" onAction="#hadleAccept" text="Registrar" />
+            <Button fx:id="btnCancel" layoutX="107.0" layoutY="304.0" mnemonicParsing="false" onAction="#handleCancel" text="Cancelar" />
             <Label layoutX="39.0" layoutY="183.0" text="Descripcion" />
             <TextArea fx:id="taDescription" layoutX="39.0" layoutY="204.0" prefHeight="79.0" prefWidth="530.0" />
             <ComboBox fx:id="cbxOutputTime" layoutX="114.0" layoutY="144.0" prefWidth="150.0" />

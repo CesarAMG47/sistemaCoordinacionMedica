@@ -11,8 +11,8 @@
       <Pane prefHeight="55.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
             <Button fx:id="btnGoBack" layoutX="524.0" layoutY="15.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
-            <Label layoutX="23.0" layoutY="19.0" text="Bienvenido(a):" textFill="WHITE" />
-            <Label fx:id="lblUser" layoutX="101.0" layoutY="19.0" text="Label" textFill="WHITE" />
+            <Label layoutX="23.0" layoutY="19.0" text="Bienvenido(a)" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="101.0" layoutY="19.0" textFill="WHITE" />
          </children>
       </Pane>
       <Pane layoutY="55.0" prefHeight="346.0" prefWidth="600.0">

@@ -7,13 +7,13 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainDocumentTypeController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainDocumentTypeController">
    <children>
       <Pane prefHeight="51.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
             <Button fx:id="btnGoBack" layoutX="524.0" layoutY="13.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
-            <Label layoutX="21.0" layoutY="17.0" text="Bienvenido(a):" textFill="WHITE" />
-            <Label fx:id="lblUser" layoutX="105.0" layoutY="17.0" text="Label" textFill="WHITE" />
+            <Label layoutX="21.0" layoutY="17.0" text="Bienvenido(a)" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="105.0" layoutY="17.0" textFill="WHITE" />
          </children>
       </Pane>
       <Pane layoutY="51.0" prefHeight="350.0" prefWidth="600.0">

@@ -10,8 +10,8 @@
       <Pane prefHeight="36.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
             <Button fx:id="btnGoBack" layoutX="534.0" layoutY="5.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
-            <Label layoutX="21.0" layoutY="9.0" text="Bienvenido(a):" textFill="WHITE" />
-            <Label fx:id="lblUser" layoutX="101.0" layoutY="9.0" text="Label" textFill="WHITE" />
+            <Label layoutX="21.0" layoutY="9.0" text="Bienvenido(a)" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="101.0" layoutY="9.0" textFill="WHITE" />
          </children>
       </Pane>
       <Pane layoutY="36.0" prefHeight="363.0" prefWidth="600.0">

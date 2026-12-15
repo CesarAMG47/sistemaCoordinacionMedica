@@ -7,23 +7,23 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainScheduleIncidentStudentController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainScheduleIncidentStudentController">
    <children>
       <Pane prefHeight="39.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
             <Button fx:id="btnGoBack" layoutX="521.0" layoutY="7.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
-            <Label layoutX="14.0" layoutY="11.0" text="Bienvenido(a):" textFill="WHITE" />
-            <Label fx:id="lblUser" layoutX="113.0" layoutY="11.0" text="Label" textFill="WHITE" />
+            <Label layoutX="14.0" layoutY="11.0" text="Bienvenido(a)" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="113.0" layoutY="11.0" textFill="WHITE" />
          </children></Pane>
       <Pane layoutY="39.0" prefHeight="361.0" prefWidth="600.0">
          <children>
             <Label layoutX="244.0" layoutY="14.0" text="Incidencia de horario" />
             <TableView fx:id="tvScheduleIncidents" layoutX="14.0" layoutY="81.0" prefHeight="252.0" prefWidth="571.0">
               <columns>
-                <TableColumn fx:id="colSubject" prefWidth="105.33331298828125" text="asunto" />
-                <TableColumn fx:id="colBody" prefWidth="254.66665649414062" text="cuerpo" />
-                  <TableColumn fx:id="colIncidentType" prefWidth="110.0" text="tipo de incidencia" />
-                  <TableColumn fx:id="dateDone" minWidth="0.0" prefWidth="96.0" text="fecha realizado" />
+                <TableColumn fx:id="colSubject" prefWidth="105.33331298828125" text="Asunto" />
+                <TableColumn fx:id="colBody" prefWidth="254.66665649414062" text="Cuerpo" />
+                  <TableColumn fx:id="colIncidentType" prefWidth="110.0" text="Tipo de incidencia" />
+                  <TableColumn fx:id="dateDone" minWidth="0.0" prefWidth="96.0" text="Fecha realizado" />
               </columns>
             </TableView>
             <Button fx:id="btnEdit" layoutX="277.0" layoutY="45.0" mnemonicParsing="false" onAction="#handleGoToEditScheduleIncident" text="Editar" />

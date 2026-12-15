@@ -13,8 +13,8 @@
       <Pane prefHeight="47.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
             <Button fx:id="btnGoBack" layoutX="523.0" layoutY="11.0" mnemonicParsing="false" onAction="#handleGoToBack" text="Regresar" />
-            <Label layoutX="14.0" layoutY="15.0" text="Bienvenido(a):" textFill="WHITE" />
-            <Label fx:id="lblUser" layoutX="105.0" layoutY="15.0" text="Label" textFill="WHITE" />
+            <Label layoutX="14.0" layoutY="15.0" text="Bienvenido(a)" textFill="WHITE" />
+            <Label fx:id="lblUser" layoutX="105.0" layoutY="15.0" textFill="WHITE" />
          </children>
       </Pane>
       <Pane layoutY="47.0" prefHeight="353.0" prefWidth="600.0">
@@ -24,7 +24,7 @@
             <Label layoutX="224.0" layoutY="14.0" text="Agregar incidente de horario" />
             <Label layoutX="36.0" layoutY="48.0" text="Asunto" />
             <Label layoutX="35.0" layoutY="99.0" text="Cuerpo" />
-            <Label layoutX="36.0" layoutY="237.0" text="tipo de incidente" />
+            <Label layoutX="36.0" layoutY="237.0" text="Tipo de incidente" />
             <Label layoutX="36.0" layoutY="274.0" text="Fecha de realizacion" />
             <Label fx:id="lblDateDone" layoutX="160.0" layoutY="274.0" text="Label" />
             <ComboBox fx:id="cbxIncidentType" layoutX="160.0" layoutY="233.0" prefWidth="150.0" />
