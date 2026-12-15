@@ -8,6 +8,7 @@ package sistemacoordinacionmedica.controller;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -48,6 +49,7 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
     private StudentScheduleDomain scheduleDomain;
     private int studentId;
     private String studentName;
+    private List<StudentScheduleView> cachedSchedule = new ArrayList<>();
     private ObservableList<ScheduleSlot> tableData = FXCollections.observableArrayList();
     
     @FXML
@@ -102,8 +104,8 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
     
     private void loadSchedule() {
         try {
-            List<StudentScheduleView> courses = scheduleDomain.getStudentSchedule(studentId);
-            buildWeeklyGrid(courses);
+            cachedSchedule = scheduleDomain.getStudentSchedule(studentId);
+            buildWeeklyGrid(cachedSchedule);
         } catch (RuntimeException ex) {
             Utils.showSimpleAlert("Error", ex.getMessage(), Alert.AlertType.ERROR);
         }
@@ -160,7 +162,6 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
     private void buildWeeklyGrid(List<StudentScheduleView> courses) {
         tableData.clear();
         
-        // Definicion del rango de horas
         int startHour = 7;
         int endHour = 21;
 
@@ -168,9 +169,7 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
             String timeLabel = String.format("%02d:00 - %02d:00", hour, hour + 1);
             ScheduleSlot slot = new ScheduleSlot(timeLabel);
 
-            // Se iteran sobre los cursos y se colocan en el día correspondiente
             for (StudentScheduleView course : courses) {
-                // si el curso es de 08:00 a 10:00, aparecerá en "08:00 - 09:00" y "09:00 - 10:00"
                 LocalTime slotStart = LocalTime.of(hour, 0);
                 LocalTime slotEnd = LocalTime.of(hour + 1, 0);
 
@@ -215,6 +214,12 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
 
     @FXML
     private void handleGoToDisableCourseToStudent(ActionEvent event) {
+        if (cachedSchedule == null || cachedSchedule.isEmpty()) {
+            Utils.showSimpleAlert("Sin cursos asignados",
+                    "El estudiante no tiene cursos asignados en el periodo actual.",
+                    Alert.AlertType.INFORMATION);
+            return;
+        }
         goToDisableCourseFromStudent();
     }
     

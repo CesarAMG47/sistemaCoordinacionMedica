@@ -7,9 +7,7 @@ package sistemacoordinacionmedica.controller;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.ResourceBundle;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -127,10 +125,8 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
         try {
             displayedCoursesList.clear();
 
-            // 1. Traemos los cursos con cupo > 0 desde el DAO
             List<CourseSchedule> availableCourses = scheduleDomain.getAvailableCoursesWithCapacity();
 
-            // 2. Filtramos los que el estudiante ya tiene asignados en este periodo
             for (CourseSchedule c : availableCourses) {
                 if (!scheduleDomain.isCourseAssigned(studentId, c.getCourseId())) {
                     displayedCoursesList.add(c);
@@ -152,10 +148,8 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
         }
 
         try {
-            // 1. Obtener todos los detalles (días/horas) del curso seleccionado
             List<StudentScheduleView> courseDetails = scheduleDomain.getCourseDetails(selected.getCourseId());
 
-            // 2. Validar choques de horario contra la lista temporal
             if (hasScheduleConflict(courseDetails)) {
                 Utils.showSimpleAlert("Choque de horario", 
                         "El curso seleccionado se empalma con otro curso ya asignado en esta sesión.", 
@@ -163,11 +157,9 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
                 return;
             }
 
-            // 3. Si no hay choque, guardarlo en las listas temporales
             temporarilyAssignedDetails.addAll(courseDetails);
             temporarilyAssignedCourseIds.add(selected.getCourseId());
 
-            // 4. Actualizar UI (Quitar de la tabla y agregar al TextArea)
             displayedCoursesList.remove(selected);
             updateAssignedTextArea();
 
@@ -181,7 +173,6 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
             for (StudentScheduleView assignedDetail : temporarilyAssignedDetails) {
                 // Si es el mismo día, verificar si los rangos de hora se cruzan
                 if (newDetail.getWeekDay().equals(assignedDetail.getWeekDay())) {
-                    // Choque: (EntradaNueva < SalidaExistente) && (SalidaNueva > EntradaExistente)
                     if (newDetail.getEntryTime().isBefore(assignedDetail.getExitTime()) && 
                         newDetail.getExitTime().isAfter(assignedDetail.getEntryTime())) {
                         return true;
