@@ -18,6 +18,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -88,7 +89,6 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         configureColumns();
-        tbvCourses.setItems(displayedCoursesList);
     }
     
     
@@ -103,6 +103,7 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
         txtStudent.setEditable(false);
         
         loadAvailableCourses();
+        tbvCourses.setItems(displayedCoursesList);
     }
     
     private void configureColumns() {
@@ -214,7 +215,6 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
         }
 
         try {
-            // Persistir en BD
             MethodResult result = scheduleDomain.assignCoursesToStudent(studentId, temporarilyAssignedCourseIds);
             
             if (result.isError()) {
@@ -229,11 +229,17 @@ public class FXMLAssignCoursesToStudentController implements Initializable {
     }
 
     @FXML
-    private void handleOnMouseExit(MouseEvent event) {
+    private void handleOnMouseEntered(MouseEvent event) {
+        Stage stage = (Stage) tbvCourses.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.HAND);
     }
 
     @FXML
-    private void handleOnMouseEntered(MouseEvent event) {
+    private void handleOnMouseExit(MouseEvent event) {
+        Stage stage = (Stage) tbvCourses.getScene().getWindow();
+        Scene scene = stage.getScene();
+        scene.setCursor(Cursor.DEFAULT);
     }
 
     @FXML

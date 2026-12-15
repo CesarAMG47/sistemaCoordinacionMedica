@@ -159,6 +159,10 @@ public class CourseDomain {
         return result;
     }
     
+    public List<String> getOccupiedWeekDays(int courseId, int excludeDetailId) throws RuntimeException {
+        return contract.getOccupiedWeekDaysByCourse(courseId, excludeDetailId);
+    }
+    
     public Course getCourseById(int courseId) {
         return contract.getCourseById(courseId);
     }

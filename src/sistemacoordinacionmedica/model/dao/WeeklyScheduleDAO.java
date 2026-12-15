@@ -10,10 +10,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import sistemacoordinacionmedica.domain.pojo.StudentScheduleView;
 import sistemacoordinacionmedica.model.ConnectionToDB;
 import sistemacoordinacionmedica.domain.interfaces.IWeeklyScheduleRepository;
+import sistemacoordinacionmedica.domain.pojo.AssignedCourse;
+import sistemacoordinacionmedica.domain.pojo.Course;
 import sistemacoordinacionmedica.domain.pojo.CourseSchedule;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 
@@ -107,7 +111,7 @@ public class WeeklyScheduleDAO implements IWeeklyScheduleRepository {
                        "INNER JOIN detallehorariosemanal dhs ON hs.idHorario = dhs.idHorario " +
                        "INNER JOIN detallehorariocurso dhc ON dhs.idDetalleHorarioCurso = dhc.idDetalleHorario " +
                        "WHERE hs.idEstudiante = ? AND hs.idPeriodo = ? AND dhc.idCurso = ? " +
-                       "AND hs.estaActivo = 1 AND dhs.estaActivo = 1 LIMIT 1";
+                       "LIMIT 1";
 
         try (Connection conn = ConnectionToDB.establishConnection();
              PreparedStatement ps = conn.prepareStatement(query)) {
@@ -115,7 +119,7 @@ public class WeeklyScheduleDAO implements IWeeklyScheduleRepository {
             ps.setInt(2, periodId);
             ps.setInt(3, courseId);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next(); // Retorna true si ya está asignado
+                return rs.next();
             }
         } catch (SQLException ex) {
             throw new RuntimeException("Error al verificar la asignación previa del curso.", ex);
@@ -206,35 +210,39 @@ public class WeeklyScheduleDAO implements IWeeklyScheduleRepository {
     @Override
     public List<CourseSchedule> getAvailableCoursesWithCapacity() throws RuntimeException {
         List<CourseSchedule> list = new ArrayList<>();
-        // Hacemos JOIN con el primer detalle de horario para que la tabla de la UI tenga qué mostrar
+        Map<Integer, CourseSchedule> uniqueCourses = new LinkedHashMap<>();
+
         String query = "SELECT c.idCurso, c.clave, c.cupo, c.idMateria, m.nombre AS nombreMateria, " +
                        "dhc.diaSemana, dhc.horaEntrada, dhc.horaSalida " +
                        "FROM curso c " +
                        "INNER JOIN materia m ON c.idMateria = m.idMateria " +
                        "INNER JOIN detallehorariocurso dhc ON c.idCurso = dhc.idCurso " +
                        "WHERE c.estaActivo = 1 AND c.cupo > 0 " +
-                       "GROUP BY c.idCurso"; // Agrupamos para traer solo una fila por curso
+                       "ORDER BY c.idCurso, dhc.horaEntrada";
 
         try (Connection conn = ConnectionToDB.establishConnection();
              PreparedStatement ps = conn.prepareStatement(query);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                CourseSchedule c = new CourseSchedule();
-                c.setCourseId(rs.getInt("idCurso"));
-                c.setCode(rs.getString("clave"));
-                c.setCapacity(rs.getInt("cupo"));
-                c.setSubjectId(rs.getInt("idMateria"));
-                c.setSubjectName(rs.getString("nombreMateria"));
-                c.setWeekDay(rs.getString("diaSemana"));
-                c.setEntryTime(rs.getTime("horaEntrada").toLocalTime());
-                c.setExitTime(rs.getTime("horaSalida").toLocalTime());
-                list.add(c);
+                int courseId = rs.getInt("idCurso");
+                if (!uniqueCourses.containsKey(courseId)) {
+                    CourseSchedule c = new CourseSchedule();
+                    c.setCourseId(courseId);
+                    c.setCode(rs.getString("clave"));
+                    c.setCapacity(rs.getInt("cupo"));
+                    c.setSubjectId(rs.getInt("idMateria"));
+                    c.setSubjectName(rs.getString("nombreMateria"));
+                    c.setWeekDay(rs.getString("diaSemana"));
+                    c.setEntryTime(rs.getTime("horaEntrada").toLocalTime());
+                    c.setExitTime(rs.getTime("horaSalida").toLocalTime());
+                    uniqueCourses.put(courseId, c);
+                }
             }
         } catch (SQLException ex) {
             throw new RuntimeException("Error al consultar los cursos disponibles.", ex);
         }
-        return list;
+        return new ArrayList<>(uniqueCourses.values());
     }
     
     private int getOrCreateWeeklySchedule(Connection conn, int studentId, int periodId) throws SQLException {
@@ -270,6 +278,97 @@ public class WeeklyScheduleDAO implements IWeeklyScheduleRepository {
                     throw new SQLException("No se obtuvo el ID del horario semanal generado.");
                 }
             }
+        }
+    }
+    
+    @Override
+    public List<AssignedCourse> getAssignedCoursesByStudent(int studentId, int periodId) throws RuntimeException {
+        List<AssignedCourse> list = new ArrayList<>();
+        // Agrupamos por curso para traer solo una fila por curso asignado
+        String query = "SELECT c.idCurso, c.clave, c.cupo, c.idMateria, m.nombre AS nombreMateria, m.descripcion " +
+                       "FROM horariosemanal hs " +
+                       "INNER JOIN detallehorariosemanal dhs ON hs.idHorario = dhs.idHorario " +
+                       "INNER JOIN detallehorariocurso dhc ON dhs.idDetalleHorarioCurso = dhc.idDetalleHorario " +
+                       "INNER JOIN curso c ON dhc.idCurso = c.idCurso " +
+                       "INNER JOIN materia m ON c.idMateria = m.idMateria " +
+                       "WHERE hs.idEstudiante = ? AND hs.idPeriodo = ? " +
+                       "AND hs.estaActivo = 1 AND dhs.estaActivo = 1 AND c.estaActivo = 1 " +
+                       "GROUP BY c.idCurso";
+
+        try (Connection conn = ConnectionToDB.establishConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, studentId);
+            ps.setInt(2, periodId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    AssignedCourse c = new AssignedCourse();
+                    c.setCourseId(rs.getInt("idCurso"));
+                    c.setCode(rs.getString("clave"));
+                    c.setRoom(rs.getInt("cupo"));
+                    c.setSubjectId(rs.getInt("idMateria"));
+                    c.setSubjectName(rs.getString("nombreMateria"));
+                    c.setSubjectDescription(rs.getString("descripcion"));
+                    list.add(c);
+                }
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException("Error al consultar los cursos asignados al estudiante.", ex);
+        }
+        return list;
+    }
+
+    @Override
+    public MethodResult disableCourseFromStudentSchedule(int studentId, int periodId, int courseId) throws RuntimeException {
+        MethodResult result = new MethodResult();
+
+        // 1. Desactivar relaciones en detallehorariosemanal
+        String updateBridge = "UPDATE detallehorariosemanal dhs " +
+                              "INNER JOIN horariosemanal hs ON dhs.idHorario = hs.idHorario " +
+                              "INNER JOIN detallehorariocurso dhc ON dhs.idDetalleHorarioCurso = dhc.idDetalleHorario " +
+                              "SET dhs.estaActivo = 0 " +
+                              "WHERE hs.idEstudiante = ? AND hs.idPeriodo = ? AND dhc.idCurso = ?";
+
+        // 2. Devolver el cupo al curso
+        String updateCapacity = "UPDATE curso SET cupo = cupo + 1 WHERE idCurso = ?";
+
+        try (Connection conn = ConnectionToDB.establishConnection()) {
+            conn.setAutoCommit(false); // Transacción
+            try {
+                int affectedRows;
+                try (PreparedStatement ps = conn.prepareStatement(updateBridge)) {
+                    ps.setInt(1, studentId);
+                    ps.setInt(2, periodId);
+                    ps.setInt(3, courseId);
+                    affectedRows = ps.executeUpdate();
+                }
+
+                if (affectedRows == 0) {
+                    conn.rollback();
+                    result.setError(true);
+                    result.setMensaje("No se encontró una asignación activa de este curso para el estudiante.");
+                    return result;
+                }
+
+                // Devolver cupo
+                try (PreparedStatement psCap = conn.prepareStatement(updateCapacity)) {
+                    psCap.setInt(1, courseId);
+                    psCap.executeUpdate();
+                }
+
+                conn.commit();
+                result.setError(false);
+                result.setMensaje("El curso ha sido dado de baja del horario del estudiante y el cupo ha sido liberado.");
+                return result;
+
+            } catch (SQLException ex) {
+                conn.rollback();
+                throw new RuntimeException("Error al dar de baja el curso. Se revirtieron los cambios.", ex);
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException("Error de conexión al dar de baja el curso.", ex);
         }
     }
     

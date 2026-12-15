@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainMenuController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemacoordinacionmedica.controller.FXMLMainMenuController">
    <children>
       <Pane prefHeight="75.0" prefWidth="600.0" style="-fx-background-color: #000000;">
          <children>
@@ -31,72 +31,62 @@
       </Pane>
       <Pane fx:id="panAdministrative" layoutY="75.0" prefHeight="325.0" prefWidth="600.0">
          <children>
-            <Button fx:id="btnSubject" alignment="BOTTOM_CENTER" layoutX="38.0" layoutY="26.0" mnemonicParsing="false" onAction="#handleGoToManageSubjects" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar materias" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+            <Button fx:id="btnSubject" alignment="BOTTOM_CENTER" layoutX="60.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleGoToManageSubjects" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar materias" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="62.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="84.0" layoutY="43.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/subject.png" />
                </image>
             </ImageView>
-            <Button fx:id="btnCourse" alignment="BOTTOM_CENTER" layoutX="286.0" layoutY="26.0" mnemonicParsing="false" onAction="#handleGoToManageCourses" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar cursos" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+            <Button fx:id="btnCourse" alignment="BOTTOM_CENTER" layoutX="308.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleGoToManageCourses" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar cursos" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <Button fx:id="btnWeeklySchedule" alignment="BOTTOM_CENTER" layoutX="416.0" layoutY="26.0" mnemonicParsing="false" onAction="#handleGoToManageSchedule" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="138.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar horario semanal" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+            <Button fx:id="btnStudent" alignment="BOTTOM_CENTER" layoutX="185.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleGoToManageStudents" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar estudiantes" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <Button fx:id="btnStudent" alignment="BOTTOM_CENTER" layoutX="163.0" layoutY="26.0" mnemonicParsing="false" onAction="#handleGoToManageStudents" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar estudiantes" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Button>
-            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="187.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="209.0" layoutY="43.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/student.png" />
                </image>
             </ImageView>
-            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="310.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="332.0" layoutY="43.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/course.png" />
                </image>
             </ImageView>
-            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="454.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../resources/schedule.png" />
-               </image>
-            </ImageView>
-            <Button fx:id="btnDoctor" alignment="BOTTOM_CENTER" layoutX="39.0" layoutY="163.0" mnemonicParsing="false" onAction="#handleGoToManageDoctors" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar médicos" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+            <Button fx:id="btnDoctor" alignment="BOTTOM_CENTER" layoutX="61.0" layoutY="171.0" mnemonicParsing="false" onAction="#handleGoToManageDoctors" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Gestionar médicos" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="63.0" layoutY="172.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="85.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/doctor.png" />
                </image>
             </ImageView>
-            <Button fx:id="btnLogs" alignment="BOTTOM_CENTER" layoutX="163.0" layoutY="163.0" mnemonicParsing="false" onAction="#handleGoToManageLogs" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Ver bitácora de acciones" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+            <Button fx:id="btnLogs" alignment="BOTTOM_CENTER" layoutX="185.0" layoutY="171.0" mnemonicParsing="false" onAction="#handleGoToManageLogs" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Ver bitácora de acciones" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="187.0" layoutY="172.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="209.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/log.png" />
                </image>
             </ImageView>
-            <Button fx:id="btnDocument" alignment="BOTTOM_CENTER" layoutX="287.0" layoutY="163.0" mnemonicParsing="false" onAction="#handleGoToMainDocument" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Documento" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+            <Button fx:id="btnDocument" alignment="BOTTOM_CENTER" layoutX="431.0" layoutY="34.0" mnemonicParsing="false" onAction="#handleGoToMainDocument" onMouseEntered="#handleOnMouseEntered" onMouseExited="#handleOnMouseExit" prefHeight="121.0" prefWidth="110.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #a8dadc;" text="Documento" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="311.0" layoutY="178.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView accessibleRole="BUTTON" fitHeight="63.0" fitWidth="64.0" layoutX="455.0" layoutY="49.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../resources/document.png" />
                </image>

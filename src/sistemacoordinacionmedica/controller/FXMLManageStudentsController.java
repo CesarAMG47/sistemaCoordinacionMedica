@@ -432,11 +432,11 @@ public class FXMLManageStudentsController implements Initializable {
             Parent view = loader.load();
             FXMLMainWeeklyScheduleController controller = loader.getController();
             controller.initializeInfo(selectedStudent.getStudentId(), 
-                    selectedStudent.getFirstName() + selectedStudent.getLastNameFirst(), staffUserId);
+                    selectedStudent.getFirstName() + " " + selectedStudent.getLastNameFirst(), staffUserId);
             
             Scene escena = new Scene(view);
             stage.setScene(escena);
-            stage.setTitle("Editar estudiante");
+            stage.setTitle("Editar horario de estudiante");
             stage.show();
         } catch (IOException ex) {
             Utils.showSimpleAlert("Error", 

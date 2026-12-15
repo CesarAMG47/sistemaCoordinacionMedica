@@ -22,11 +22,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import sistemacoordinacionmedica.SistemaCoordinacionMedica;
 import sistemacoordinacionmedica.domain.CourseDomain;
@@ -111,6 +113,161 @@ public class FXMLManageCoursesController implements Initializable {
         colExitTime.setCellValueFactory(c -> 
                 new SimpleStringProperty(
                 c.getValue().getExitTime() == null ? "" : c.getValue().getExitTime().toString()));
+        
+        colCode.setCellFactory(tc -> {
+            TableCell<CourseSchedule, String> cell = new TableCell<CourseSchedule, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colName.setCellFactory(tc -> {
+            TableCell<CourseSchedule, String> cell = new TableCell<CourseSchedule, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colRoom.setCellFactory(tc -> {
+            TableCell<CourseSchedule, String> cell = new TableCell<CourseSchedule, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colDescription.setCellFactory(tc -> {
+            TableCell<CourseSchedule, String> cell = new TableCell<CourseSchedule, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colWeekDay.setCellFactory(tc -> {
+            TableCell<CourseSchedule, String> cell = new TableCell<CourseSchedule, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colEntryTime.setCellFactory(tc -> {
+            TableCell<CourseSchedule, String> cell = new TableCell<CourseSchedule, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
+        colExitTime.setCellFactory(tc -> {
+            TableCell<CourseSchedule, String> cell = new TableCell<CourseSchedule, String>() {
+                private Text text = new Text();
+                {
+                    setGraphic(text);
+                }
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        text.setText(null);
+                        setPrefHeight(0);
+                    } else {
+                        text.setText(item);
+                        text.wrappingWidthProperty().bind(tc.widthProperty().subtract(10));
+                        setPrefHeight(text.getLayoutBounds().getHeight() + 10);
+                    }
+                }
+            };
+            return cell;
+        });
+        
     }
 
     private void loadCourses() {

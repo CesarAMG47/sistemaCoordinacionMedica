@@ -57,8 +57,6 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
     @FXML
     private Button btnAssignCourse;
     @FXML
-    private Button btnAssignGuard;
-    @FXML
     private TableView<ScheduleSlot> tbvWeeklySchedule;
     @FXML
     private TableColumn<ScheduleSlot, String> colTime;
@@ -74,8 +72,6 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
     private TableColumn<ScheduleSlot, String> colFriday;
     @FXML
     private Button btnDisableDetailsCourse;
-    @FXML
-    private Button btnDisableGuard;
     
     /**
      * Initializes the controller class.
@@ -216,6 +212,34 @@ public class FXMLMainWeeklyScheduleController implements Initializable {
         Scene scene = stage.getScene();
         scene.setCursor(Cursor.DEFAULT);
     }
+
+    @FXML
+    private void handleGoToDisableCourseToStudent(ActionEvent event) {
+        goToDisableCourseFromStudent();
+    }
+    
+    private void goToDisableCourseFromStudent() {
+        try {
+            Stage stage = (Stage) tbvWeeklySchedule.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(SistemaCoordinacionMedica.class.
+                    getResource("ui/FXMLDisableCourseFromStudent.fxml"));
+            Parent view = loader.load();
+            FXMLDisableCourseFromStudentController controller = loader.getController();
+            controller.initializeInfo(studentId, studentName, staffUserId);
+            
+            Scene escena = new Scene(view);
+            stage.setScene(escena);
+            stage.setTitle("Dar baja curso de estudiante");
+            stage.show();
+        } catch (IOException ex) {
+            Utils.showSimpleAlert("Error", 
+                    ex.getMessage(), Alert.AlertType.WARNING);
+        }
+    }
+    
+    
+    
+    
     
     public static class ScheduleSlot {
     
