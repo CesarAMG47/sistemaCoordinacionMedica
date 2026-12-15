@@ -1,11 +1,6 @@
-
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -26,10 +21,10 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 
+import sistemacoordinacionmedica.domain.AssignGuardDomain;
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StudentUser;
-import sistemacoordinacionmedica.model.ConnectionToDB;
 import sistemacoordinacionmedica.model.dao.GuardDAO;
 import sistemacoordinacionmedica.model.dao.StudentUserDAO;
 
@@ -55,6 +50,7 @@ public class FXMLAssingGuardToStudentController implements Initializable {
     private Guard currentGuard;
     private int guardId;
     private int scheduleId;
+    private final AssignGuardDomain assignGuardDomain = new AssignGuardDomain();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -123,27 +119,6 @@ public class FXMLAssingGuardToStudentController implements Initializable {
         }
     }
 
-    private int obtenerScheduleIdPorEstudiante(int studentId) {
-        if (studentId <= 0) {
-            return 0;
-        }
-
-        String sqlQuery = "SELECT idHorario FROM horariosemanal WHERE idEstudiante = ? AND estaActivo = 1 ORDER BY idHorario DESC LIMIT 1";
-        try (Connection dbConnection = ConnectionToDB.establishConnection();
-                PreparedStatement preparedStatement = dbConnection.prepareStatement(sqlQuery)) {
-
-            preparedStatement.setInt(1, studentId);
-            try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                if (resultSet.next()) {
-                    return resultSet.getInt("idHorario");
-                }
-            }
-            return 0;
-        } catch (SQLException ex) {
-            return 0;
-        }
-    }
-
     private void cerrar(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmación");
@@ -184,10 +159,8 @@ public class FXMLAssingGuardToStudentController implements Initializable {
         }
 
         StudentUser estudianteSeleccionado = cbxStudent.getValue();
-        int studentId = estudianteSeleccionado.getStudentId() > 0
-                ? estudianteSeleccionado.getStudentId()
-                : estudianteSeleccionado.getUserId();
-        int idHorarioConector = obtenerScheduleIdPorEstudiante(studentId);
+        int studentId = assignGuardDomain.resolverStudentId(estudianteSeleccionado);
+        int idHorarioConector = assignGuardDomain.obtenerScheduleIdPorEstudiante(studentId);
 
         Guard guardActualizada = new Guard();
         if (this.currentGuard != null) {
@@ -225,17 +198,12 @@ public class FXMLAssingGuardToStudentController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
-
-        if (validarGuardia() == false) {
-            faltantes.add("Guardia (guardId) no válida o faltante.");
-        }
-        if (validarEstudianteSeleccionado() == false) {
-            faltantes.add("Estudiante (cbxStudent) no seleccionado.");
-        }
-        if (validarEstudianteSeleccionado() == true && validarHorarioConector() == false) {
-            faltantes.add("Horario semanal conectado (idHorario en horariosemanal) no encontrado para el estudiante seleccionado.");
-        }
+        StudentUser estudianteSeleccionado = (cbxStudent != null) ? cbxStudent.getValue() : null;
+        List<String> faltantes = assignGuardDomain.validarAsignacion(
+                this.guardId,
+                this.currentGuard,
+                estudianteSeleccionado
+        );
 
         if (!faltantes.isEmpty()) {
             mostrarConfirmacionFaltantes(faltantes);
@@ -243,25 +211,6 @@ public class FXMLAssingGuardToStudentController implements Initializable {
         }
 
         return true;
-    }
-
-    private boolean validarGuardia() {
-        return this.guardId > 0 || (this.currentGuard != null && this.currentGuard.getGuardId() > 0);
-    }
-
-    private boolean validarEstudianteSeleccionado() {
-        if (cbxStudent == null || cbxStudent.getValue() == null) {
-            return false;
-        }
-        StudentUser student = cbxStudent.getValue();
-        int id = student.getStudentId() > 0 ? student.getStudentId() : student.getUserId();
-        return id > 0;
-    }
-
-    private boolean validarHorarioConector() {
-        StudentUser student = cbxStudent.getValue();
-        int id = student.getStudentId() > 0 ? student.getStudentId() : student.getUserId();
-        return obtenerScheduleIdPorEstudiante(id) > 0;
     }
 
     private void mostrarConfirmacionFaltantes(List<String> faltantes) {

@@ -1,11 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -20,18 +15,12 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.StadisticTypeDomain;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StatisticType;
 import sistemacoordinacionmedica.model.dao.StadisticTypeDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLInsertStadisticTypeController implements Initializable {
-
-    private static final int MAX_NAME_LENGTH = 100;
 
     @FXML
     private Button btnGoBack;
@@ -44,9 +33,8 @@ public class FXMLInsertStadisticTypeController implements Initializable {
     @FXML
     private TextField tfName;
 
-    /**
-     * Initializes the controller class.
-     */
+    private final StadisticTypeDomain stadisticTypeDomain = new StadisticTypeDomain();
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
@@ -118,20 +106,8 @@ public class FXMLInsertStadisticTypeController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
-
-        if (validarNombreRequerido() == false) {
-            faltantes.add("Nombre del tipo de estadística (nameStadisticType) faltante o vacío.");
-        }
-        if (validarNombreRequerido() == true && validarLongitudNombre() == false) {
-            faltantes.add("El nombre del tipo de estadística no debe superar " + MAX_NAME_LENGTH + " caracteres.");
-        }
-        if (validarNombreRequerido() == true && validarSinNumeros() == false) {
-            faltantes.add("El nombre del tipo de estadística no debe contener números ni caracteres no válidos.");
-        }
-        if (validarNombreRequerido() == true && validarNoRepetido() == false) {
-            faltantes.add("Ya existe un tipo de estadística registrado con ese nombre.");
-        }
+        String textoNombre = (tfName != null) ? tfName.getText() : null;
+        List<String> faltantes = stadisticTypeDomain.validarInsercion(textoNombre);
 
         if (!faltantes.isEmpty()) {
             mostrarConfirmacionFaltantes(faltantes);
@@ -139,48 +115,6 @@ public class FXMLInsertStadisticTypeController implements Initializable {
         }
 
         return true;
-    }
-
-    private boolean validarNombreRequerido() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        return !tfName.getText().trim().isEmpty();
-    }
-
-    private boolean validarLongitudNombre() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        return tfName.getText().trim().length() <= MAX_NAME_LENGTH;
-    }
-
-    private boolean validarSinNumeros() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        String texto = tfName.getText().trim();
-        return texto.matches("^[\\p{L}\\s]+$");
-    }
-
-    private boolean validarNoRepetido() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        String nombreBuscado = tfName.getText().trim();
-        try {
-            StadisticTypeDAO stadisticTypeDAO = new StadisticTypeDAO();
-            List<StatisticType> existentes = stadisticTypeDAO.listAllStatisticTypes();
-            for (StatisticType item : existentes) {
-                if (item != null && item.getNameStadisticType() != null
-                        && item.getNameStadisticType().trim().equalsIgnoreCase(nombreBuscado)) {
-                    return false;
-                }
-            }
-            return true;
-        } catch (RuntimeException ex) {
-            return false;
-        }
     }
 
     private void mostrarConfirmacionFaltantes(List<String> faltantes) {

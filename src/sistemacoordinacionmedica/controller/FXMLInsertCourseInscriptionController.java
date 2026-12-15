@@ -1,13 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package sistemacoordinacionmedica.controller;
 
 import java.lang.reflect.Method;
 import java.net.URL;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,16 +21,12 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.CourseInscriptionDomain;
 import sistemacoordinacionmedica.domain.pojo.Course;
 import sistemacoordinacionmedica.domain.pojo.CourseRegistration;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.dao.CourseRegistrationDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLInsertCourseInscriptionController implements Initializable {
 
     @FXML
@@ -56,10 +47,8 @@ public class FXMLInsertCourseInscriptionController implements Initializable {
     private int studentId;
     private LocalDate currentDate;
     private final Map<String, Integer> subjectNameToCourseId = new LinkedHashMap<>();
+    private final CourseInscriptionDomain courseInscriptionDomain = new CourseInscriptionDomain();
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         this.currentDate = LocalDate.now();
@@ -235,22 +224,15 @@ public class FXMLInsertCourseInscriptionController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
-
-        if (this.studentId <= 0) {
-            faltantes.add("Identificador de estudiante (studentId) faltante o no válido.");
-        }
-        if (obtenerCourseIdSeleccionado() <= 0) {
-            faltantes.add("Materia o curso (cbxCourse) faltante o no válido.");
-        }
-        LocalDate fechaValidar = this.currentDate != null ? this.currentDate : LocalDate.now();
-        if (fechaValidar == null) {
-            faltantes.add("Fecha de inscripción faltante.");
-        }
+        int courseId = obtenerCourseIdSeleccionado();
         String estado = obtenerTextoEstado();
-        if (estado == null || estado.trim().isEmpty()) {
-            faltantes.add("Estado de inscripción faltante.");
-        }
+
+        List<String> faltantes = courseInscriptionDomain.validarInsercion(
+                this.studentId,
+                courseId,
+                this.currentDate,
+                estado
+        );
 
         if (!faltantes.isEmpty()) {
             mostrarAlertaFaltantes(faltantes);

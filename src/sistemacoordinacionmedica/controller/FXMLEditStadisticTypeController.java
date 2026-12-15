@@ -1,11 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -20,18 +15,12 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.StadisticTypeDomain;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StatisticType;
 import sistemacoordinacionmedica.model.dao.StadisticTypeDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLEditStadisticTypeController implements Initializable {
-
-    private static final int MAX_NAME_LENGTH = 15;
 
     @FXML
     private Label lblUser;
@@ -46,10 +35,8 @@ public class FXMLEditStadisticTypeController implements Initializable {
 
     private int idStadisticType;
     private StatisticType currentStatisticType;
+    private final StadisticTypeDomain stadisticTypeDomain = new StadisticTypeDomain();
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
@@ -137,26 +124,8 @@ public class FXMLEditStadisticTypeController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
-
-        if (validarIdTipoEstadistica() == false) {
-            faltantes.add("Identificador del tipo de estadística (idStadisticType) no válido o nulo.");
-        }
-        if (validarNombreNulo() == false) {
-            faltantes.add("Nombre del tipo de estadística (nameStadisticType) nulo.");
-        }
-        if (validarNombreNulo() == true && validarNombreNoVacio() == false) {
-            faltantes.add("Nombre del tipo de estadística (nameStadisticType) vacío.");
-        }
-        if (validarNombreNulo() == true && validarNombreNoVacio() == true && validarLongitudNombre() == false) {
-            faltantes.add("El nombre del tipo de estadística no debe superar " + MAX_NAME_LENGTH + " caracteres.");
-        }
-        if (validarNombreNulo() == true && validarNombreNoVacio() == true && validarSoloTexto() == false) {
-            faltantes.add("El nombre del tipo de estadística solo debe contener texto.");
-        }
-        if (validarNombreNulo() == true && validarNombreNoVacio() == true && validarNoRepetido() == false) {
-            faltantes.add("Ya existe otro tipo de estadística registrado con ese nombre.");
-        }
+        String textoNombre = (tfName != null) ? tfName.getText() : null;
+        List<String> faltantes = stadisticTypeDomain.validarEdicion(this.idStadisticType, textoNombre);
 
         if (!faltantes.isEmpty()) {
             mostrarConfirmacionFaltantes(faltantes);
@@ -164,56 +133,6 @@ public class FXMLEditStadisticTypeController implements Initializable {
         }
 
         return true;
-    }
-
-    private boolean validarIdTipoEstadistica() {
-        return this.idStadisticType > 0;
-    }
-
-    private boolean validarNombreNulo() {
-        return tfName != null && tfName.getText() != null;
-    }
-
-    private boolean validarNombreNoVacio() {
-        if (!validarNombreNulo()) {
-            return false;
-        }
-        return !tfName.getText().trim().isEmpty();
-    }
-
-    private boolean validarLongitudNombre() {
-        if (!validarNombreNulo()) {
-            return false;
-        }
-        return tfName.getText().trim().length() <= MAX_NAME_LENGTH;
-    }
-
-    private boolean validarSoloTexto() {
-        if (!validarNombreNulo()) {
-            return false;
-        }
-        return tfName.getText().trim().matches("^[\\p{L}\\s]+$");
-    }
-
-    private boolean validarNoRepetido() {
-        if (!validarNombreNulo()) {
-            return false;
-        }
-        String nombreBuscado = tfName.getText().trim();
-        try {
-            StadisticTypeDAO stadisticTypeDAO = new StadisticTypeDAO();
-            List<StatisticType> existentes = stadisticTypeDAO.listAllStatisticTypes();
-            for (StatisticType item : existentes) {
-                if (item != null && item.getIdStadisticType() != this.idStadisticType
-                        && item.getNameStadisticType() != null
-                        && item.getNameStadisticType().trim().equalsIgnoreCase(nombreBuscado)) {
-                    return false;
-                }
-            }
-            return true;
-        } catch (RuntimeException ex) {
-            return false;
-        }
     }
 
     private void mostrarConfirmacionFaltantes(List<String> faltantes) {

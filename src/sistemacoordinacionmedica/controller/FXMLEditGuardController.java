@@ -1,12 +1,9 @@
-
 package sistemacoordinacionmedica.controller;
 
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -31,13 +28,12 @@ import javafx.scene.control.TextArea;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import sistemacoordinacionmedica.domain.GuardDomain;
 import sistemacoordinacionmedica.domain.pojo.Guard;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.dao.GuardDAO;
 
 public class FXMLEditGuardController implements Initializable {
-
-    private static final int MAX_DESCRIPTION_LENGTH = 200;
 
     @FXML
     private Button btnGoBack;
@@ -70,6 +66,7 @@ public class FXMLEditGuardController implements Initializable {
     private int scheduleId;
     private boolean active = true;
     private Guard currentGuard;
+    private final GuardDomain guardDomain = new GuardDomain();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -200,8 +197,8 @@ public class FXMLEditGuardController implements Initializable {
         }
 
         LocalDate fechaGuardia = dpDate.getValue();
-        LocalTime horaEntrada = parsearHora(cbxInputTime.getValue());
-        LocalTime horaSalida = parsearHora(cbxOutputTime.getValue());
+        LocalTime horaEntrada = guardDomain.parsearHora(cbxInputTime.getValue());
+        LocalTime horaSalida = guardDomain.parsearHora(cbxOutputTime.getValue());
         String descripcion = taDescription.getText().trim();
 
         Guard guard = new Guard();
@@ -234,26 +231,18 @@ public class FXMLEditGuardController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
+        LocalDate fechaGuardia = (dpDate != null) ? dpDate.getValue() : null;
+        Object valorHoraEntrada = (cbxInputTime != null) ? cbxInputTime.getValue() : null;
+        Object valorHoraSalida = (cbxOutputTime != null) ? cbxOutputTime.getValue() : null;
+        String textoDescripcion = (taDescription != null) ? taDescription.getText() : null;
 
-        if (validarIdGuardia() == false) {
-            faltantes.add("Identificador de guardia (guardId) no válido.");
-        }
-        if (validarFechaGuardia() == false) {
-            faltantes.add("Fecha de guardia (guardDate) faltante o inválida.");
-        }
-        if (validarHoraEntrada() == false) {
-            faltantes.add("Hora de entrada (inputTime) faltante o con formato inválido.");
-        }
-        if (validarHoraSalida() == false) {
-            faltantes.add("Hora de salida (outputTime) faltante o con formato inválido.");
-        }
-        if (validarHoraEntrada() == true && validarHoraSalida() == true && validarOrdenHoras() == false) {
-            faltantes.add("La hora de entrada debe ser anterior a la hora de salida.");
-        }
-        if (validarDescripcion() == false) {
-            faltantes.add("Descripción de guardia (description) faltante, con caracteres inválidos o mayor a " + MAX_DESCRIPTION_LENGTH + " caracteres.");
-        }
+        List<String> faltantes = guardDomain.validarEdicion(
+                this.guardId,
+                fechaGuardia,
+                valorHoraEntrada,
+                valorHoraSalida,
+                textoDescripcion
+        );
 
         if (!faltantes.isEmpty()) {
             mostrarConfirmacionFaltantes(faltantes);
@@ -261,64 +250,6 @@ public class FXMLEditGuardController implements Initializable {
         }
 
         return true;
-    }
-
-    private boolean validarIdGuardia() {
-        return this.guardId > 0;
-    }
-
-    private boolean validarFechaGuardia() {
-        return dpDate != null && dpDate.getValue() != null;
-    }
-
-    private boolean validarHoraEntrada() {
-        return cbxInputTime != null && parsearHora(cbxInputTime.getValue()) != null;
-    }
-
-    private boolean validarHoraSalida() {
-        return cbxOutputTime != null && parsearHora(cbxOutputTime.getValue()) != null;
-    }
-
-    private boolean validarOrdenHoras() {
-        LocalTime entrada = parsearHora(cbxInputTime.getValue());
-        LocalTime salida = parsearHora(cbxOutputTime.getValue());
-        if (entrada == null || salida == null) {
-            return false;
-        }
-        return entrada.isBefore(salida);
-    }
-
-    private boolean validarDescripcion() {
-        if (taDescription == null || taDescription.getText() == null) {
-            return false;
-        }
-        String texto = taDescription.getText().trim();
-        if (texto.isEmpty() || texto.length() > MAX_DESCRIPTION_LENGTH) {
-            return false;
-        }
-        return texto.matches("^[\\p{L}\\d\\s.,;:¿?¡!()-]+$");
-    }
-
-    private LocalTime parsearHora(Object valor) {
-        if (valor == null) {
-            return null;
-        }
-
-        String textoHora = valor.toString().trim();
-        if (textoHora.isEmpty() || textoHora.length() < 4 || textoHora.length() > 5) {
-            return null;
-        }
-
-        if (!textoHora.matches("^(?:[01]?\\d|2[0-3]):[0-5]\\d$")) {
-            return null;
-        }
-
-        try {
-            String horaNormalizada = textoHora.length() == 4 ? "0" + textoHora : textoHora;
-            return LocalTime.parse(horaNormalizada);
-        } catch (DateTimeParseException ex) {
-            return null;
-        }
     }
 
     private void mostrarConfirmacionFaltantes(List<String> faltantes) {

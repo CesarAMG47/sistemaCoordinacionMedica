@@ -1,39 +1,25 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package sistemacoordinacionmedica.controller;
 
-import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.DocumentTypeDomain;
 import sistemacoordinacionmedica.domain.pojo.DocumentType;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.dao.DocumentTypeDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLInsertDocumentTypeController implements Initializable {
 
     @FXML
@@ -47,9 +33,8 @@ public class FXMLInsertDocumentTypeController implements Initializable {
     @FXML
     private TextField tfName;
 
-    /**
-     * Initializes the controller class.
-     */
+    private final DocumentTypeDomain documentTypeDomain = new DocumentTypeDomain();
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
@@ -130,11 +115,8 @@ public class FXMLInsertDocumentTypeController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
-
-        if (validarNombreTipoDocumento() == false) {
-            faltantes.add("Nombre del tipo de documento (nombreTipoOficio) faltante o vacío.");
-        }
+        String textoNombre = (tfName != null) ? tfName.getText() : null;
+        List<String> faltantes = documentTypeDomain.validarInsercion(textoNombre);
 
         if (!faltantes.isEmpty()) {
             mostrarConfirmacionFaltantes(faltantes);
@@ -142,13 +124,6 @@ public class FXMLInsertDocumentTypeController implements Initializable {
         }
 
         return true;
-    }
-
-    private boolean validarNombreTipoDocumento() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        return !tfName.getText().trim().isEmpty();
     }
 
     private void mostrarConfirmacionFaltantes(List<String> faltantes) {

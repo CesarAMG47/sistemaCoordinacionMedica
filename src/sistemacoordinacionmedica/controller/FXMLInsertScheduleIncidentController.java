@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
@@ -22,19 +18,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.ScheduleIncidentDomain;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.ScheduleIncident;
 import sistemacoordinacionmedica.model.dao.ScheduleIncidentDAO;
 import sistemacoordinacionmedica.utils.Utils;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLInsertScheduleIncidentController implements Initializable {
 
-    private static final int MAX_TEXT_LENGTH = 150;
     private static final int ACTIVE_STATUS = 1;
 
     private int studentUserId;
@@ -57,9 +48,8 @@ public class FXMLInsertScheduleIncidentController implements Initializable {
     @FXML
     private TextField tfSubject;
 
-    /**
-     * Initializes the controller class.
-     */
+    private final ScheduleIncidentDomain scheduleIncidentDomain = new ScheduleIncidentDomain();
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         loadIncidentTypes();
@@ -86,33 +76,22 @@ public class FXMLInsertScheduleIncidentController implements Initializable {
         this.attendanceId = attendanceId;
     }
 
-    private boolean isValidTextField(String value) {
-        if (value == null) {
-            return false;
-        }
-        String trimmed = value.trim();
-        if (trimmed.isEmpty() || trimmed.length() > MAX_TEXT_LENGTH) {
-            return false;
-        }
-        return trimmed.matches("^[\\p{L}\\s.,;:¿?¡!()-]+$");
-    }
-
     private boolean validateIncidentForm() {
-        String subject = tfSubject.getText();
-        String body = taBody.getText();
-        String incidentType = cbxIncidentType.getValue();
+        String subject = (tfSubject != null) ? tfSubject.getText() : null;
+        String body = (taBody != null) ? taBody.getText() : null;
+        String incidentType = (cbxIncidentType != null) ? cbxIncidentType.getValue() : null;
 
-        if (!isValidTextField(subject)) {
+        if (!scheduleIncidentDomain.isValidTextField(subject)) {
             Utils.showSimpleAlert("Validación", "El asunto es obligatorio, debe ser texto y no superar 150 caracteres.", Alert.AlertType.WARNING);
             return false;
         }
 
-        if (!isValidTextField(body)) {
+        if (!scheduleIncidentDomain.isValidTextField(body)) {
             Utils.showSimpleAlert("Validación", "El cuerpo es obligatorio, debe ser texto y no superar 150 caracteres.", Alert.AlertType.WARNING);
             return false;
         }
 
-        if (incidentType == null || incidentType.trim().isEmpty()) {
+        if (!scheduleIncidentDomain.isValidIncidentType(incidentType)) {
             Utils.showSimpleAlert("Validación", "Debes seleccionar el tipo de incidencia.", Alert.AlertType.WARNING);
             return false;
         }

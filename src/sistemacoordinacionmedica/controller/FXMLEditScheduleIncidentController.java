@@ -1,12 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -25,18 +20,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.ScheduleIncidentDomain;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.ScheduleIncident;
 import sistemacoordinacionmedica.model.dao.ScheduleIncidentDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLEditScheduleIncidentController implements Initializable {
-
-    private static final int MAX_TEXT_LENGTH = 150;
 
     @FXML
     private Button btnGoBack;
@@ -60,10 +49,8 @@ public class FXMLEditScheduleIncidentController implements Initializable {
     private int attendanceId;
     private LocalDate dateDone;
     private ScheduleIncident currentIncident;
+    private final ScheduleIncidentDomain scheduleIncidentDomain = new ScheduleIncidentDomain();
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         cargarTiposIncidencia();
@@ -188,26 +175,18 @@ public class FXMLEditScheduleIncidentController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
+        String subject = (tfSubject != null) ? tfSubject.getText() : null;
+        String body = (taBody != null) ? taBody.getText() : null;
+        String incidentType = (cbxIncidentType != null) ? cbxIncidentType.getValue() : null;
 
-        if (validarIdIncidencia() == false) {
-            faltantes.add("Identificador de incidencia (incidentId) no válido.");
-        }
-        if (validarIdEstudiante() == false) {
-            faltantes.add("Identificador de estudiante (studentId) no válido.");
-        }
-        if (validarAsunto() == false) {
-            faltantes.add("Asunto (subject) faltante, con caracteres inválidos o mayor a " + MAX_TEXT_LENGTH + " caracteres.");
-        }
-        if (validarCuerpo() == false) {
-            faltantes.add("Cuerpo (body) faltante, con caracteres inválidos o mayor a " + MAX_TEXT_LENGTH + " caracteres.");
-        }
-        if (validarTipoIncidencia() == false) {
-            faltantes.add("Tipo de incidencia (incidentType) no seleccionado o vacío.");
-        }
-        if (validarFechaRealizacion() == false) {
-            faltantes.add("Fecha de realización (dateDone) faltante o inválida.");
-        }
+        List<String> faltantes = scheduleIncidentDomain.validarEdicion(
+                this.incidentId,
+                this.studentUserId,
+                subject,
+                body,
+                incidentType,
+                this.dateDone
+        );
 
         if (!faltantes.isEmpty()) {
             mostrarConfirmacionFaltantes(faltantes);
@@ -215,48 +194,6 @@ public class FXMLEditScheduleIncidentController implements Initializable {
         }
 
         return true;
-    }
-
-    private boolean validarIdIncidencia() {
-        return this.incidentId > 0;
-    }
-
-    private boolean validarIdEstudiante() {
-        return this.studentUserId > 0;
-    }
-
-    private boolean validarAsunto() {
-        if (tfSubject == null || tfSubject.getText() == null) {
-            return false;
-        }
-        String texto = tfSubject.getText().trim();
-        if (texto.isEmpty() || texto.length() > MAX_TEXT_LENGTH) {
-            return false;
-        }
-        return texto.matches("^[\\p{L}\\s.,;:¿?¡!()-]+$");
-    }
-
-    private boolean validarCuerpo() {
-        if (taBody == null || taBody.getText() == null) {
-            return false;
-        }
-        String texto = taBody.getText().trim();
-        if (texto.isEmpty() || texto.length() > MAX_TEXT_LENGTH) {
-            return false;
-        }
-        return texto.matches("^[\\p{L}\\s.,;:¿?¡!()-]+$");
-    }
-
-    private boolean validarTipoIncidencia() {
-        if (cbxIncidentType == null || cbxIncidentType.getValue() == null) {
-            return false;
-        }
-        return !cbxIncidentType.getValue().trim().isEmpty();
-    }
-
-    private boolean validarFechaRealizacion() {
-        LocalDate fecha = this.dateDone != null ? this.dateDone : LocalDate.now();
-        return fecha != null;
     }
 
     private void mostrarConfirmacionFaltantes(List<String> faltantes) {

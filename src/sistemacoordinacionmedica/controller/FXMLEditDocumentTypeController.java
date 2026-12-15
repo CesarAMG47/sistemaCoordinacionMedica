@@ -1,11 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package sistemacoordinacionmedica.controller;
 
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -20,18 +15,12 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import sistemacoordinacionmedica.domain.DocumentTypeDomain;
 import sistemacoordinacionmedica.domain.pojo.DocumentType;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.model.dao.DocumentTypeDAO;
 
-/**
- * FXML Controller class
- *
- * @author estud
- */
 public class FXMLEditDocumentTypeController implements Initializable {
-
-    private static final int MAX_NAME_LENGTH = 15;
 
     @FXML
     private Button btnGoBack;
@@ -46,10 +35,8 @@ public class FXMLEditDocumentTypeController implements Initializable {
 
     private int documentTypeId;
     private DocumentType currentDocumentType;
+    private final DocumentTypeDomain documentTypeDomain = new DocumentTypeDomain();
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
@@ -137,20 +124,8 @@ public class FXMLEditDocumentTypeController implements Initializable {
     }
 
     private boolean validacion() {
-        List<String> faltantes = new ArrayList<>();
-
-        if (validarIdTipoDocumento() == false) {
-            faltantes.add("Identificador del tipo de documento (documentTypeId) no válido.");
-        }
-        if (validarNombreRequerido() == false) {
-            faltantes.add("Nombre del tipo de documento (documentTypeName) faltante o vacío.");
-        }
-        if (validarNombreRequerido() == true && validarLongitudNombre() == false) {
-            faltantes.add("El nombre del tipo de documento no debe superar " + MAX_NAME_LENGTH + " caracteres.");
-        }
-        if (validarNombreRequerido() == true && validarSoloTexto() == false) {
-            faltantes.add("El nombre del tipo de documento solo debe contener texto (sin números ni símbolos).");
-        }
+        String textoNombre = (tfName != null) ? tfName.getText() : null;
+        List<String> faltantes = documentTypeDomain.validarEdicion(this.documentTypeId, textoNombre);
 
         if (!faltantes.isEmpty()) {
             mostrarConfirmacionFaltantes(faltantes);
@@ -158,31 +133,6 @@ public class FXMLEditDocumentTypeController implements Initializable {
         }
 
         return true;
-    }
-
-    private boolean validarIdTipoDocumento() {
-        return this.documentTypeId > 0;
-    }
-
-    private boolean validarNombreRequerido() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        return !tfName.getText().trim().isEmpty();
-    }
-
-    private boolean validarLongitudNombre() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        return tfName.getText().trim().length() <= MAX_NAME_LENGTH;
-    }
-
-    private boolean validarSoloTexto() {
-        if (tfName == null || tfName.getText() == null) {
-            return false;
-        }
-        return tfName.getText().trim().matches("^[\\p{L}\\s]+$");
     }
 
     private void mostrarConfirmacionFaltantes(List<String> faltantes) {

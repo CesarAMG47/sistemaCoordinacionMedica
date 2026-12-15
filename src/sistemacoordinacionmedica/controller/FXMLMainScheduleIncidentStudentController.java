@@ -176,15 +176,15 @@ public class FXMLMainScheduleIncidentStudentController implements Initializable 
     @FXML
     private void handleGoToInsertScheduleIncident(ActionEvent event) {
         try {
-            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLInsertScheduleIncident.fxml");
+            URL fxmlUrl = getClass().getResource("/sistemacoordinacionmedica/ui/FXMLInsertAttendance.fxml");
             if (fxmlUrl == null) {
-                throw new IllegalStateException("No se encontro FXMLInsertScheduleIncident.fxml");
+                throw new IllegalStateException("No se encontro FXMLInsertAttendance.fxml");
             }
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent vista = loader.load();
 
-            FXMLInsertScheduleIncidentController controller = loader.getController();
+            FXMLInsertAttendanceController controller = loader.getController();
             if (controller != null) {
                 controller.setStudentUserId(this.studentUserId);
             }
