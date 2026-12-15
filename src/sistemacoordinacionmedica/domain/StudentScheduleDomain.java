@@ -6,6 +6,7 @@ package sistemacoordinacionmedica.domain;
 
 import java.util.List;
 import sistemacoordinacionmedica.domain.interfaces.IWeeklyScheduleRepository;
+import sistemacoordinacionmedica.domain.pojo.AssignedCourse;
 import sistemacoordinacionmedica.domain.pojo.CourseSchedule;
 import sistemacoordinacionmedica.domain.pojo.MethodResult;
 import sistemacoordinacionmedica.domain.pojo.StudentScheduleView;
@@ -69,6 +70,28 @@ public class StudentScheduleDomain {
     
     public List<CourseSchedule> getAvailableCoursesWithCapacity() {
         return contract.getAvailableCoursesWithCapacity();
+    }
+    
+    public List<AssignedCourse> getAssignedCourses(int studentId) throws RuntimeException {
+        int activePeriodId = contract.findActivePeriodId();
+        if (activePeriodId <= 0) {
+            throw new RuntimeException("No hay un periodo escolar activo.");
+        }
+        return contract.getAssignedCoursesByStudent(studentId, activePeriodId);
+    }
+
+    public MethodResult disableCourseFromStudent(int studentId, int courseId) throws RuntimeException {
+        int activePeriodId = contract.findActivePeriodId();
+        if (activePeriodId <= 0) {
+            throw new RuntimeException("No hay un periodo escolar activo.");
+        }
+
+        MethodResult result = contract.disableCourseFromStudentSchedule(studentId, activePeriodId, courseId);
+
+        if (!result.isError()) {
+            audit.register(performedByUserId, EventLogDomain.EVENT_SCHEDULE_ASSIGN_OR_MODIFY);
+        }
+        return result;
     }
     
 }

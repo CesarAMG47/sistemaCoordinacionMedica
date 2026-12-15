@@ -43,9 +43,7 @@
          </font>
       </Label>
       <TextField fx:id="txtStudent" layoutX="20.0" layoutY="98.0" prefHeight="25.0" prefWidth="195.0" promptText="Estudiante de ejemplo" />
-      <Button fx:id="btnAssignCourse" layoutX="273.0" layoutY="73.0" mnemonicParsing="false" onAction="#handleGoToAssignCourseToStudent" text="Asignar cursos" />
-      <Button fx:id="btnAssignGuard" layoutX="391.0" layoutY="73.0" mnemonicParsing="false" text="Asignar guardia" />
-      <Button fx:id="btnDisableDetailsCourse" layoutX="273.0" layoutY="111.0" mnemonicParsing="false" text="Dar baja curso" />
-      <Button fx:id="btnDisableGuard" layoutX="389.0" layoutY="111.0" mnemonicParsing="false" text="Dar baja guardia" />
+      <Button fx:id="btnAssignCourse" layoutX="311.0" layoutY="98.0" mnemonicParsing="false" onAction="#handleGoToAssignCourseToStudent" text="Asignar cursos" />
+      <Button fx:id="btnDisableDetailsCourse" layoutX="433.0" layoutY="98.0" mnemonicParsing="false" onAction="#handleGoToDisableCourseToStudent" text="Dar baja curso" />
    </children>
 </AnchorPane>

@@ -50,8 +50,6 @@ public class FXMLMainMenuController implements Initializable {
     @FXML
     private Button btnCourse;
     @FXML
-    private Button btnWeeklySchedule;
-    @FXML
     private Button btnStudent;
     @FXML
     private Button btnDoctor;
@@ -138,9 +136,6 @@ public class FXMLMainMenuController implements Initializable {
         }
     }
 
-    @FXML
-    private void handleGoToManageSchedule(ActionEvent event) {
-    }
 
     @FXML
     private void handleGoToManageStudents(ActionEvent event) {

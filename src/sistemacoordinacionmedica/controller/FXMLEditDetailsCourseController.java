@@ -8,6 +8,9 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -69,7 +72,7 @@ public class FXMLEditDetailsCourseController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         cboWeekDay.getItems().setAll(
-            "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"
+            "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"
         );
         applyInputFilter();
     }    
@@ -78,23 +81,20 @@ public class FXMLEditDetailsCourseController implements Initializable {
         this.staffUserId = staffUserId;
         this.courseDomain = new CourseDomain(new CourseDAO(), staffUserId);
         
-        // Datos de solo lectura
         txtCode.setText(selectedDetail.getCode());
         txtName.setText(selectedDetail.getSubjectName());
         txtRoom.setText(String.valueOf(selectedDetail.getCapacity()));
-
-        // Datos editables
-        cboWeekDay.setValue(selectedDetail.getWeekDay());
-        txtEntryTime.setText(selectedDetail.getEntryTime() != null ? selectedDetail.getEntryTime().toString() : "");
-        txtExitTime.setText(selectedDetail.getExitTime() != null ? selectedDetail.getExitTime().toString() : "");
-
-        // Crear el POJO DetailsCourse para actualizar
+        
         currentDetail = new DetailsCourse();
         currentDetail.setDetailCourseId(selectedDetail.getScheduleDetailId());
         currentDetail.setCourseId(selectedDetail.getCourseId());
         currentDetail.setWeekDay(selectedDetail.getWeekDay());
         currentDetail.setEntryTime(selectedDetail.getEntryTime());
         currentDetail.setExitTime(selectedDetail.getExitTime());
+
+        loadAvailableWeekDays(selectedDetail);
+        txtEntryTime.setText(selectedDetail.getEntryTime() != null ? selectedDetail.getEntryTime().toString() : "");
+        txtExitTime.setText(selectedDetail.getExitTime() != null ? selectedDetail.getExitTime().toString() : "");
     }
     
     private void applyInputFilter(){
@@ -103,6 +103,32 @@ public class FXMLEditDetailsCourseController implements Initializable {
         InputFilter.applyFilter(txtRoom, InputFilter.NUMERIC_PATTERN, 2);
         InputFilter.applyFilter(txtEntryTime, InputFilter.TIME_CHARS_PATTERN, 5);
         InputFilter.applyFilter(txtExitTime, InputFilter.TIME_CHARS_PATTERN, 5);
+    }
+    
+    private void loadAvailableWeekDays(CourseSchedule selectedDetail) {
+        List<String> allWeekDays = Arrays.asList("Lunes", "Martes", "Miércoles", "Jueves", "Viernes");
+
+        try {
+            List<String> occupiedDays = courseDomain.getOccupiedWeekDays(
+                    selectedDetail.getCourseId(), 
+                    selectedDetail.getScheduleDetailId());
+
+            List<String> availableDays = new ArrayList<>();
+            for (String day : allWeekDays) {
+                if (!occupiedDays.contains(day)) {
+                    availableDays.add(day);
+                }
+            }
+
+            cboWeekDay.getItems().setAll(availableDays);
+            cboWeekDay.setValue(selectedDetail.getWeekDay());
+
+        } catch (RuntimeException ex) {
+            Utils.showSimpleAlert("Error al cargar días disponibles", ex.getMessage(), Alert.AlertType.ERROR);
+
+            cboWeekDay.getItems().setAll(allWeekDays);
+            cboWeekDay.setValue(selectedDetail.getWeekDay());
+        }
     }
 
     private void goToManageCourses() {
